@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="admin-card admin-realisation-list">
             <?php if (!$items): ?>
-                <p class="stats-muted">Aucune réalisation enregistrée.</p>
+                <p class="admin-field-help">Aucune réalisation enregistrée.</p>
             <?php else: ?>
                 <?php foreach ($items as $item): ?>
                     <?php $id = (string) ($item['id'] ?? ''); ?>

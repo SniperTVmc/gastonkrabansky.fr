@@ -89,10 +89,6 @@ RewriteRule ^admin/realisations/new/?$ pages/admin/realisation.php?new=1 [END,QS
 RewriteRule ^admin/realisations/([^/]+)/?$ pages/admin/realisation.php?id=$1 [END,QSA,NE]
 RewriteRule ^admin/realisations/?$ pages/admin/realisations.php [END,QSA]
 
-# Analytics dashboard: each category has an isolated, prepared-query view.
-RewriteRule ^(?:admin/)?stats/(acquisition|audience|content|interactions|technology|geography)/?$ pages/admin/stats/$1.php [END,QSA,NE]
-RewriteRule ^(?:admin/)?stats/?$ pages/admin/stats/index.php [END,QSA]
-
 # Any URL that corresponds to a file named pages/<route>.php is automatically routed.
 RewriteCond %{REQUEST_URI} !^/pages/
 RewriteCond %{REQUEST_FILENAME} !-f

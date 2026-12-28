@@ -41,7 +41,7 @@
                             <h3>Panneau d'Administration</h3>
                             <p>
                                 Cet espace permet d'avoir une vue d'ensemble sur l'état du site et de gérer ses contenus de manière centralisée.
-                                Une vue d'ensemble des statistiques et des informations importantes est disponible pour faciliter la gestion du site.
+                                Les outils de gestion du contenu sont regroupés ici pour faciliter l'administration du site.
                             </p>
                             <a href="/" target="_blank" class="btn btn-fill sm">
                                 <i class="fas fa-globe"></i> Retourner sur le site
@@ -49,7 +49,7 @@
                         </div>
                     </div>
 
-                    <div class="admin-card admin-quick-stats">
+                    <div class="admin-card admin-meta-card">
                         <div class="stat-item">
                             <i class="fas fa-shield-halved"></i>
                             <div class="stat-item-details">

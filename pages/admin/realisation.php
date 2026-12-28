@@ -136,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <section class="admin-card">
                 <h2 class="admin-card-title"><i class="fas fa-list-check"></i> Compétences et preuves</h2>
-                <p class="stats-muted">Cochez une sous-compétence pour faire apparaître son champ de preuve ou d’explication.</p>
+                <p class="admin-field-help">Cochez une sous-compétence pour faire apparaître son champ de preuve ou d’explication.</p>
                 <div class="tab-buttons admin-editor-tabs">
                     <?php $first = true; foreach ($referentiel as $blocKey => $bloc): ?>
                         <button type="button" class="tab-btn<?= $first ? ' active' : '' ?>" data-target="#editor-<?= htmlspecialchars($blocKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($bloc['nom'] ?? $blocKey), ENT_QUOTES, 'UTF-8') ?></button>

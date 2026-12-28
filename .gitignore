@@ -70,3 +70,6 @@ replay_pid*
 /.hidden/
 /.archives/
 /.test/
+
+# GitHub Copilot
+.github/copilot-instructions.md

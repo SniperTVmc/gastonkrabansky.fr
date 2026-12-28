@@ -31,18 +31,7 @@
         <main class="container detail-content">
             <section class="info-block">
                 <h3>Qu’est-ce qu’un cookie ?</h3>
-                <p>Un cookie est un petit fichier enregistré par votre navigateur. Il peut être nécessaire au fonctionnement du site ou servir à mémoriser une préférence et à produire des statistiques.</p>
-            </section>
-
-            <section class="info-block">
-                <h3>Cookies analytiques du site</h3>
-                <p>Le suivi interne peut utiliser les cookies suivants :</p>
-                <ul>
-                    <li><strong>analytics_session</strong> : identifie une session de navigation, conservé au maximum un an ;</li>
-                    <li><strong>analytics_visitor</strong> : permet de distinguer un visiteur récurrent sans stocker directement son adresse IP, conservé au maximum deux ans ;</li>
-                    <li><strong>analytics_consent</strong> : mémorise le choix relatif au suivi lorsqu’un mécanisme de consentement est disponible.</li>
-                </ul>
-                <p>Ces cookies sont activés par défaut et servent à mesurer l’audience, les parcours et les performances du site. Vous pouvez les refuser via le bandeau ou modifier votre choix depuis cette page. Le détail des données associées est présenté dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+                <p>Un cookie est un petit fichier enregistré par votre navigateur. Le site n’utilise pas de cookie à des fins d’analyse ou de statistiques.</p>
             </section>
 
             <section class="info-block">
@@ -52,9 +41,8 @@
 
             <section class="info-block">
                 <h3>Gérer les cookies</h3>
-                <p>Vous pouvez accepter ou refuser le suivi depuis le bandeau, puis bloquer ou supprimer les cookies depuis les réglages de votre navigateur. Le refus du suivi n’empêche pas la consultation du site.</p>
-                <p>Pour toute question concernant les traceurs du site, contactez <a href="mailto:contact@gastonkrabansky.fr">contact@gastonkrabansky.fr</a>.</p>
-                <button type="button" class="btn btn-outline" data-cookie-reset>Modifier mon choix</button>
+                <p>Vous pouvez bloquer ou supprimer les cookies depuis les réglages de votre navigateur. Cela peut affecter certaines fonctionnalités fournies par des services tiers.</p>
+                <p>Pour toute question concernant les cookies du site, contactez <a href="mailto:contact@gastonkrabansky.fr">contact@gastonkrabansky.fr</a>.</p>
             </section>
 
             <p><small>Dernière mise à jour : 13 octobre 2026.</small></p>
