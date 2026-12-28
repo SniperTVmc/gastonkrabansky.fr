@@ -13,7 +13,7 @@ It is designed to be responsive and user-friendly, providing visitors with an en
 
 ## Installation
 To set up the website on your own server, follow these steps:
-1. Ensure that your server meets the requirements for running PHP applications.
+1. Ensure that your server supports PHP 8+ with PDO MySQL and Apache `mod_rewrite`.
 2. Clone the repository to your local machine:
    ```bash
    git clone https://github.com/gastonkrabansky/gastonkrabansky.fr.git
@@ -34,7 +34,7 @@ To set up the website on your own server, follow these steps:
    ```
    Replace `your_password` with your desired password. Copy the output and insert it into the `password` field of the `users` table for your user.
 5. Copy the `.env.example` file to `.env` and update the database credentials.
-6. Configure your web server to point to the public directory of the project.
+6. Configure the web server document root to this repository directory, enable Apache `mod_rewrite`, and allow `.htaccess` overrides. Existing files such as assets are served directly; application routes are dispatched through `index.php`.
 
 ## Help and Support
 If you encounter any issues or need assistance,

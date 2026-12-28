@@ -1,11 +1,5 @@
 <?php
-session_start();
-if (($_SESSION['admin_logged'] ?? false) !== true) {
-    header('Location: /admin');
-    exit;
-}
 
-require_once __DIR__ . '/../../includes/admin/realisations.php';
 $items = adminLoadRealisations();
 $saved = isset($_GET['saved']);
 $deleted = isset($_GET['deleted']);
@@ -21,11 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<?php include __DIR__ . '/../../includes/admin/header.php'; ?>
-<body data-page="admin-realisations">
-<?php include __DIR__ . '/../../includes/admin/navbar.php'; ?>
+
 <div class="admin-main-content">
     <main class="admin-content-wrapper">
         <div class="admin-page-heading">
@@ -55,7 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php $id = (string) ($item['id'] ?? ''); ?>
                     <article class="admin-realisation-row">
                         <div>
-                            <h2><i class="<?= htmlspecialchars((string) ($item['icon'] ?? 'fas fa-laptop-code'), ENT_QUOTES, 'UTF-8') ?>"></i> <?= htmlspecialchars((string) ($item['title'] ?? $id), ENT_QUOTES, 'UTF-8') ?></h2>
+                            <h2>
+                                <i class="<?= htmlspecialchars((string) ($item['icon'] ?? 'fas fa-laptop-code'), ENT_QUOTES, 'UTF-8') ?>"></i>
+                                <?= htmlspecialchars((string) ($item['title'] ?? $id), ENT_QUOTES, 'UTF-8') ?>
+                            </h2>
                             <p><?= htmlspecialchars((string) ($item['period'] ?? 'Période non renseignée'), ENT_QUOTES, 'UTF-8') ?></p>
                             <?php if (!empty($item['updated_at'])): ?>
                                 <small class="admin-updated-at"><i class="far fa-clock"></i> Mise à jour : <?= htmlspecialchars(adminFormatUpdatedAt((string) $item['updated_at']), ENT_QUOTES, 'UTF-8') ?></small>
@@ -74,7 +67,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
         </div>
     </main>
-    <?php include __DIR__ . '/../../includes/admin/footer.php'; ?>
 </div>
-</body>
-</html>

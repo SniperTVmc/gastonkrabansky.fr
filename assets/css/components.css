@@ -11,7 +11,7 @@
     justify-content: center;
     text-align: center;
     position: relative;
-    background-image: url('../images/profile/illustration.webp');
+    background-image: url('/assets/images/profile/illustration.webp');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -91,7 +91,6 @@
     background: var(--card-bg);
 }
 
-
 .favorite-icon {
     display: inline-block;
     width: 1em;
@@ -119,33 +118,33 @@
 }
 
 .icon-tlou {
-    -webkit-mask-image: url('../images/icons/tlou.svg');
-    mask-image: url('../images/icons/tlou.svg');
+    -webkit-mask-image: url('/assets/images/icons/tlou.svg');
+    mask-image: url('/assets/images/icons/tlou.svg');
 }
 
 .icon-lis {
-    -webkit-mask-image: url('../images/icons/lis.svg');
-    mask-image: url('../images/icons/lis.svg');
+    -webkit-mask-image: url('/assets/images/icons/lis.svg');
+    mask-image: url('/assets/images/icons/lis.svg');
 }
 
 .icon-dbh {
-    -webkit-mask-image: url('../images/icons/dbh.svg');
-    mask-image: url('../images/icons/dbh.svg');
+    -webkit-mask-image: url('/assets/images/icons/dbh.svg');
+    mask-image: url('/assets/images/icons/dbh.svg');
 }
 
 .icon-br-ba {
-    -webkit-mask-image: url('../images/icons/br-ba.svg');
-    mask-image: url('../images/icons/br-ba.svg');
+    -webkit-mask-image: url('/assets/images/icons/br-ba.svg');
+    mask-image: url('/assets/images/icons/br-ba.svg');
 }
 
 .icon-bcs {
-    -webkit-mask-image: url('../images/icons/bcs.svg');
-    mask-image: url('../images/icons/bcs.svg');
+    -webkit-mask-image: url('/assets/images/icons/bcs.svg');
+    mask-image: url('/assets/images/icons/bcs.svg');
 }
 
 .icon-modrinth {
-     -webkit-mask-image: url('../images/icons/modrinth.svg');
-     mask-image: url('../images/icons/modrinth.svg');
+     -webkit-mask-image: url('/assets/images/icons/modrinth.svg');
+     mask-image: url('/assets/images/icons/modrinth.svg');
  }
 
 .text-icons-inline {

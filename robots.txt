@@ -1,8 +1,10 @@
 User-agent: *
 Allow: /
-Disallow: /includes/
+Disallow: /app/
+Disallow: /layouts/
 Disallow: /content/
 Disallow: /data/
 Disallow: /pages/
+Disallow: /admin/
 
 Sitemap: https://gastonkrabansky.fr/sitemap.xml

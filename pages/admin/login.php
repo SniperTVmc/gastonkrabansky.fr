@@ -1,15 +1,15 @@
 <?php
-session_start();
-if (isset($_SESSION['admin_logged']) && $_SESSION['admin_logged'] === true) {
+
+if (adminIsAuthenticated()) {
     header('Location: /admin/dashboard');
     exit;
 }
-require_once __DIR__ . '/../../includes/database.php';
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
     if (!empty($username) && !empty($password)) {
+        $pdo = databaseConnection();
         $stmt = $pdo->prepare('SELECT * FROM users WHERE username = ?');
         $stmt->execute([$username]);
         $user = $stmt->fetch();
@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $updateStmt = $pdo->prepare('UPDATE users SET password = ? WHERE id = ?');
                 $updateStmt->execute([$newHash, $user['id']]);
             }
+            session_regenerate_id(true);
             $_SESSION['admin_logged'] = true;
             $_SESSION['admin_user'] = $user['username'];
             header('Location: /admin/dashboard');
@@ -31,46 +32,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
 
-    <?php include __DIR__ . "/../../includes/admin/header.php"; ?>
+<div class="container admin-login-wrapper">
+    <div class="contact-form admin-login-box">
+        <div class="admin-login-header">
+            <i class="fa-solid fa-lock"></i>
+            <h1>Espace Admin</h1>
+            <p>Connexion sécurisée requise</p>
+        </div>
 
-    <body data-page="admin-login">
+        <?php if (!empty($error)): ?>
+            <div class="form-message error admin-error-msg">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
 
-    <div class="container admin-login-wrapper">
-        <div class="contact-form admin-login-box">
-            <div class="admin-login-header">
-                <i class="fa-solid fa-lock"></i>
-                <h1>Espace Admin</h1>
-                <p>Connexion sécurisée requise</p>
+        <form action="/admin" method="POST">
+            <div class="form-group">
+                <label for="username">Nom d'utilisateur <span class="required">*</span></label>
+                <input type="text" id="username" name="username" required placeholder="admin">
             </div>
 
-            <?php if (!empty($error)): ?>
-                <div class="form-message error admin-error-msg"><?= htmlspecialchars($error) ?></div>
-            <?php endif; ?>
-
-            <form action="/admin" method="POST">
-                <div class="form-group">
-                    <label for="username">Nom d'utilisateur <span class="required">*</span></label>
-                    <input type="text" id="username" name="username" required placeholder="admin">
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Mot de passe <span class="required">*</span></label>
-                    <input type="password" id="password" name="password" required placeholder="••••••••">
-                </div>
-
-                <button type="submit" class="btn btn-fill submit-btn">
-                    <i class="fa-solid fa-right-to-bracket"></i> Se connecter
-                </button>
-            </form>
-
-            <div class="admin-back-container">
-                <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
+            <div class="form-group">
+                <label for="password">Mot de passe <span class="required">*</span></label>
+                <input type="password" id="password" name="password" required placeholder="••••••••">
             </div>
+
+            <button type="submit" class="btn btn-fill submit-btn">
+                <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+            </button>
+        </form>
+
+        <div class="admin-back-container">
+            <a href="/" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Retour au site
+            </a>
         </div>
     </div>
-
-    </body>
-</html>
+</div>

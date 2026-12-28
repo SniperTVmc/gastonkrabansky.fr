@@ -2,7 +2,7 @@
   "id": "etoile-du-jeu",
   "rank": 2,
   "title": "L'Étoile du jeu - Association",
-  "image": "../../assets/images/projects/etoile-du-jeu.webp",
+  "image": "/assets/images/projects/etoile-du-jeu.webp",
   "image_alt": "Aperçu du site de l'association L'Étoile du jeu",
   "tech_tags": ["PHP", "HTML", "CSS", "JavaScript", "MySQL"],
   "stat_tags": ["2026"],

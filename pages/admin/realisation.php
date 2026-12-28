@@ -1,14 +1,7 @@
 <?php
-session_start();
-if (($_SESSION['admin_logged'] ?? false) !== true) {
-    header('Location: /admin');
-    exit;
-}
 
-require_once __DIR__ . '/../../includes/admin/realisations.php';
-
-$isNew = isset($_GET['new']);
-$id = trim((string) ($_GET['id'] ?? ''));
+$isNew = ($bodyPage ?? '') === 'admin-realisation-new' || isset($_GET['new']);
+$id = trim((string) ($routeParams['id'] ?? ($_GET['id'] ?? '')));
 $item = $isNew ? [
     'id' => '',
     'rank' => 0,
@@ -21,8 +14,8 @@ $item = $isNew ? [
     'realisation_details' => [],
 ] : adminLoadRealisation($id);
 if (!$isNew && !$item) {
-    http_response_code(404);
-    exit('Réalisation introuvable.');
+    $page_not_found = true;
+    return;
 }
 
 $referentiel = adminLoadReferentiel();
@@ -89,11 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<?php include __DIR__ . '/../../includes/admin/header.php'; ?>
-<body data-page="admin-realisations">
-<?php include __DIR__ . '/../../includes/admin/navbar.php'; ?>
+
 <div class="admin-main-content">
     <main class="admin-content-wrapper">
         <div class="admin-page-heading">
@@ -163,7 +152,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="admin-form-actions"><a href="/admin/realisations" class="btn btn-outline">Annuler</a><button type="submit" class="btn btn-fill"><i class="fas fa-save"></i> Enregistrer dans le JSON</button></div>
         </form>
     </main>
-    <?php include __DIR__ . '/../../includes/admin/footer.php'; ?>
 </div>
-</body>
-</html>

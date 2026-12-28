@@ -1,14 +1,17 @@
 RewriteEngine On
+DirectoryIndex index.php
 
 # Minimize the visibility of technical files and disable listings.
 <IfModule mod_autoindex.c>
     Options -Indexes
 </IfModule>
-RewriteRule (^|/)(?:\.git(?:/|$)|\.idea(?:/|$)|includes(?:/|$)) - [F,L,NC]
+RewriteRule (^|/)(?:\.git(?:/|$)|\.idea(?:/|$)) - [F,L,NC]
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
-# Keep environment files private, including deployment-specific variants.
 RewriteRule (^|/)\.env(?:\.[^/]+)?$ - [F,L,NC]
 RewriteRule \.(?:bak|conf|dist|ini|log|old|orig|save|sh|sql|swp|yml|yaml)$ - [F,L,NC]
+
+# Application, templates, and JSON content are only available through the front controller.
+RewriteRule ^(?:app|layouts|pages|content)(?:/|$) - [F,L,NC]
 
 # HTTP security headers.
 <IfModule mod_headers.c>
@@ -20,17 +23,12 @@ RewriteRule \.(?:bak|conf|dist|ini|log|old|orig|save|sh|sql|swp|yml|yaml)$ - [F,
     Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
     Header always set X-Permitted-Cross-Domain-Policies "none"
 
-    # HTML must be revalidated so page and content updates are visible quickly.
     <FilesMatch "\.(?:html?|php)$">
         Header set Cache-Control "no-cache, must-revalidate"
     </FilesMatch>
-
-    # These files are cacheable for a long time because their URLs are versioned in the HTML.
     <FilesMatch "\.(?:css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
-
-    # Images and documents keep a short cache to balance speed and update freshness.
     <FilesMatch "\.(?:avif|gif|ico|jpe?g|pdf|png|svg|webp|webmanifest)$">
         Header set Cache-Control "public, max-age=86400"
     </FilesMatch>
@@ -51,49 +49,7 @@ RewriteRule \.(?:bak|conf|dist|ini|log|old|orig|save|sh|sql|swp|yml|yaml)$ - [F,
     ExpiresByType application/manifest+json "access plus 1 day"
 </IfModule>
 
-# Backward compatibility with old public URLs.
-RewriteCond %{THE_REQUEST} \s/+pages/accueil\.php(?:[?\s])
-RewriteRule ^pages/accueil\.php$ / [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+pages/bts-sio/presentation\.php(?:[?\s])
-RewriteRule ^pages/bts-sio/presentation\.php$ /bts-sio [R=301,L]
-RewriteCond %{THE_REQUEST} \s/+pages/([^.]+)\.php(?:[?\s])
-RewriteRule ^pages/(.+)\.php$ /$1 [R=301,L,NE]
-
-# The home page is the only path whose name differs from the target file.
-RewriteRule ^$ pages/accueil.php [END]
-RewriteRule ^bts-sio/?$ pages/bts-sio/presentation.php [END]
-
-# Redirect the old product detail URLs to their human-readable versions.
-RewriteCond %{THE_REQUEST} \s/+projets/detail\?id=([^&\s]+) [NC]
-RewriteRule ^projets/detail$ /projets/%1? [R=301,L,NE]
-RewriteCond %{THE_REQUEST} \s/+experiences/detail\?id=([^&\s]+)&type=(scolaire|professionnel) [NC]
-RewriteRule ^experiences/detail$ /experiences/%2/%1? [R=301,L,NE]
-RewriteCond %{THE_REQUEST} \s/+bts-sio/realisations/detail\?id=([^&\s]+) [NC]
-RewriteRule ^bts-sio/realisations/detail$ /bts-sio/realisations/%1? [R=301,L,NE]
-RewriteCond %{THE_REQUEST} \s/+bts-sio/veilles/detail\?id=([^&\s]+) [NC]
-RewriteRule ^bts-sio/veilles/detail$ /bts-sio/veilles/%1? [R=301,L,NE]
-
-# Block direct access to internal scripts after legacy redirects.
-RewriteCond %{THE_REQUEST} \s/+pages(?:/|[?\s]) [NC]
-RewriteRule ^pages(?:/|$) - [F,L,NC]
-
-# Clear and stable URL paths for search engines.
-RewriteRule ^projets/([^/]+)/?$ pages/projets/detail.php?id=$1 [END,QSA]
-RewriteRule ^experiences/(scolaire|professionnel)/([^/]+)/?$ pages/experiences/detail.php?type=$1&id=$2 [END,QSA]
-RewriteRule ^bts-sio/realisations/([^/]+)/?$ pages/bts-sio/realisations/detail.php?id=$1 [END,QSA]
-RewriteRule ^bts-sio/veilles/([^/]+)/?$ pages/bts-sio/veilles/detail.php?id=$1 [END,QSA]
-
-# Going to /admin opens the login page.
-RewriteRule ^admin/?$ pages/admin/login.php [END]
-RewriteRule ^admin/realisations/new/?$ pages/admin/realisation.php?new=1 [END,QSA]
-RewriteRule ^admin/realisations/([^/]+)/?$ pages/admin/realisation.php?id=$1 [END,QSA,NE]
-RewriteRule ^admin/realisations/?$ pages/admin/realisations.php [END,QSA]
-
-# Any URL that corresponds to a file named pages/<route>.php is automatically routed.
-RewriteCond %{REQUEST_URI} !^/pages/
+# Send extensionless application URLs to the centralized router.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{DOCUMENT_ROOT}/pages/$1.php -f
-RewriteRule ^(.+?)/?$ pages/$1.php [END]
-
-ErrorDocument 404 /pages/404.php
+RewriteRule ^ index.php [END]

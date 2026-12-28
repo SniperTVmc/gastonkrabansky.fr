@@ -2,7 +2,7 @@
   "id": "portfolio",
   "rank": 1,
   "title": "Portfolio / Site web personnel",
-  "image": "../../assets/images/projects/portfolio.webp",
+  "image": "/assets/images/projects/portfolio.webp",
   "image_alt": "Aperçu du portfolio de Gaston Krabansky",
   "tech_tags": ["PHP", "HTML", "CSS", "JavaScript", "JSON"],
   "stat_tags": ["2025 - 2026"],

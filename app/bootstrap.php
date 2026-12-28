@@ -1,0 +1,21 @@
+<?php
+
+define('APP_ROOT', dirname(__DIR__));
+
+require_once APP_ROOT . '/app/services/database.php';
+loadEnv(APP_ROOT . '/.env');
+
+require_once APP_ROOT . '/app/config/seo.php';
+require_once APP_ROOT . '/app/core/auth.php';
+require_once APP_ROOT . '/app/core/view.php';
+require_once APP_ROOT . '/app/core/router.php';
+
+require_once APP_ROOT . '/app/services/realisations.php';
+require_once APP_ROOT . '/app/loaders/experiences.php';
+require_once APP_ROOT . '/app/loaders/projets.php';
+require_once APP_ROOT . '/app/loaders/realisations.php';
+require_once APP_ROOT . '/app/loaders/veilles.php';
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
