@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/analytics.php';
 
+if (!analytics_allowed()) {
+    return;
+}
+
 try {
     require_once __DIR__ . '/database.php';
 } catch (Throwable $e) {
@@ -10,7 +14,7 @@ try {
     return;
 }
 
-if (!isset($pdo) || !analytics_allowed()) {
+if (!isset($pdo)) {
     return;
 }
 

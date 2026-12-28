@@ -50,8 +50,11 @@
                 <i class="fas fa-user-shield"></i> <?= htmlspecialchars($_SESSION['admin_user']) ?>
             </div>
         <?php endif; ?>
-        <a href="/admin/logout" class="admin-logout-btn">
-            <i class="fas fa-power-off"></i> Déconnexion
-        </a>
+        <form method="post" action="/admin/logout" class="admin-logout-form">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CsrfTokenManager::token(), ENT_QUOTES, 'UTF-8') ?>">
+            <button type="submit" class="admin-logout-btn">
+                <i class="fas fa-power-off"></i> Déconnexion
+            </button>
+        </form>
     </div>
 </aside>

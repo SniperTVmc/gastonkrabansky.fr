@@ -4,7 +4,7 @@ RewriteEngine On
 <IfModule mod_autoindex.c>
     Options -Indexes
 </IfModule>
-RewriteRule (^|/)(?:\.git(?:/|$)|\.idea(?:/|$)|includes(?:/|$)) - [F,L,NC]
+RewriteRule (^|/)(?:\.git(?:/|$)|\.idea(?:/|$)|includes(?:/|$)|app(?:/|$)) - [F,L,NC]
 RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L,NC]
 # Keep environment files private, including deployment-specific variants.
 RewriteRule (^|/)\.env(?:\.[^/]+)?$ - [F,L,NC]
@@ -59,9 +59,22 @@ RewriteRule ^pages/bts-sio/presentation\.php$ /bts-sio [R=301,L]
 RewriteCond %{THE_REQUEST} \s/+pages/([^.]+)\.php(?:[?\s])
 RewriteRule ^pages/(.+)\.php$ /$1 [R=301,L,NE]
 
-# The home page is the only path whose name differs from the target file.
-RewriteRule ^$ pages/accueil.php [END]
-RewriteRule ^bts-sio/?$ pages/bts-sio/presentation.php [END]
+# Clean public routes dispatch through the front controller.
+RewriteRule ^$ index.php?route=home [END,QSA]
+RewriteRule ^accueil/?$ index.php?route=home [END,QSA]
+RewriteRule ^competences/?$ index.php?route=skills [END,QSA]
+RewriteRule ^contact/?$ index.php?route=contact [END,QSA]
+RewriteRule ^cv/?$ index.php?route=cv [END,QSA]
+RewriteRule ^mentions-legales/?$ index.php?route=legal-notice [END,QSA]
+RewriteRule ^politique-cookies/?$ index.php?route=cookie-policy [END,QSA]
+RewriteRule ^politique-de-confidentialite/?$ index.php?route=privacy-policy [END,QSA]
+RewriteRule ^404/?$ index.php?route=not-found [END,QSA]
+RewriteRule ^projets/?$ index.php?route=projects.index [END,QSA]
+RewriteRule ^experiences/?$ index.php?route=experiences.index [END,QSA]
+RewriteRule ^bts-sio/?$ index.php?route=bts.presentation [END,QSA]
+RewriteRule ^bts-sio/presentation/?$ index.php?route=bts.presentation [END,QSA]
+RewriteRule ^bts-sio/realisations/?$ index.php?route=bts.realisations.index [END,QSA]
+RewriteRule ^bts-sio/veilles/?$ index.php?route=bts.veilles.index [END,QSA]
 
 # Redirect the old product detail URLs to their human-readable versions.
 RewriteCond %{THE_REQUEST} \s/+projets/detail\?id=([^&\s]+) [NC]
@@ -78,26 +91,27 @@ RewriteCond %{THE_REQUEST} \s/+pages(?:/|[?\s]) [NC]
 RewriteRule ^pages(?:/|$) - [F,L,NC]
 
 # Clear and stable URL paths for search engines.
-RewriteRule ^projets/([^/]+)/?$ pages/projets/detail.php?id=$1 [END,QSA]
-RewriteRule ^experiences/(scolaire|professionnel)/([^/]+)/?$ pages/experiences/detail.php?type=$1&id=$2 [END,QSA]
-RewriteRule ^bts-sio/realisations/([^/]+)/?$ pages/bts-sio/realisations/detail.php?id=$1 [END,QSA]
-RewriteRule ^bts-sio/veilles/([^/]+)/?$ pages/bts-sio/veilles/detail.php?id=$1 [END,QSA]
+RewriteRule ^projets/([^/]+)/?$ index.php?route=projects.detail&id=$1 [END,QSA]
+RewriteRule ^experiences/(scolaire|professionnel)/([^/]+)/?$ index.php?route=experiences.detail&type=$1&id=$2 [END,QSA]
+RewriteRule ^bts-sio/realisations/([^/]+)/?$ index.php?route=bts.realisations.detail&id=$1 [END,QSA]
+RewriteRule ^bts-sio/veilles/([^/]+)/?$ index.php?route=bts.veilles.detail&id=$1 [END,QSA]
 
-# Going to /admin opens the login page.
-RewriteRule ^admin/?$ pages/admin/login.php [END]
-RewriteRule ^admin/realisations/new/?$ pages/admin/realisation.php?new=1 [END,QSA]
-RewriteRule ^admin/realisations/([^/]+)/?$ pages/admin/realisation.php?id=$1 [END,QSA,NE]
-RewriteRule ^admin/realisations/?$ pages/admin/realisations.php [END,QSA]
+# Les URL de l’administration passent par le contrôleur frontal.
+RewriteRule ^admin/?$ index.php?route=admin.login [END,QSA]
+RewriteRule ^admin/login/?$ index.php?route=admin.login [END,QSA]
+RewriteRule ^admin/dashboard/?$ index.php?route=admin.dashboard [END,QSA]
+RewriteRule ^admin/logout/?$ index.php?route=admin.logout [END,QSA]
+RewriteRule ^admin/realisation/?$ index.php?route=admin.realisation.new [END,QSA]
+RewriteRule ^admin/realisations/new/?$ index.php?route=admin.realisation.new [END,QSA]
+RewriteRule ^admin/realisations/([^/]+)/?$ index.php?route=admin.realisation.edit&id=$1 [END,QSA]
+RewriteRule ^admin/realisations/?$ index.php?route=admin.realisations.index [END,QSA]
 
-# Analytics dashboard: each category has an isolated, prepared-query view.
-RewriteRule ^(?:admin/)?stats/(acquisition|audience|content|interactions|technology|geography)/?$ pages/admin/stats/$1.php [END,QSA,NE]
-RewriteRule ^(?:admin/)?stats/?$ pages/admin/stats/index.php [END,QSA]
+# Les anciennes URL de statistiques restent des alias des sections.
+RewriteRule ^(?:admin/)?stats/(acquisition|audience|content|interactions|technology|geography)/?$ index.php?route=admin.stats&section=$1 [END,QSA,NE]
+RewriteRule ^(?:admin/)?stats/index/?$ index.php?route=admin.stats&section=summary [END,QSA]
+RewriteRule ^(?:admin/)?stats/?$ index.php?route=admin.stats&section=summary [END,QSA]
 
-# Any URL that corresponds to a file named pages/<route>.php is automatically routed.
-RewriteCond %{REQUEST_URI} !^/pages/
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{DOCUMENT_ROOT}/pages/$1.php -f
-RewriteRule ^(.+?)/?$ pages/$1.php [END]
+# The analytics endpoint keeps its existing public URL.
+RewriteRule ^api/track\.php$ index.php?route=analytics.collect [END,QSA]
 
-ErrorDocument 404 /pages/404.php
+ErrorDocument 404 /index.php?route=not-found

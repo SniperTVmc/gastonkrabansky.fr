@@ -54,9 +54,14 @@ function getReferentielOfficiel(): array
     return [];
 }
 
-function renderRealisationsPageHtml(string $detailLinkBase = '/bts-sio/realisations/'): string
+function renderRealisationsPageHtml(
+    string $detailLinkBase = '/bts-sio/realisations/',
+    ?array $realisationData = null,
+    ?array $referentielData = null
+): string
 {
-    $realisations = getAllRealisationsData();
+    $realisations = $realisationData ?? getAllRealisationsData();
+    $referentiel = $referentielData ?? getReferentielOfficiel();
 
     $html = '<section class="container">' . "\n";
     $html .= '    <div style="display: flex; flex-direction: column; gap: 30px;">' . "\n";
@@ -70,10 +75,10 @@ function renderRealisationsPageHtml(string $detailLinkBase = '/bts-sio/realisati
             $period = htmlspecialchars($item['period'] ?? '', ENT_QUOTES, 'UTF-8');
             $icon = htmlspecialchars($item['icon'] ?? 'fas fa-laptop-code', ENT_QUOTES, 'UTF-8');
             $detailUrl = $detailLinkBase . urlencode($id);
-            $referentiel = array_values(getReferentielOfficiel());
+            $referentielBlocks = array_values($referentiel);
             $blocsMobilises = array_filter(
                 array_map(
-                    static fn($index) => $referentiel[(int) $index]['nom'] ?? null,
+                    static fn($index) => $referentielBlocks[(int) $index]['nom'] ?? null,
                     (array) ($item['blocs_mobilises'] ?? [])
                 )
             );
@@ -107,7 +112,7 @@ function renderRealisationsPageHtml(string $detailLinkBase = '/bts-sio/realisati
     return $html;
 }
 
-function renderRealisationsDetailHtml($item): string
+function renderRealisationsDetailHtml($item, ?array $referentielData = null): string
 {
     if (!$item) {
         $html = '<section class="container">' . "\n";
@@ -125,7 +130,7 @@ function renderRealisationsDetailHtml($item): string
     $description = trim((string) ($item['description'] ?? ''));
     $link = $item['link'] ?? null;
     $projetDetails = $item['realisation_details'] ?? [];
-    $referentielOfficiel = getReferentielOfficiel();
+    $referentielOfficiel = $referentielData ?? getReferentielOfficiel();
 
     $html = '<section class="container">' . "\n";
     $html .= '    <a href="/bts-sio/realisations" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux réalisations</a>' . "\n\n";

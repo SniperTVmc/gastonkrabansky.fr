@@ -151,10 +151,14 @@ function renderParcoursDetailHtml($item): string
     return $html;
 }
 
-function renderParcoursTimelineHtml(string $basePath = '/experiences/'): string
+function renderParcoursTimelineHtml(
+    string $basePath = '/experiences/',
+    ?array $professionalData = null,
+    ?array $schoolData = null
+): string
 {
-    $proItems = getParcoursDataByType('professionnel');
-    $scolaireItems = getParcoursDataByType('scolaire');
+    $proItems = $professionalData ?? getParcoursDataByType('professionnel');
+    $scolaireItems = $schoolData ?? getParcoursDataByType('scolaire');
 
     $html = '<section class="container">' . "\n";
     $html .= '    <div class="tab-buttons">' . "\n";

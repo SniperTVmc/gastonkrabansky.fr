@@ -42,7 +42,7 @@
                     <li><strong>analytics_visitor</strong> : permet de distinguer un visiteur récurrent sans stocker directement son adresse IP, conservé au maximum deux ans ;</li>
                     <li><strong>analytics_consent</strong> : mémorise le choix relatif au suivi lorsqu’un mécanisme de consentement est disponible.</li>
                 </ul>
-                <p>Ces cookies sont activés par défaut et servent à mesurer l’audience, les parcours et les performances du site. Vous pouvez les refuser via le bandeau ou modifier votre choix depuis cette page. Le détail des données associées est présenté dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
+                <p>Ces cookies ne sont créés et utilisés qu’après votre accord. Ils servent à mesurer l’audience, les parcours et les performances du site. Vous pouvez refuser le suivi ou retirer votre accord depuis cette page ; cela n’empêche pas la consultation du site. Le détail des données associées est présenté dans la <a href="/politique-de-confidentialite">politique de confidentialité</a>.</p>
             </section>
 
             <section class="info-block">

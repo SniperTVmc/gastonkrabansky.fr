@@ -39,8 +39,15 @@ if (burger && navLinks) {
     });
 }
 
-// Track CV download action
+function readAnalyticsConsent() {
+    return document.cookie.split(';').map(cookie => cookie.trim())
+        .find(cookie => cookie.startsWith('analytics_consent='))?.slice('analytics_consent='.length);
+}
+
+// Le consentement est relu avant chaque envoi, y compris après un retrait dans un autre onglet.
 function trackAction(actionType, targetDetail) {
+    if (readAnalyticsConsent() !== '1') return;
+
     const payload = {
         event_type: actionType,
         target_label: targetDetail,
@@ -67,12 +74,11 @@ function trackAction(actionType, targetDetail) {
 document.addEventListener('DOMContentLoaded', () => {
     const cookieBanner = document.getElementById('cookie-banner');
     const resetCookieChoice = document.querySelector('[data-cookie-reset]');
-    const cookieConsent = document.cookie
-        .split('; ')
-        .find(row => row.startsWith('analytics_consent='))
-        ?.split('=')[1];
+    const cookieConsent = readAnalyticsConsent();
+    const hasConsentChoice = cookieConsent === '0' || cookieConsent === '1';
+    const analyticsAccepted = cookieConsent === '1';
 
-    if (cookieBanner && !cookieConsent) {
+    if (cookieBanner && !hasConsentChoice) {
         cookieBanner.hidden = false;
     }
 
@@ -92,11 +98,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     resetCookieChoice?.addEventListener('click', () => {
         document.cookie = 'analytics_consent=; max-age=0; path=/; samesite=lax';
+        document.cookie = 'analytics_session=; max-age=0; path=/; samesite=lax';
+        document.cookie = 'analytics_visitor=; max-age=0; path=/; samesite=lax';
         window.location.reload();
     });
 
+    if (!analyticsAccepted) return;
+
     const startedAt = performance.now();
     const send = (payload) => {
+        if (readAnalyticsConsent() !== '1') return;
         const body = JSON.stringify(payload);
         if (navigator.sendBeacon) {
             navigator.sendBeacon('/api/track.php', new Blob([body], {type: 'application/json'}));
@@ -120,6 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let maxScroll = 0;
     window.addEventListener('scroll', () => {
+        if (readAnalyticsConsent() !== '1') return;
         const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
         if (pageHeight <= 0) return;
         const depth = Math.min(100, Math.round((window.scrollY / pageHeight) * 100));
@@ -130,6 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, {passive: true});
 
     window.addEventListener('load', () => {
+        if (readAnalyticsConsent() !== '1') return;
         const navigation = performance.getEntriesByType('navigation')[0];
         if (!navigation) return;
         send({
@@ -144,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, {once: true});
 
     window.addEventListener('pagehide', () => {
+        if (readAnalyticsConsent() !== '1') return;
         send({
             event_type: 'session_end',
             page_url: window.location.href,

@@ -11,4 +11,4 @@
   Standards : HTML5, CSS3, JavaScript, PHP Natif
   Technologies : Java, Python, PHP, SQL, Linux, Docker
   Hébergement : France
-  Données : Fichiers JSON, aucune base de données
+  Données : Fichiers JSON et base de données MySQL via PDO

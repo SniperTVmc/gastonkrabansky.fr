@@ -11,6 +11,9 @@ It is designed to be responsive and user-friendly, providing visitors with an en
 - Contact form for inquiries
 - Responsive design for mobile and desktop users
 
+## Architecture
+Apache route patterns are defined in `.htaccess` and dispatched from `index.php` through the allowlisted front controller in `app/Core/FrontController.php`. Public page orchestration, JSON content access, and shared layouts live under `app/Controllers`, `app/Models`, and `app/Views`; some admin and statistics handlers remain transitional scripts under `pages/`.
+
 ## Installation
 To set up the website on your own server, follow these steps:
 1. Ensure that your server meets the requirements for running PHP applications.

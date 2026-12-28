@@ -2,8 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Privacy-preserving analytics collector. Every public helper is deliberately
- * best-effort: analytics must never prevent a page or API response.
+ * La collecte respecte le consentement et ne doit jamais bloquer
+ * la réponse d’une page ou de l’API.
  */
 function analytics_uuid_v4(): string
 {
@@ -27,14 +27,7 @@ function analytics_log_error(Throwable $error): void
 
 function analytics_allowed(): bool
 {
-    if (!array_key_exists('analytics_consent', $_COOKIE)) {
-        return true;
-    }
-    return in_array(
-        strtolower((string) $_COOKIE['analytics_consent']),
-        ['1', 'true', 'yes', 'accept'],
-        true
-    );
+    return ($_COOKIE['analytics_consent'] ?? null) === '1';
 }
 
 function analytics_url(?string $url): string
@@ -304,59 +297,60 @@ function analytics_event(
         return false;
     }
 
-    function analytics_interaction(
-        PDO $pdo,
-        ?array $session,
-        string $type,
-        array $payload = []
-    ): bool {
-        return analytics_event($pdo, $session, $type, $payload);
-    }
+}
 
-    function analytics_performance(
-        PDO $pdo,
-        ?array $session,
-        array $payload
-    ): bool {
-        if (!$session || !analytics_allowed()) {
-            return false;
-        }
-        try {
-            $stmt = $pdo->prepare(
-                'INSERT INTO analytics_performance (session_id, page_url, connection_type, navigation_type, ttfb_ms, fcp_ms, lcp_ms, cls, inp_ms, dom_ready_ms, load_complete_ms, recorded_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())'
-            );
-            $int = static function ($value): ?int {
-                return is_numeric($value)
-                    ? max(0, min((int) $value, 86400000))
-                    : null;
-            };
-            $decimal = static function ($value): ?float {
-                return is_numeric($value)
-                    ? max(0, min((float) $value, 1000))
-                    : null;
-            };
-            $stmt->execute([
-                $session['id'],
-                analytics_url(
-                    $payload['page_url'] ?? ($_SERVER['REQUEST_URI'] ?? '/')
-                ),
-                substr((string) ($payload['connection_type'] ?? ''), 0, 30) ?:
-                    null,
-                substr((string) ($payload['navigation_type'] ?? ''), 0, 30) ?:
-                    null,
-                $int($payload['ttfb_ms'] ?? null),
-                $int($payload['fcp_ms'] ?? null),
-                $int($payload['lcp_ms'] ?? null),
-                $decimal($payload['cls'] ?? null),
-                $int($payload['inp_ms'] ?? null),
-                $int($payload['dom_ready_ms'] ?? null),
-                $int($payload['load_complete_ms'] ?? null),
-            ]);
-            return true;
-        } catch (Throwable $e) {
-            analytics_log_error($e);
-            return false;
-        }
+function analytics_interaction(
+    PDO $pdo,
+    ?array $session,
+    string $type,
+    array $payload = []
+): bool {
+    return analytics_event($pdo, $session, $type, $payload);
+}
+
+function analytics_performance(
+    PDO $pdo,
+    ?array $session,
+    array $payload
+): bool {
+    if (!$session || !analytics_allowed()) {
+        return false;
+    }
+    try {
+        $stmt = $pdo->prepare(
+            'INSERT INTO analytics_performance (session_id, page_url, connection_type, navigation_type, ttfb_ms, fcp_ms, lcp_ms, cls, inp_ms, dom_ready_ms, load_complete_ms, recorded_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())'
+        );
+        $int = static function ($value): ?int {
+            return is_numeric($value)
+                ? max(0, min((int) $value, 86400000))
+                : null;
+        };
+        $decimal = static function ($value): ?float {
+            return is_numeric($value)
+                ? max(0, min((float) $value, 1000))
+                : null;
+        };
+        $stmt->execute([
+            $session['id'],
+            analytics_url(
+                $payload['page_url'] ?? ($_SERVER['REQUEST_URI'] ?? '/')
+            ),
+            substr((string) ($payload['connection_type'] ?? ''), 0, 30) ?:
+                null,
+            substr((string) ($payload['navigation_type'] ?? ''), 0, 30) ?:
+                null,
+            $int($payload['ttfb_ms'] ?? null),
+            $int($payload['fcp_ms'] ?? null),
+            $int($payload['lcp_ms'] ?? null),
+            $decimal($payload['cls'] ?? null),
+            $int($payload['inp_ms'] ?? null),
+            $int($payload['dom_ready_ms'] ?? null),
+            $int($payload['load_complete_ms'] ?? null),
+        ]);
+        return true;
+    } catch (Throwable $e) {
+        analytics_log_error($e);
+        return false;
     }
 }
 

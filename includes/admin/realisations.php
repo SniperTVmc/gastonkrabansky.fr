@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/../../app/Core/CsrfTokenManager.php';
+
 function adminRealisationDirectory(): string
 {
     return __DIR__ . '/../../content/bts-sio/realisations/';
@@ -107,14 +109,10 @@ function adminLoadReferentiel(): array
 
 function adminCsrfToken(): string
 {
-    if (empty($_SESSION['admin_csrf'])) {
-        $_SESSION['admin_csrf'] = bin2hex(random_bytes(32));
-    }
-    return $_SESSION['admin_csrf'];
+    return CsrfTokenManager::token();
 }
 
 function adminCheckCsrf(string $token): bool
 {
-    $sessionToken = (string) ($_SESSION['admin_csrf'] ?? '');
-    return $sessionToken !== '' && hash_equals($sessionToken, $token);
+    return CsrfTokenManager::isValid($token);
 }

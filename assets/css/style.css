@@ -434,6 +434,88 @@ h1 span {
     box-shadow: 0 10px 20px rgba(223, 155, 103, 0.3);
 }
 
+.social-icons.footer-social-links {
+    margin-top: 15px;
+}
+
+.social-icons.social-links-centered {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.skills-education {
+    margin-top: 40px;
+    text-align: center;
+}
+
+.skills-education-title {
+    justify-content: center;
+}
+
+.cv-side-note {
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.cv-mobile-note {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.bts-options-intro {
+    margin-bottom: 15px;
+}
+
+.bts-options-list {
+    margin-left: 20px;
+}
+
+.bts-options-list li {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.bts-options-list li:last-child {
+    margin-bottom: 0;
+}
+
+.bts-options-list strong {
+    color: var(--text-color);
+}
+
+.bts-options-list .bts-option-slam {
+    color: var(--main-color);
+}
+
+.bts-blocks-title {
+    margin-top: 60px;
+}
+
+.bts-block-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: 8px;
+}
+
+.bts-e5 {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.bts-e5-title {
+    justify-content: center;
+}
+
+.bts-e5-intro {
+    margin-bottom: 20px;
+}
+
+.bts-e5-grid {
+    text-align: left;
+}
+
 /* --- FOOTER --- */
 footer {
     text-align: center;

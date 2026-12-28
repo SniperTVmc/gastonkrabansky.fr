@@ -4,5 +4,6 @@ Disallow: /includes/
 Disallow: /content/
 Disallow: /data/
 Disallow: /pages/
+Disallow: /app/
 
 Sitemap: https://gastonkrabansky.fr/sitemap.xml

@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 if (isset($_SESSION['admin_logged']) && $_SESSION['admin_logged'] === true) {
     header('Location: /admin/dashboard');
     exit;
@@ -7,9 +9,15 @@ if (isset($_SESSION['admin_logged']) && $_SESSION['admin_logged'] === true) {
 require_once __DIR__ . '/../../includes/database.php';
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = trim($_POST['username'] ?? '');
-    $password = $_POST['password'] ?? '';
-    if (!empty($username) && !empty($password)) {
+    if (!CsrfTokenManager::isValid((string) ($_POST['csrf_token'] ?? ''))) {
+        $error = 'La session du formulaire a expiré. Rechargez la page et recommencez.';
+    } else {
+        $usernameValue = $_POST['username'] ?? '';
+        $passwordValue = $_POST['password'] ?? '';
+        $username = is_string($usernameValue) ? trim($usernameValue) : '';
+        $password = is_string($passwordValue) ? $passwordValue : '';
+    }
+    if ($error === '' && $username !== '' && $password !== '') {
         $stmt = $pdo->prepare('SELECT * FROM users WHERE username = ?');
         $stmt->execute([$username]);
         $user = $stmt->fetch();
@@ -19,6 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $updateStmt = $pdo->prepare('UPDATE users SET password = ? WHERE id = ?');
                 $updateStmt->execute([$newHash, $user['id']]);
             }
+            SessionManager::regenerate();
+            unset($_SESSION['admin_csrf']);
             $_SESSION['admin_logged'] = true;
             $_SESSION['admin_user'] = $user['username'];
             header('Location: /admin/dashboard');
@@ -26,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $error = 'Identifiant ou mot de passe incorrect.';
         }
-    } else {
+    } elseif ($error === '' && ($username === '' || $password === '')) {
         $error = 'Veuillez remplir tous les champs.';
     }
 }
@@ -47,10 +57,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
 
             <?php if (!empty($error)): ?>
-                <div class="form-message error admin-error-msg"><?= htmlspecialchars($error) ?></div>
+                <div class="form-message error admin-error-msg"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div>
             <?php endif; ?>
 
             <form action="/admin" method="POST">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(CsrfTokenManager::token(), ENT_QUOTES, 'UTF-8') ?>">
                 <div class="form-group">
                     <label for="username">Nom d'utilisateur <span class="required">*</span></label>
                     <input type="text" id="username" name="username" required placeholder="admin">

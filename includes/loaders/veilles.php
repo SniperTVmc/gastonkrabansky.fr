@@ -44,9 +44,12 @@ function getVeilleItemById($id)
     return null;
 }
 
-function renderVeilleGridHtml(string $detailLinkBase = '/bts-sio/veilles/'): string
+function renderVeilleGridHtml(
+    string $detailLinkBase = '/bts-sio/veilles/',
+    ?array $veilleData = null
+): string
 {
-    $veilles = getAllVeillesData();
+    $veilles = $veilleData ?? getAllVeillesData();
 
     $html = '<section class="container">' . "\n";
     $html .= '    <div class="card-grid">' . "\n\n";

@@ -1,0 +1,88 @@
+<?php include $viewRoot . '/partials/page-banners.php'; ?>
+
+
+
+
+        
+        
+
+
+        
+        
+
+
+        
+        
+
+
+        
+        
+        <section class="container">
+            <div class="skills-grid-modern">
+
+                
+                <div class="skill-category">
+                    <div class="category-header">
+                        <i class="fas fa-code"></i>
+                        <h3>Programmation</h3>
+                    </div>
+                    <ul>
+                        <li class="has-tooltip" data-tooltip="4 années d'expérience à travers différents projets personnels et scolaires.">
+                            <strong>Java :</strong> POO avancée, Maven/Gradle, projets personnels <i class="fas fa-question info-icon"></i>
+                        </li>
+                        <li class="has-tooltip" data-tooltip="4 années d'expérience grâce à mes études.">
+                            <strong>Python :</strong> Scripts, automatisation, projets scolaires et pro <i class="fas fa-question info-icon"></i>
+                        </li>
+                        <li class="has-tooltip" data-tooltip="1 année d'expérience grâce à mes études.">
+                            <strong>PHP :</strong> Développement web dynamique, bases de données <i class="fas fa-question info-icon"></i>
+                        </li>
+                        <li class="has-tooltip" data-tooltip="Connaissances en HTML5, CSS3 et JavaScript, notamment via ce site.">
+                            <strong>Web :</strong> HTML5, CSS3, JavaScript <i class="fas fa-question info-icon"></i>
+                        </li>
+                        <li><strong>Bases de données :</strong> SQL (Conception, gestion & requêtes)</li>
+                    </ul>
+                </div>
+
+                
+                <div class="skill-category">
+                    <div class="category-header">
+                        <i class="fas fa-server"></i>
+                        <h3>Systèmes & Réseaux</h3>
+                    </div>
+                    <ul>
+                        <li><strong>OS :</strong> Administration Linux (Debian) & Windows</li>
+                        <li class="has-tooltip" data-tooltip="Déploiement et gestion de serveurs Web (Apache) et serveurs Mail (Poste.io).">
+                            <strong>Services web :</strong> Apache2, Poste.io, phpMyAdmin <i class="fas fa-question info-icon"></i>
+                        </li>
+                        <li><strong>Bases de données :</strong> MariaDB & MySQL (installation, configuration)</li>
+                        <li><strong>Sécurité :</strong> Gestion SSL/TLS (Certbot), pare-feu (UFW), bonnes pratiques</li>
+                    </ul>
+                </div>
+
+                
+                <div class="skill-category skill-category-full">
+                    <div class="category-header">
+                        <i class="fas fa-tools"></i>
+                        <h3>Outils, Méthodes & Environnements</h3>
+                    </div>
+                    
+                    <ul class="skills-list-grid">
+                        <li><strong>Versioning :</strong> Git & GitHub (workflows, Pull Requests, Actions)</li>
+                        <li><strong>Infrastructure :</strong> Pterodactyl et Pelican</li>
+                        <li><strong>Domaine :</strong> Cloudflare (DNS, sécurité)</li>
+                        <li><strong>IDE :</strong> Suite JetBrains, VS Code, Visual Studio</li>
+                        <li><strong>IA :</strong> Utilisation raisonnée et contrôle du code généré</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="info-block skills-education">
+                <h3 class="skills-education-title"><i class="fas fa-school"></i> Compétences validées dans le cadre du BTS SIO</h3>
+                <p>
+                    Pour plus d’informations sur les compétences acquises et validées dans le cadre de mon BTS SIO,
+                    rendez-vous sur la page <a href="/bts-sio">BTS SIO</a> et consultez mes
+                    <a href="/bts-sio/realisations">réalisations présentées pour l’épreuve E5</a>.
+                </p>
+            </div>
+        </section>

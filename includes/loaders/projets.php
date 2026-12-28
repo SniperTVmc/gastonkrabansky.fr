@@ -163,9 +163,12 @@ function renderProjetDetailHtml($item): string
     return $html;
 }
 
-function renderProjetsGridHtml(string $detailLinkBase = '/projets/'): string
+function renderProjetsGridHtml(
+    string $detailLinkBase = '/projets/',
+    ?array $projectData = null
+): string
 {
-    $projets = getAllProjetsData();
+    $projets = $projectData ?? getAllProjetsData();
 
     $html = '<section class="container">' . "\n";
     $html .= '    <div class="card-grid">' . "\n\n";
