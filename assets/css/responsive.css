@@ -98,6 +98,27 @@
         right: 0;
     }
 
+    .nav-links .nav-admin-area {
+        width: calc(100% - 12%);
+        justify-content: space-between;
+        margin: 18px 6% 24px !important;
+        padding: 8px 10px;
+        border-top: 1px solid rgba(223, 155, 103, .28);
+        border-left: 0;
+    }
+
+    .nav-admin-profile { flex: 1; min-width: 0; }
+    .nav-admin-copy strong { max-width: none; }
+    .nav-links .notification-widget--navbar .notification-menu {
+        position: fixed;
+        top: calc(var(--nav-height) + 12px);
+        right: 16px;
+        bottom: auto;
+        left: auto;
+        width: min(360px, calc(100vw - 32px));
+        max-height: calc(100vh - var(--nav-height) - 24px);
+    }
+
     .burger {
         display: block;
     }

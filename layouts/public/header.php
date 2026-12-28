@@ -77,6 +77,7 @@ $asset_version = static function (string $path): string {
 
     <!-- Scripts -->
     <script src="/assets/js/main.js<?= $asset_version('/assets/js/main.js') ?>" defer></script>
+    <script src="/assets/js/notifications.js<?= $asset_version('/assets/js/notifications.js') ?>" defer></script>
     <script src="/assets/js/navigation.js<?= $asset_version('/assets/js/navigation.js') ?>" defer></script>
     <script src="/assets/js/components.js<?= $asset_version('/assets/js/components.js') ?>" defer></script>
 

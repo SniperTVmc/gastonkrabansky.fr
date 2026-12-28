@@ -45,5 +45,13 @@ return [
         '/admin/realisations' => ['page' => 'admin/realisations.php', 'seo' => 'admin', 'body_page' => 'admin-realisations'],
         '/admin/realisations/new' => ['page' => 'admin/realisation.php', 'seo' => 'admin', 'body_page' => 'admin-realisation-new'],
         '/admin/realisations/{id}' => ['page' => 'admin/realisation.php', 'seo' => 'admin', 'body_page' => 'admin-realisations'],
+        '/admin/messages' => ['page' => 'admin/messages.php', 'seo' => 'admin', 'body_page' => 'admin-messages'],
+        '/admin/messages/{id}' => [
+            'page' => 'admin/message.php',
+            'seo' => 'admin',
+            'body_page' => 'admin-message',
+            'constraints' => ['id' => '[1-9][0-9]*'],
+        ],
+        '/admin/notifications' => ['page' => 'admin/notifications.php', 'seo' => 'admin', 'body_page' => 'admin-notifications'],
     ],
 ];

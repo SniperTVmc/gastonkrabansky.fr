@@ -21,12 +21,22 @@
         <li><a href="/contact" data-nav="contact">Contact</a></li>
 
         <?php if (isset($_SESSION['admin_logged']) && $_SESSION['admin_logged'] === true): ?>
-            <li>
-                <a href="/admin/dashboard" data-nav="admin" title="Tableau de bord Admin">
-                    <i class="fas fa-user-shield"></i>
+            <li class="nav-admin-area">
+                <a href="/admin/dashboard" class="nav-admin-profile" title="Ouvrir l’administration">
+                    <span class="nav-admin-avatar"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+                    <span class="nav-admin-copy">
+                        <small>Espace admin</small>
+                        <strong><?= htmlspecialchars((string) ($_SESSION['admin_user'] ?? 'Admin'), ENT_QUOTES, 'UTF-8') ?></strong>
+                    </span>
                 </a>
+                <?php
+                    $notificationWidgetClass = 'notification-widget--navbar';
+                    $notificationWidgetId = 'public-notification-widget';
+                    require APP_ROOT . '/layouts/shared/notification-widget.php';
+                ?>
             </li>
         <?php endif; ?>
+
     </ul>
     <button class="burger" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
 </nav>
