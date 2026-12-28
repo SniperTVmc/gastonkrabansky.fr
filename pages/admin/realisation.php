@@ -85,54 +85,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="admin-main-content">
     <main class="admin-content-wrapper">
-        <div class="admin-page-heading">
+        <div class="admin-page-heading admin-realisation-heading">
             <div>
-                <a href="/admin/realisations" class="back-link"><i class="fas fa-arrow-left"></i> Retour aux réalisations</a>
-                <span class="admin-eyebrow"><?= $isNew ? 'Nouvelle fiche JSON' : 'Édition JSON · ' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?></span>
-                <h1><?= $isNew ? 'Créer une réalisation' : 'Modifier la réalisation' ?></h1>
+                <a href="/admin/realisations" class="admin-back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Toutes les réalisations</a>
+                <span class="admin-eyebrow"><?= $isNew ? 'Nouvelle fiche' : 'Édition de la fiche · ' . htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?></span>
+                <h1><?= $isNew ? 'Ajouter une réalisation' : 'Personnaliser la réalisation' ?></h1>
+                <p><?= $isNew ? 'Renseignez les informations qui seront présentées sur le site.' : 'Mettez à jour les informations et les compétences de ce projet.' ?></p>
             </div>
+            <span class="admin-realisation-mode"><i class="fas <?= $isNew ? 'fa-circle-plus' : 'fa-pen-to-square' ?>" aria-hidden="true"></i> <?= $isNew ? 'Création' : 'Modification' ?></span>
         </div>
 
         <?php if ($error): ?><div class="admin-notice admin-notice-warning" role="alert"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></div><?php endif; ?>
 
         <form method="post" action="<?= htmlspecialchars($isNew ? '/admin/realisations/new' : '/admin/realisations/' . rawurlencode($id), ENT_QUOTES, 'UTF-8') ?>" class="admin-realisation-form">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(adminCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
-            <section class="admin-card">
-                <h2 class="admin-card-title"><i class="fas fa-circle-info"></i> Informations générales</h2>
+            <section class="admin-card admin-editor-card">
+                <div class="admin-editor-section-heading">
+                    <span class="admin-editor-section-icon"><i class="fas fa-circle-info" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Informations générales</h2>
+                        <p>Les éléments principaux visibles sur la fiche de réalisation.</p>
+                    </div>
+                </div>
                 <div class="admin-form-grid">
-                    <label class="admin-id-field">Identifiant unique <span>Obligatoire · non modifiable après création</span><input type="text" name="id" required pattern="[a-z0-9][a-z0-9-]*" value="<?= htmlspecialchars((string) ($item['id'] ?? $id), ENT_QUOTES, 'UTF-8') ?>" <?= $isNew ? '' : 'readonly' ?>></label>
+                    <label class="admin-id-field">Identifiant unique <span><?= $isNew ? 'Obligatoire · minuscules, chiffres et tirets' : 'Identifiant permanent · non modifiable' ?></span><input type="text" name="id" required pattern="[a-z0-9][a-z0-9-]*" value="<?= htmlspecialchars((string) ($item['id'] ?? $id), ENT_QUOTES, 'UTF-8') ?>" <?= $isNew ? '' : 'readonly' ?>></label>
                     <?php if (!$isNew): ?><input type="hidden" name="id" value="<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>"><?php endif; ?>
-                    <label class="admin-title-field">Titre *<input type="text" name="title" required value="<?= htmlspecialchars((string) ($item['title'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></label>
-                    <label class="admin-description-field">Description <span>(contexte, objectifs, rôle dans le projet...)</span><textarea name="description" rows="5" placeholder="Présentez le contexte de la réalisation et les objectifs du projet..."><?= htmlspecialchars((string) ($item['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea><small class="admin-field-help">Les retours à la ligne sont conservés.</small></label>
-                    <label>Rang<input type="number" name="rank" min="0" value="<?= (int) ($item['rank'] ?? 0) ?>"></label>
-                    <label>Icône Font Awesome *<div class="admin-icon-input"><input id="realisation-icon" type="text" name="icon" required value="<?= htmlspecialchars((string) ($item['icon'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><span id="realisation-icon-preview" aria-hidden="true"></span></div><small id="realisation-icon-status" class="admin-field-help"></small></label>
-                    <label>Début de période *<input type="date" name="period_start" required value="<?= htmlspecialchars($dateValues[0], ENT_QUOTES, 'UTF-8') ?>"></label>
-                    <label>Fin de période <span>(par défaut : année actuelle)</span><input type="date" name="period_end" value="<?= htmlspecialchars($dateValues[1], ENT_QUOTES, 'UTF-8') ?>"></label>
-                    <label>Lien <span>(optionnel, interne ou externe)</span><input type="text" name="link_url" placeholder="/projets/mon-projet ou https://exemple.fr" value="<?= htmlspecialchars((string) ($item['link']['url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></label>
-                    <label>Libellé du lien <span>(optionnel)</span><input type="text" name="link_label" value="<?= htmlspecialchars((string) ($item['link']['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></label>
+                    <label class="admin-title-field">Titre <span>Obligatoire · nom affiché sur le site</span><input type="text" name="title" required value="<?= htmlspecialchars((string) ($item['title'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></label>
+                    <label class="admin-description-field">Présentation du projet <span>Contexte, objectifs et rôle dans le projet</span><textarea name="description" rows="5" placeholder="Décrivez le contexte, les objectifs et votre contribution..."><?= htmlspecialchars((string) ($item['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?></textarea><small class="admin-field-help">La mise en forme et les retours à la ligne seront conservés.</small></label>
+                    <label>Ordre d’affichage <span>Un rang plus petit apparaît en premier</span><input type="number" name="rank" min="0" value="<?= (int) ($item['rank'] ?? 0) ?>"></label>
+                    <label>Icône <span>Classe Font Awesome · exemple : fas fa-laptop-code</span><div class="admin-icon-input"><input id="realisation-icon" type="text" name="icon" required value="<?= htmlspecialchars((string) ($item['icon'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><span id="realisation-icon-preview" aria-hidden="true"></span></div><small id="realisation-icon-status" class="admin-field-help"></small></label>
+                    <label>Début de période <span>Obligatoire</span><input type="date" name="period_start" required value="<?= htmlspecialchars($dateValues[0], ENT_QUOTES, 'UTF-8') ?>"></label>
+                    <label>Fin de période <span>Facultatif · par défaut : fin de l’année en cours</span><input type="date" name="period_end" value="<?= htmlspecialchars($dateValues[1], ENT_QUOTES, 'UTF-8') ?>"></label>
+                    <label>Lien vers le projet <span>Facultatif · lien interne ou externe</span><input type="text" name="link_url" placeholder="/projets/mon-projet ou https://exemple.fr" value="<?= htmlspecialchars((string) ($item['link']['url'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></label>
+                    <label>Texte du lien <span>Facultatif · libellé du bouton</span><input type="text" name="link_label" placeholder="Voir le projet" value="<?= htmlspecialchars((string) ($item['link']['label'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"></label>
                 </div>
             </section>
 
-            <section class="admin-card">
-                <h2 class="admin-card-title"><i class="fas fa-layer-group"></i> Blocs mobilisés</h2>
-                <div class="admin-checkbox-list">
+            <section class="admin-card admin-editor-card">
+                <div class="admin-editor-section-heading">
+                    <span class="admin-editor-section-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Blocs mobilisés</h2>
+                        <p>Sélectionnez les domaines du référentiel utilisés pendant le projet.</p>
+                    </div>
+                </div>
+                <div class="admin-checkbox-list admin-block-checkboxes">
                     <?php foreach (array_values($referentiel) as $blocIndex => $bloc): ?>
                         <?php $blocName = (string) ($bloc['nom'] ?? $blocIndex); ?>
-                        <label><input type="checkbox" name="blocs_mobilises[]" value="<?= $blocIndex ?>" <?= in_array((string) $blocIndex, array_map('strval', $item['blocs_mobilises'] ?? []), true) ? 'checked' : '' ?>> <?= htmlspecialchars($blocName, ENT_QUOTES, 'UTF-8') ?></label>
+                        <label><input type="checkbox" name="blocs_mobilises[]" value="<?= $blocIndex ?>" <?= in_array((string) $blocIndex, array_map('strval', $item['blocs_mobilises'] ?? []), true) ? 'checked' : '' ?>> <span><?= htmlspecialchars($blocName, ENT_QUOTES, 'UTF-8') ?></span></label>
                     <?php endforeach; ?>
                 </div>
             </section>
 
-            <section class="admin-card">
-                <h2 class="admin-card-title"><i class="fas fa-list-check"></i> Compétences et preuves</h2>
-                <p class="admin-field-help">Cochez une sous-compétence pour faire apparaître son champ de preuve ou d’explication.</p>
+            <section class="admin-card admin-editor-card">
+                <div class="admin-editor-section-heading">
+                    <span class="admin-editor-section-icon"><i class="fas fa-list-check" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Compétences et preuves</h2>
+                        <p>Choisissez les compétences démontrées et décrivez les éléments qui les justifient.</p>
+                    </div>
+                </div>
+                <p class="admin-editor-hint"><i class="fas fa-lightbulb" aria-hidden="true"></i> Cochez une sous-compétence pour afficher son champ de preuve.</p>
                 <div class="tab-buttons admin-editor-tabs">
                     <?php $first = true; foreach ($referentiel as $blocKey => $bloc): ?>
                         <button type="button" class="tab-btn<?= $first ? ' active' : '' ?>" data-target="#editor-<?= htmlspecialchars($blocKey, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string) ($bloc['nom'] ?? $blocKey), ENT_QUOTES, 'UTF-8') ?></button>
                         <?php $first = false; endforeach; ?>
                 </div>
                 <?php $first = true; foreach ($referentiel as $blocKey => $bloc): ?>
-                    <div class="tab-content<?= $first ? ' active-content' : '' ?>" id="editor-<?= htmlspecialchars($blocKey, ENT_QUOTES, 'UTF-8') ?>">
+                    <div class="tab-content admin-editor-panel<?= $first ? ' active-content' : '' ?>" id="editor-<?= htmlspecialchars($blocKey, ENT_QUOTES, 'UTF-8') ?>">
                         <?php foreach ((array) ($bloc['competences'] ?? []) as $competenceName => $subCompetences): ?>
                             <?php $competenceIndex = array_search($competenceName, array_keys((array) ($bloc['competences'] ?? [])), true); ?>
                             <fieldset class="admin-skill-group">
@@ -149,7 +169,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                     <?php $first = false; endforeach; ?>
             </section>
-            <div class="admin-form-actions"><a href="/admin/realisations" class="btn btn-outline">Annuler</a><button type="submit" class="btn btn-fill"><i class="fas fa-save"></i> Enregistrer dans le JSON</button></div>
+            <div class="admin-form-actions admin-realisation-actions">
+                <span><i class="fas fa-circle-info" aria-hidden="true"></i> Les changements remplacent la fiche affichée sur le site.</span>
+                <div>
+                    <a href="/admin/realisations" class="btn btn-outline">Annuler</a>
+                    <button type="submit" class="btn btn-fill"><i class="fas fa-save" aria-hidden="true"></i> <?= $isNew ? 'Créer la réalisation' : 'Enregistrer les modifications' ?></button>
+                </div>
+            </div>
         </form>
     </main>
 </div>
