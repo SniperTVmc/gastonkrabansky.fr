@@ -3,6 +3,7 @@
 $contactStats = adminContactMessageStats();
 $recentMessages = adminLoadRecentContactMessages(5);
 $realisationCount = count(adminLoadRealisations());
+$veilleCount = count(adminLoadVeilles());
 $typeLabels = [
     'project' => 'Projet',
     'professional' => 'Opportunité professionnelle',
@@ -40,6 +41,12 @@ $escapeDashboard = static fn(string $value): string => htmlspecialchars($value, 
                 <span class="admin-overview-icon"><i class="fas fa-briefcase"></i></span>
                 <span class="admin-overview-label">Réalisations</span>
                 <strong><?= $realisationCount ?></strong>
+                <span class="admin-overview-detail">Fiches BTS SIO enregistrées</span>
+            </a>
+            <a class="admin-card admin-overview-stat" href="/admin/veilles">
+                <span class="admin-overview-icon"><i class="fas fa-lightbulb"></i></span>
+                <span class="admin-overview-label">Veilles technologiques</span>
+                <strong><?= $veilleCount ?></strong>
                 <span class="admin-overview-detail">Fiches BTS SIO enregistrées</span>
             </a>
         </section>
@@ -100,6 +107,11 @@ $escapeDashboard = static fn(string $value): string => htmlspecialchars($value, 
                 <a class="admin-shortcut" href="/admin/realisations">
                     <span><i class="fas fa-briefcase"></i></span>
                     <span><strong>Réalisations</strong><small>Modifier le portfolio BTS SIO</small></span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <a class="admin-shortcut" href="/admin/veilles">
+                    <span><i class="fas fa-lightbulb"></i></span>
+                    <span><strong>Veilles technologiques</strong><small>Gérer les contenus de veille</small></span>
                     <i class="fas fa-arrow-right"></i>
                 </a>
                 <div class="admin-dashboard-tip">

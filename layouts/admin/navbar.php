@@ -13,11 +13,25 @@
                 <i class="fas fa-chart-line"></i> Tableau de bord
             </a>
         </li>
-        <?php $realisationsActive = str_starts_with(trim(parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '', '/'), 'admin/realisations'); ?>
-        <li>
-            <a href="/admin/realisations" data-nav="admin-realisations" class="<?= $realisationsActive ? 'active' : '' ?>">
-                <i class="fas fa-briefcase"></i> Réalisations
-            </a>
+        <?php
+            $adminPath = trim(parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '', '/');
+            $realisationsActive = str_starts_with($adminPath, 'admin/realisations');
+            $veillesActive = str_starts_with($adminPath, 'admin/veilles');
+            $btsSioActive = $realisationsActive || $veillesActive;
+        ?>
+        <li class="admin-nav-group<?= $btsSioActive ? ' is-open' : '' ?>">
+            <button type="button" class="admin-nav-toggle<?= $btsSioActive ? ' active' : '' ?>" aria-controls="admin-bts-sio-submenu" aria-expanded="<?= $btsSioActive ? 'true' : 'false' ?>">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i> BTS SIO
+                <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="admin-nav-submenu" id="admin-bts-sio-submenu">
+                <a href="/admin/realisations" data-nav="admin-realisations" class="<?= $realisationsActive ? 'active' : '' ?>">
+                    <i class="fas fa-briefcase" aria-hidden="true"></i> Réalisations
+                </a>
+                <a href="/admin/veilles" data-nav="admin-veilles" class="<?= $veillesActive ? 'active' : '' ?>">
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i> Veilles technologiques
+                </a>
+            </div>
         </li>
         <?php $messagesActive = str_starts_with(trim(parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '', '/'), 'admin/messages'); ?>
         <li>

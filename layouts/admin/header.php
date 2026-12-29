@@ -27,6 +27,7 @@ $asset_version = static function (string $path): string {
     <script src="/assets/js/navigation.js<?= $asset_version('/assets/js/navigation.js') ?>" defer></script>
     <script src="/assets/js/notifications.js<?= $asset_version('/assets/js/notifications.js') ?>" defer></script>
     <script src="/assets/js/components.js<?= $asset_version('assets/js/components.js') ?>" defer></script>
+    <script src="/assets/js/admin-section-editor.js<?= $asset_version('assets/js/admin-section-editor.js') ?>" defer></script>
     <script src="/assets/js/admin.js<?= $asset_version('/assets/js/admin.js') ?>" defer></script>
 </head>
 <body data-page="<?= htmlspecialchars((string) ($bodyPage ?? 'admin'), ENT_QUOTES, 'UTF-8') ?>">
