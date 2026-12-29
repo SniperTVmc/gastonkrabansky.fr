@@ -131,14 +131,32 @@ function renderVeilleDetailHtml($item): string
     }
     $html .= '        </div>' . "\n\n";
 
-    $formatTextWithLinks = function($text) {
-        $safeText = htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+    $formatInlineMarkdown = null;
+    $formatInlineMarkdown = static function(string $text) use (&$formatInlineMarkdown): string {
+        $parts = preg_split('/(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*\*[^*\n]+\*\*\*|\*\*[^*\n]+\*\*|~~[^~\n]+~~|<u>[^<\n]+<\/u>|\*[^*\n]+\*)/i', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if ($parts === false) {
+            return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+        }
 
-        $pattern = '/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/';
-
-        return preg_replace_callback($pattern, function($matches) {
-            return '<a href="' . htmlspecialchars($matches[2], ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener noreferrer">' . htmlspecialchars($matches[1], ENT_QUOTES, 'UTF-8') . '</a>';
-        }, $safeText);
+        $formatted = '';
+        foreach ($parts as $part) {
+            if (preg_match('/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i', $part, $matches)) {
+                $formatted .= '<a href="' . htmlspecialchars($matches[2], ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener noreferrer">' . $formatInlineMarkdown($matches[1]) . '</a>';
+            } elseif (preg_match('/^\*\*\*([^*\n]+)\*\*\*$/', $part, $matches)) {
+                $formatted .= '<strong><em>' . $formatInlineMarkdown($matches[1]) . '</em></strong>';
+            } elseif (preg_match('/^\*\*([^*\n]+)\*\*$/', $part, $matches)) {
+                $formatted .= '<strong>' . $formatInlineMarkdown($matches[1]) . '</strong>';
+            } elseif (preg_match('/^~~([^~\n]+)~~$/', $part, $matches)) {
+                $formatted .= '<del>' . $formatInlineMarkdown($matches[1]) . '</del>';
+            } elseif (preg_match('/^<u>([^<\n]+)<\/u>$/i', $part, $matches)) {
+                $formatted .= '<u>' . $formatInlineMarkdown($matches[1]) . '</u>';
+            } elseif (preg_match('/^\*([^*\n]+)\*$/', $part, $matches)) {
+                $formatted .= '<em>' . $formatInlineMarkdown($matches[1]) . '</em>';
+            } else {
+                $formatted .= htmlspecialchars($part, ENT_QUOTES, 'UTF-8');
+            }
+        }
+        return $formatted;
     };
 
     if (isset($item['sections']) && is_array($item['sections'])) {
@@ -151,17 +169,20 @@ function renderVeilleDetailHtml($item): string
                     $html .= '        <h2>' . htmlspecialchars($sectionTitle, ENT_QUOTES, 'UTF-8') . '</h2>' . "\n";
                 }
                 if (!empty($section['description'])) {
-                    $html .= '        <p>' . $formatTextWithLinks($section['description']) . '</p>' . "\n\n";
+                    $html .= '        <p>' . $formatInlineMarkdown($section['description']) . '</p>' . "\n\n";
                 }
             }
             elseif ($type === 'list') {
                 if (!empty($sectionTitle)) {
                     $html .= '        <h2>' . htmlspecialchars($sectionTitle, ENT_QUOTES, 'UTF-8') . '</h2>' . "\n";
                 }
+                if (!empty($section['description'])) {
+                    $html .= '        <p>' . $formatInlineMarkdown($section['description']) . '</p>' . "\n";
+                }
                 if (!empty($section['elements']) && is_array($section['elements'])) {
                     $html .= '        <ul>' . "\n";
                     foreach ($section['elements'] as $element) {
-                        $html .= '            <li>' . $formatTextWithLinks($element) . '</li>' . "\n";
+                        $html .= '            <li>' . $formatInlineMarkdown($element) . '</li>' . "\n";
                     }
                     $html .= '        </ul>' . "\n\n";
                 }

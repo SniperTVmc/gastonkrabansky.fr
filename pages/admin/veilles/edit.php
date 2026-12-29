@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <div class="admin-main-content">
-    <main class="admin-content-wrapper">
+    <main class="admin-content-wrapper admin-section-editor-page">
         <div class="admin-page-heading admin-realisation-heading">
             <div>
                 <a href="/admin/veilles" class="admin-back-link"><i class="fas fa-arrow-left" aria-hidden="true"></i> Toutes les veilles</a>
@@ -162,15 +162,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span class="admin-editor-section-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
                     <div>
                         <h2>Sections de la veille</h2>
-                        <p>Composez le contenu avec des blocs de texte, listes, documents et appels mis en avant.</p>
+                        <p>Composez le contenu section par section. Le gras et les liens sont disponibles dans les champs de texte.</p>
                     </div>
                 </div>
-                <p class="admin-editor-hint"><i class="fas fa-lightbulb" aria-hidden="true"></i> Réorganisez les sections avec les flèches. Les types partagés du site sont texte, liste, document et bloc ; les formats futurs restent accessibles en JSON.</p>
+                <p class="admin-editor-hint"><i class="fas fa-lightbulb" aria-hidden="true"></i> Choisissez un type, remplissez les champs puis réorganisez les sections avec les flèches. Les boutons de mise en forme appliquent ou retirent le gras, l’italique, le soulignement, le barré et les liens. L’aperçu reflète les textes et listes publiés ; la vue JSON reste disponible pour les modifications avancées.</p>
                 <div class="admin-section-editor" data-admin-section-editor>
-                    <div data-section-editor-fallback>
-                        <label class="admin-json-field">Contenu des sections <span>Mode JSON de secours · tableau JSON valide obligatoire</span><textarea class="admin-json-editor" name="sections" data-section-editor-source rows="22" spellcheck="false" required><?= htmlspecialchars($sectionsJson !== false ? $sectionsJson : '[]', ENT_QUOTES, 'UTF-8') ?></textarea></label>
-                    </div>
                     <div data-section-editor-ui hidden></div>
+                    <div data-section-editor-fallback>
+                        <label class="admin-json-field">Code JSON des sections <span>Mode avancé · le contenu doit être un tableau JSON valide</span><textarea class="admin-json-editor" name="sections" data-section-editor-source rows="22" spellcheck="false" required><?= htmlspecialchars($sectionsJson !== false ? $sectionsJson : '[]', ENT_QUOTES, 'UTF-8') ?></textarea></label>
+                    </div>
                 </div>
             </section>
 
