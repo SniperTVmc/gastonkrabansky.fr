@@ -1,14 +1,5 @@
 <?php
 
-/**
- * Stockage JSON du Portfolio (projets et expériences) pour l'administration.
- * Les fonctions adminContent* sont génériques et réutilisables pour tout dossier de fiches JSON.
- */
-
-/* ---------------------------------------------------------------------------
-   Briques génériques
-   ------------------------------------------------------------------------ */
-
 function adminContentIsValidId(string $id): bool
 {
     return (bool) preg_match('/^[a-z0-9][a-z0-9-]*$/', $id);
@@ -72,7 +63,6 @@ function adminSortByRankDesc(array $items): array
     return $items;
 }
 
-/** Découpe une saisie en liste de libellés (un par ligne, et séparés par des virgules si demandé). */
 function adminParseTagList(string $value, bool $splitOnComma = false): array
 {
     $tags = [];
@@ -91,10 +81,6 @@ function adminIsList(array $value): bool
 {
     return $value === [] || array_keys($value) === range(0, count($value) - 1);
 }
-
-/* ---------------------------------------------------------------------------
-   Projets
-   ------------------------------------------------------------------------ */
 
 function adminProjetDirectory(): string
 {
@@ -121,11 +107,6 @@ function adminDeleteProjet(string $id): bool
     return adminContentDeleteFile(adminProjetDirectory(), $id);
 }
 
-/**
- * Décode et valide le JSON des boutons d'un projet.
- *
- * @return array{0: ?array, 1: string} [liens, message d'erreur]
- */
 function adminParseProjetLinks(string $json): array
 {
     if (trim($json) === '') {
@@ -162,10 +143,6 @@ function adminParseProjetLinks(string $json): array
     return [$links, ''];
 }
 
-/* ---------------------------------------------------------------------------
-   Expériences (deux dossiers : professionnelles « work » et scolaires « school »)
-   ------------------------------------------------------------------------ */
-
 function adminExperienceCategories(): array
 {
     return ['work' => 'Professionnelle', 'school' => 'Scolaire'];
@@ -176,7 +153,6 @@ function adminExperienceDirectory(string $category): string
     return __DIR__ . '/../../content/experiences/' . ($category === 'work' ? 'work' : 'school') . '/';
 }
 
-/** Toutes les expériences : professionnelles d'abord, puis scolaires, chacune triée par rang décroissant. */
 function adminLoadExperiences(): array
 {
     $items = [];
@@ -204,9 +180,6 @@ function adminLoadExperience(string $id): ?array
     return null;
 }
 
-/**
- * Enregistre une expérience. Si la catégorie change, le fichier est déplacé vers le bon dossier.
- */
 function adminSaveExperience(string $id, string $category, array $data, ?string $previousCategory = null): bool
 {
     if (!isset(adminExperienceCategories()[$category])) {

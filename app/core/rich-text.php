@@ -1,17 +1,5 @@
 <?php
 
-/**
- * Rendu partagé du contenu produit par l'éditeur de sections de l'administration
- * (projets, expériences, veilles…).
- */
-
-/**
- * Convertit la mise en forme en ligne proposée par l'éditeur :
- * [texte](https://url), ***gras italique***, **gras**, *italique*, ~~barré~~ et <u>souligné</u>.
- *
- * Avec $allowHtml, le texte situé hors des marqueurs est conservé tel quel : le HTML de confiance
- * (<a>, <i>…) stocké dans les anciens fichiers JSON continue de fonctionner. Sinon, il est échappé.
- */
 function renderInlineMarkdown(string $text, bool $allowHtml = false): string
 {
     $plain = static fn(string $value): string => $allowHtml ? $value : htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
@@ -45,10 +33,6 @@ function renderInlineMarkdown(string $text, bool $allowHtml = false): string
     return $formatted;
 }
 
-/**
- * Génère le HTML public d'une liste de sections (types : text, list, block, document).
- * Utilisé par les projets et les expériences : un seul rendu pour un seul éditeur.
- */
 function renderSectionsHtml(array $sections): string
 {
     $text = static fn($value): string => is_string($value) ? $value : '';
@@ -122,7 +106,6 @@ function renderSectionsHtml(array $sections): string
     return $html;
 }
 
-/** Une section peut être masquée (champ « disabled » à true) sans être supprimée. */
 function isSectionDisabled($section): bool
 {
     return is_array($section) && ($section['disabled'] ?? false) === true;

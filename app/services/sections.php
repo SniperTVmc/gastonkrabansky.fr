@@ -1,10 +1,5 @@
 <?php
 
-/**
- * Validation côté serveur des « sections » éditées avec assets/js/admin-section-editor.js.
- * Partagé par toutes les pages d'édition (veilles, projets, expériences…).
- */
-
 function adminSectionsToJson($sections): string
 {
     $json = json_encode(
@@ -15,9 +10,6 @@ function adminSectionsToJson($sections): string
     return $json !== false ? $json : '[]';
 }
 
-/**
- * Valide une section décodée (objet stdClass). Retourne un message d'erreur, ou '' si elle est valide.
- */
 function adminValidateSection($section): string
 {
     if (!($section instanceof stdClass)) {
@@ -80,11 +72,6 @@ function adminValidateSection($section): string
     return '';
 }
 
-/**
- * Décode et valide le JSON des sections envoyé par le formulaire.
- *
- * @return array{0: ?array, 1: string} [sections, message d'erreur]
- */
 function adminParseSections(string $json): array
 {
     $sections = json_decode($json);
