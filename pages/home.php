@@ -3,17 +3,38 @@
 ?>
 
 <!-- Hero -->
-<header id="hero">
-    <div class="hero-overlay"></div>
+<header id="hero"<?= easterEnabled('hero_firefly') ? ' data-secret="/firefly"' : '' ?>>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="hero-wave" aria-hidden="true">
+ <svg class="wave wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,70 Q360,10 720,70 T1440,70 T2160,70 T2880,70 V120 H0 Z"/></svg>
+        <svg class="wave wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0,88 Q180,44 360,88 T720,88 T1080,88 T1440,88 T1800,88 T2160,88 T2520,88 T2880,88 V120 H0 Z"/></svg>
+    </div>
     <div class="hero-content">
-        <h1>Bonjour, je suis <span class="highlight">Gaston Krabansky</span></h1>
+        <div class="hero-terminal" aria-hidden="true">
+     <span class="prompt">~/gaston $</span>
+     <span id="hero-typed" data-phrases="Développeur Java|Créateur de plugins Minecraft|Passionné de storytelling|Étudiant en BTS SIO SLAM">Développeur Java</span><span class="caret"></span>
+        </div>
+ <h1>Bonjour, je suis <span class="highlight">Gaston Krabansky</span></h1>
         <p>Étudiant en BTS SIO (option SLAM) / Développeur Java</p>
         <div class="hero-btns">
             <a href="/projets" class="btn btn-fill">Voir mes projets <i class="fas fa-arrow-right"></i></a>
             <a href="/assets/documents/cv/cv.pdf" download class="btn btn-outline">Télécharger mon CV <i class="fas fa-download"></i></a>
         </div>
     </div>
+    <a href="#about" class="hero-scroll" aria-label="Défiler vers la présentation"><i class="fas fa-chevron-down"></i></a>
 </header>
+
+<?php if (easterEnabled('scroll_trail')): ?>
+<div class="scroll-trail" data-scroll-trail aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg"><path class="trail-guide"/><path class="trail-drawn"/><path class="trail-hit"/></svg>
+    <span class="trail-moth"></span>
+</div>
+<script src="/assets/js/scroll-trail.js?v=<?= @filemtime(__DIR__ . '/../assets/js/scroll-trail.js') ?: 1 ?>" defer></script>
+<?php endif; ?>
+<script src="/assets/js/hero.js?v=<?= @filemtime(__DIR__ . '/../assets/js/hero.js') ?: 1 ?>" defer></script>
 
 <!--About Me Section -->
 <section id="about" class="container">

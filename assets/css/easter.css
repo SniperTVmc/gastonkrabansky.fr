@@ -1,0 +1,639 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Permanent+Marker&family=Reenie+Beanie&display=swap');
+
+body[data-page="firefly"] {
+    padding-top: 0;
+    background: #050403;
+}
+
+.egg {
+    --ink: #16151a;
+    --paper: #efe29a;
+    --paper-2: #e0cf78;
+    --rule: rgba(72, 92, 128, 0.28);
+    --glow: #f1d27a;
+    --turn: 1.1s;
+    --mx: 50%;
+    --my: 40%;
+    --pw: min(44vw, calc((100dvh - 190px) * 0.74), 520px);
+    --ph: calc(var(--pw) / 0.74);
+    --lh: calc(var(--pw) * 0.0748);
+
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    color: var(--text-color);
+    background: #050403;
+    animation: eggIn 0.7s ease-out both;
+}
+
+@keyframes eggIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.egg [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    .egg {
+ --pw: min(86vw, calc((100dvh - 190px) * 0.74), 440px);
+    }
+}
+
+.page-tattoo {
+    -webkit-mask: url('/assets/images/easter/moth.svg') center / contain no-repeat;
+    mask: url('/assets/images/easter/moth.svg') center / contain no-repeat;
+}
+
+.back-logo {
+    -webkit-mask: url('/assets/images/easter/firefly.svg') center / contain no-repeat;
+    mask: url('/assets/images/easter/firefly.svg') center / contain no-repeat;
+}
+
+.stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: #0b0908;
+}
+
+.scene-layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: cover;
+    opacity: 0;
+    transform: scale(1.08);
+    transition: opacity 1.4s ease;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.scene-far { background-image: url('/assets/images/hero-far.webp'); z-index: 0; }
+.scene-mid { background-image: url('/assets/images/hero-mid.webp'); z-index: 1; }
+.scene-near { background-image: url('/assets/images/hero-near.webp'); z-index: 4; }
+
+.egg.is-ready .scene-layer {
+    opacity: 1;
+}
+
+.scene-fog {
+    position: absolute;
+    left: -50%;
+    bottom: 0;
+    width: 200%;
+    height: 45%;
+    z-index: 2;
+    pointer-events: none;
+    background:
+ radial-gradient(ellipse 28% 50% at 18% 62%, rgba(188, 178, 171, 0.11), transparent 70%),
+ radial-gradient(ellipse 24% 44% at 52% 50%, rgba(188, 178, 171, 0.08), transparent 70%),
+ radial-gradient(ellipse 30% 56% at 84% 66%, rgba(188, 178, 171, 0.11), transparent 70%);
+    animation: sceneFog 70s linear infinite alternate;
+}
+
+@keyframes sceneFog {
+    from { transform: translateX(0); }
+    to { transform: translateX(25%); }
+}
+
+.scene-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background:
+ radial-gradient(circle 440px at var(--mx) var(--my), rgba(0, 0, 0, 0) 0%, rgba(11, 9, 8, 0.45) 100%),
+ radial-gradient(ellipse 62% 48% at 50% 50%, rgba(11, 9, 8, 0.5) 0%, transparent 100%),
+        linear-gradient(180deg, rgba(11, 9, 8, 0.45) 0%, rgba(11, 9, 8, 0.05) 40%, rgba(11, 9, 8, 0.7) 100%);
+}
+
+#egg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 7;
+    pointer-events: none;
+}
+
+.egg-ctl {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(241, 210, 122, 0.45);
+    background: rgba(11, 9, 8, 0.65);
+    color: var(--accent-sand);
+    text-decoration: none;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.egg-ctl:hover:not(:disabled) {
+    color: var(--glow);
+    box-shadow: 0 0 20px rgba(241, 210, 122, 0.4);
+}
+
+.egg-ctl:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.egg-home {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 8;
+}
+
+.egg-mute {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 12;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-sand);
+    background: rgba(11, 9, 8, 0.7);
+    border: 1px solid rgba(241, 210, 122, 0.45);
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.egg-mute:hover {
+    color: var(--glow);
+    box-shadow: 0 0 20px rgba(241, 210, 122, 0.4);
+}
+
+.egg-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    z-index: 8;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 200px);
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    border: 1px solid rgba(241, 210, 122, 0.45);
+    text-align: center;
+    color: var(--accent-sand);
+    background: rgba(11, 9, 8, 0.7);
+    border-radius: 999px;
+    animation: hintPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+.egg-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+#egg-label {
+    min-width: 150px;
+    text-align: center;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--accent-sand);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.journal-stage {
+    position: relative;
+    z-index: 6;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    padding: 24px 16px;
+}
+
+.book-wrap {
+    position: relative;
+    width: calc(var(--pw) * 2);
+    height: var(--ph);
+    perspective: 2600px;
+}
+
+.egg[data-mode="single"] .book-wrap {
+    width: var(--pw);
+}
+
+.book-wrap::after {
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -20px;
+    height: 34px;
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.6), transparent 70%);
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+
+.book[data-state="start"] { transform: translateX(-25%); }
+.book[data-state="end"] { transform: translateX(25%); }
+.egg[data-mode="single"] .book { transform: none !important; }
+
+.leaf {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform var(--turn) cubic-bezier(0.45, 0.05, 0.25, 1), visibility 0s;
+}
+
+.leaf.is-turned {
+    transform: rotateY(-180deg);
+}
+
+.book[data-state="start"] .leaf:not(:first-child),
+.book[data-state="end"] .leaf:not(:last-child) {
+    visibility: hidden;
+    transition: transform var(--turn) cubic-bezier(0.45, 0.05, 0.25, 1), visibility 0s linear var(--turn);
+}
+
+.egg[data-mode="single"] .leaf {
+    left: 0;
+    width: 100%;
+    transition: transform var(--turn) cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.25s ease;
+}
+
+.egg[data-mode="single"] .leaf.is-turned {
+    opacity: 0;
+    transition: transform var(--turn) cubic-bezier(0.45, 0.05, 0.25, 1), opacity 0.3s ease 0.8s;
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-weight: 500;
+    font-size: calc(var(--pw) * 0.064);
+    line-height: var(--lh);
+    padding: calc(var(--lh) * 2) calc(var(--pw) * 0.06) calc(var(--pw) * 0.07) calc(var(--pw) * 0.14);
+    border-radius: 2px 7px 7px 2px;
+    background:
+        linear-gradient(to right, rgba(50, 35, 10, 0.32) 0%, rgba(50, 35, 10, 0) 9%),
+ linear-gradient(to right, transparent calc(var(--pw) * 0.115), rgba(190, 60, 50, 0.38) calc(var(--pw) * 0.115), rgba(190, 60, 50, 0.38) calc(var(--pw) * 0.118), transparent calc(var(--pw) * 0.118)),
+        repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--lh) - 1.5px), var(--rule) calc(var(--lh) - 1.5px), var(--rule) var(--lh)),
+        radial-gradient(ellipse at 100% 100%, rgba(120, 80, 20, 0.3), transparent 45%),
+ radial-gradient(ellipse at 0% 0%, rgba(120, 80, 20, 0.16), transparent 40%),
+        linear-gradient(135deg, #f2e6a8, var(--paper) 55%, var(--paper-2));
+}
+
+.face-back {
+    transform: rotateY(180deg);
+    border-radius: 7px 2px 2px 7px;
+}
+
+.face .jp {
+    position: static;
+    height: 100%;
+}
+
+.face[data-type="cover"],
+.face[data-type="back"] {
+    padding: 0;
+    color: rgba(240, 230, 210, 0.85);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+    background:
+        radial-gradient(circle at 25% 18%, rgba(255, 255, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 78% 88%, rgba(0, 0, 0, 0.42), transparent 55%),
+ radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.035), transparent 25%),
+ repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 4px),
+        linear-gradient(to right, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 8%),
+        linear-gradient(135deg, #3a2f27, #231b15 60%, #17110d);
+}
+
+.face-back[data-type="back"] {
+    background:
+        radial-gradient(circle at 75% 18%, rgba(255, 255, 255, 0.08), transparent 40%),
+ radial-gradient(circle at 22% 88%, rgba(0, 0, 0, 0.42), transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0 2px, transparent 2px 4px),
+        linear-gradient(to left, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 8%),
+ linear-gradient(225deg, #3a2f27, #231b15 60%, #17110d);
+}
+
+.face[data-type="cover"]::after,
+.face[data-type="back"]::after {
+    content: '';
+    position: absolute;
+    inset: 4.5%;
+    border: 2px dashed rgba(230, 197, 168, 0.18);
+    border-radius: 5px;
+    pointer-events: none;
+}
+
+.face[data-type="blank"] {
+    cursor: default;
+}
+
+.jp-cover,
+.jp-back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--pw) * 0.05);
+    text-align: center;
+}
+
+.face .jp-cover h2 {
+    margin: 0;
+    max-width: 86%;
+    font-family: 'Caveat', 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: calc(var(--pw) * 0.17);
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    text-wrap: balance;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transform: rotate(-2deg);
+}
+
+.back-logo-wrap {
+    display: block;
+    width: 44%;
+    filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.7)) drop-shadow(0 1px 0 rgba(255, 226, 160, 0.2));
+}
+
+.back-logo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 358 / 262;
+    opacity: 0.68;
+    background:
+        linear-gradient(135deg, #f6e1a2 0%, #cfa457 36%, #8f6a2a 62%, #e2c374 100%);
+}
+
+.jp-head,
+.jp p,
+.jp-list li {
+    margin: 0;
+}
+
+.jp-date {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.6;
+}
+
+.jp h2 {
+    margin: 0;
+    font-family: 'Permanent Marker', 'Caveat', cursive;
+    font-weight: 400;
+    font-size: 0.78em;
+    letter-spacing: 0.03em;
+    line-height: var(--lh);
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: none;
+}
+
+.jp p {
+    text-indent: 1.2em;
+    color: inherit;
+    font-family: inherit;
+}
+
+.jp-note {
+    margin-top: calc(var(--lh) * 0.3);
+    font-family: 'Reenie Beanie', 'Caveat', cursive;
+    font-size: 1.1em;
+    text-indent: 0;
+    color: #1b3f7a;
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+.face span {
+    font-family: inherit;
+}
+
+.x-out {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.08em;
+    text-indent: 0;
+}
+
+.x-line {
+    position: absolute;
+    left: -0.04em;
+    top: 56%;
+    width: calc(100% + 0.08em);
+    height: 0.55em;
+    transform: translateY(-50%);
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.x-line path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: calc(var(--pw) * 0.0036);
+}
+
+.x-line path + path {
+    stroke-width: calc(var(--pw) * 0.0022);
+    stroke-opacity: 0.75;
+}
+
+.ul {
+    font-weight: normal;
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.16em;
+}
+
+.jp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.jp-list li {
+    position: relative;
+    padding-left: 1.5em;
+}
+
+.jp-list li::before {
+    content: '';
+    position: absolute;
+    left: 0.1em;
+    top: 0.28em;
+    width: 0.7em;
+    height: 0.7em;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+}
+
+.jp-list li.done::after {
+    content: '✔';
+    position: absolute;
+    left: 0.2em;
+    top: -0.05em;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.jp-list li:not(.done):not(.todo)::before {
+    content: '✦';
+    border: 0;
+    top: 0;
+}
+
+.jp p.jp-gap {
+    height: var(--lh);
+    text-indent: 0;
+}
+
+.jp-no {
+    position: absolute;
+    left: 50%;
+    bottom: 2.4%;
+    transform: translateX(-50%);
+    font-size: 0.8em;
+    opacity: 0.45;
+}
+
+.jp-center,
+.jp-tattoo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.jp-tattoo {
+    align-items: center;
+    text-align: center;
+}
+
+.page-tattoo {
+    display: block;
+    width: 52%;
+    aspect-ratio: 635 / 983;
+    margin-bottom: calc(var(--lh) * 0.5);
+    background: rgba(22, 21, 26, 0.78);
+}
+
+.jp-tattoo .jp-note {
+    transform-origin: center;
+}
+
+.egg #journal-source {
+    display: none;
+}
+
+.egg.no-js {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+}
+
+.egg.no-js .stage,
+.egg.no-js .journal-stage,
+.egg.no-js .egg-mute,
+.egg.no-js #egg-canvas {
+    display: none;
+}
+
+.egg.no-js #journal-source {
+    display: block;
+    position: relative;
+    z-index: 5;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+}
+
+.egg.no-js .jp {
+    position: relative;
+    margin-bottom: 18px;
+    padding: 24px 24px 34px;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.egg.no-js .jp-back {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .egg-controls { gap: 10px; }
+
+    #egg-label {
+ min-width: 110px;
+ font-size: 1.3rem;
+    }
+
+    .egg-hint {
+        bottom: 76px;
+ max-width: calc(100vw - 32px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .egg {
+        --turn: 0.01s;
+        animation: none;
+    }
+
+    .scene-fog,
+    .egg-hint {
+ animation: none;
+    }
+
+    .book {
+ transition-duration: 0.01s;
+    }
+}

@@ -1,34 +1,94 @@
-/* ==========================================================================
-   COMPONENTS.CSS — Redesign of Advanced Blocks & Components
-   ========================================================================== */
-
-/* --- HERO --- */
-/* --- HERO --- */
 #hero {
+    --mx: 50%;
+    --my: 45%;
     height: calc(100vh - var(--nav-height));
+    min-height: 560px;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     position: relative;
-    background-image: url('/assets/images/profile/illustration.webp');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 42%, rgba(223, 155, 103, 0.13) 0%, transparent 70%),
+ linear-gradient(180deg, #0b0908 0%, #110d0b 100%);
+}
+
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+ linear-gradient(rgba(230, 197, 168, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(230, 197, 168, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 80%);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 80%);
+    animation: heroGrid 60s linear infinite;
+}
+
+@keyframes heroGrid {
+    to { background-position: 56px 56px; }
+}
+
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
 }
 
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(11, 9, 8, 0.75) 0%, rgba(18, 16, 15, 0.95) 100%);
-    z-index: 1;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle 420px at var(--mx) var(--my), rgba(223, 155, 103, 0.1), transparent 70%),
+ radial-gradient(ellipse 62% 48% at 50% 50%, rgba(11, 9, 8, 0.45) 0%, transparent 100%);
 }
 
 .hero-content {
-    z-index: 2;
+    z-index: 6;
     position: relative;
     padding: 0 20px;
     width: 100%;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+#hero .hero-terminal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 8px 16px;
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: var(--accent-sand);
+    background: rgba(11, 9, 8, 0.55);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+    text-shadow: none;
+}
+
+#hero .hero-terminal span {
+    font-family: inherit;
+}
+
+#hero .hero-terminal .prompt {
+    color: var(--main-color);
+}
+
+#hero .hero-terminal .caret {
+    width: 8px;
+    height: 1.1em;
+    background: var(--main-color);
+    animation: heroCaret 1s steps(1) infinite;
 }
 
 #hero h1 {
@@ -38,10 +98,136 @@
     letter-spacing: -1.5px;
 }
 
+#hero .highlight {
+    background: linear-gradient(100deg, var(--main-darker), var(--accent-sand), var(--main-color), var(--main-darker));
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    animation: heroShimmer 7s linear infinite;
+}
+
 #hero p {
     font-size: 1.3rem;
     margin-bottom: 40px;
     color: var(--text-secondary);
+}
+
+.hero-content > * {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: heroIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.hero-content > :nth-child(1) { animation-delay: 0.1s; }
+.hero-content > :nth-child(2) { animation-delay: 0.3s; }
+.hero-content > :nth-child(3) { animation-delay: 0.5s; }
+.hero-content > :nth-child(4) { animation-delay: 0.7s; }
+
+.hero-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38%;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(11, 9, 8, 0) 0%, rgba(11, 9, 8, 0.55) 70%, rgba(11, 9, 8, 0.9) 100%);
+}
+
+.hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(70px, 14vh, 150px);
+    overflow: hidden;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.hero-wave .wave {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    display: block;
+}
+
+.hero-wave path {
+    fill: var(--bg-color);
+}
+
+.hero-wave .wave-back {
+    opacity: 0.5;
+    animation: heroWave 38s linear infinite reverse;
+}
+
+.hero-wave .wave-front {
+    animation: heroWave 24s linear infinite;
+}
+
+.hero-scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    z-index: 6;
+    transform: translateX(-50%);
+    color: var(--accent-sand);
+    opacity: 0.75;
+    font-size: 1.2rem;
+    text-decoration: none;
+    animation: heroBounce 2.2s ease-in-out infinite;
+}
+
+.hero-scroll:hover {
+    opacity: 1;
+    color: var(--main-color);
+}
+
+#hero.is-secret-hover {
+    cursor: pointer;
+}
+
+@keyframes heroIn {
+    to { opacity: 1; transform: none; }
+}
+@keyframes heroShimmer {
+    to { background-position: -250% 0; }
+}
+@keyframes heroCaret {
+    50% { opacity: 0; }
+}
+@keyframes heroWave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+@keyframes heroBounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+}
+
+@media (max-width: 768px) {
+    #hero .hero-terminal {
+ font-size: 0.8rem;
+ padding: 6px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-grid,
+    .hero-wave .wave,
+    .hero-scroll,
+    #hero .highlight,
+    #hero .hero-terminal .caret {
+ animation: none;
+    }
+    .hero-content > * {
+        animation: none;
+ opacity: 1;
+ transform: none;
+    }
 }
 
 .hero-btns {
@@ -49,6 +235,113 @@
     gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
+}
+
+.scroll-trail {
+    position: fixed;
+    top: calc(var(--nav-height) + 20px);
+    right: 16px;
+    bottom: 30px;
+    width: 44px;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.scroll-trail.is-on {
+    opacity: 1;
+}
+
+.scroll-trail:not(.is-on) * {
+    pointer-events: none !important;
+}
+
+.scroll-trail svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.scroll-trail path {
+    fill: none;
+    stroke-linecap: round;
+}
+
+.scroll-trail .trail-guide {
+    stroke: rgba(230, 197, 168, 0.16);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 7;
+}
+
+.scroll-trail .trail-drawn {
+    stroke: rgba(223, 155, 103, 0.65);
+    stroke-width: 2;
+}
+
+.scroll-trail .trail-hit {
+    stroke: transparent;
+    stroke-width: 30;
+    pointer-events: stroke;
+    cursor: pointer;
+}
+
+.trail-moth {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 26px;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: none;
+    will-change: transform;
+    filter: drop-shadow(0 0 6px rgba(223, 155, 103, 0.5));
+}
+
+.trail-moth::before {
+    content: '';
+    display: block;
+    width: 100%;
+    aspect-ratio: 635 / 983;
+    background: var(--accent-sand);
+    -webkit-mask: url('/assets/images/easter/moth.svg') center / contain no-repeat;
+    mask: url('/assets/images/easter/moth.svg') center / contain no-repeat;
+}
+
+.trail-moth::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+}
+
+.scroll-trail.is-dragging .trail-moth {
+    cursor: grabbing;
+}
+
+.scroll-trail.is-moving .trail-moth::before,
+.scroll-trail.is-dragging .trail-moth::before {
+    animation: trailFlap 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes trailFlap {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0.5); }
+}
+
+html.has-trail {
+    scrollbar-width: none;
+}
+
+html.has-trail::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .scroll-trail {
+ display: none;
+    }
 }
 
 /* --- ABOUT --- */
@@ -674,7 +967,6 @@
     margin-bottom: 10px;
 }
 
-/* Legal pages use the full content width for easier reading. */
 body[data-page="mentions-legales"] .detail-content,
 body[data-page="politique-de-confidentialite"] .detail-content,
 body[data-page="politique-cookies"] .detail-content {

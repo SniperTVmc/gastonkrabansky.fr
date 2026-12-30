@@ -17,6 +17,7 @@ return [
         '/mentions-legales' => ['page' => 'legal/mentions-legales.php', 'seo' => 'mentions_legales'],
         '/politique-de-confidentialite' => ['page' => 'legal/privacy.php', 'seo' => 'politique_confidentialite'],
         '/politique-cookies' => ['page' => 'legal/cookies.php', 'seo' => 'politique_cookies'],
+        '/firefly' => ['page' => 'firefly.php', 'seo' => 'firefly', 'body_page' => 'firefly', 'navigation' => false, 'footer' => false],
     ],
     'bts-sio' => [
         '/bts-sio' => ['page' => 'bts-sio/presentation.php', 'seo' => 'bts_presentation'],
@@ -61,6 +62,8 @@ return [
             'body_page' => 'admin-message',
             'constraints' => ['id' => '[1-9][0-9]*'],
         ],
+        '/admin/easter-egg' => ['page' => 'admin/easter/settings.php', 'seo' => 'admin', 'body_page' => 'admin-easter'],
+        '/admin/easter-egg/journal' => ['page' => 'admin/easter/journal.php', 'seo' => 'admin', 'body_page' => 'admin-easter-journal'],
         '/admin/notifications' => ['page' => 'admin/accounts/notifications.php', 'seo' => 'admin', 'body_page' => 'admin-notifications'],
     ],
 ];

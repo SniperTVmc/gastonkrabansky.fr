@@ -1,0 +1,11 @@
+{
+    "enabled": true,
+    "hero_firefly": true,
+    "scroll_trail": true,
+    "console_message": true,
+    "sound": true,
+    "ambient_fireflies": true,
+    "parallax": true,
+    "volume": 60,
+    "updated_at": "2026-12-30T23:17:45+00:00"
+}

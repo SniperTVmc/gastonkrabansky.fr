@@ -179,7 +179,16 @@ function get_seo_data($page_key, $custom_overrides = []): array
                 'name' => 'Veilles Technologiques'
             ]
         ],
-        '404' => [
+        'firefly' => [
+     'title' => 'Journal de bord — Gaston Krabansky',
+     'description' => 'Page cachée du portfolio de Gaston Krabansky.',
+     'canonical' => $base_url . '/firefly',
+            'robots' => 'noindex, nofollow',
+     'og_type' => 'website',
+     'og_image' => $default_image,
+            'schema' => []
+        ],
+ '404' => [
             'title' => 'Page introuvable — Gaston Krabansky',
             'description' => 'La page que vous recherchez est introuvable. Retournez à l’accueil du portfolio de Gaston Krabansky.',
             'canonical' => $base_url . '/404',

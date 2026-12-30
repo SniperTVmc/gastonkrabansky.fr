@@ -60,6 +60,9 @@ $asset_version = static function (string $path): string {
     <link rel="stylesheet" href="/assets/css/style.css<?= $asset_version('/assets/css/style.css') ?>">
     <link rel="stylesheet" href="/assets/css/components.css<?= $asset_version('/assets/css/components.css') ?>">
     <link rel="stylesheet" href="/assets/css/responsive.css<?= $asset_version('/assets/css/responsive.css') ?>">
+    <?php foreach (($page_styles ?? []) as $page_style): ?>
+    <link rel="stylesheet" href="<?= $escape($page_style) ?><?= $asset_version($page_style) ?>">
+    <?php endforeach; ?>
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -80,6 +83,9 @@ $asset_version = static function (string $path): string {
     <script src="/assets/js/notifications.js<?= $asset_version('/assets/js/notifications.js') ?>" defer></script>
     <script src="/assets/js/navigation.js<?= $asset_version('/assets/js/navigation.js') ?>" defer></script>
     <script src="/assets/js/components.js<?= $asset_version('/assets/js/components.js') ?>" defer></script>
+    <?php if (easterEnabled('console_message')): ?>
+    <script src="/assets/js/secrets.js<?= $asset_version('/assets/js/secrets.js') ?>" defer></script>
+    <?php endif; ?>
 
 </head>
 <body data-page="<?= $escape($bodyPage) ?>">

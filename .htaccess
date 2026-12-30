@@ -29,7 +29,7 @@ RewriteRule ^(?:app|layouts|pages|content)(?:/|$) - [F,L,NC]
     <FilesMatch "\.(?:css|js)$">
         Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
-    <FilesMatch "\.(?:avif|gif|ico|jpe?g|pdf|png|svg|webp|webmanifest)$">
+    <FilesMatch "\.(?:avif|gif|ico|jpe?g|mp3|pdf|png|svg|webp|webmanifest)$">
         Header set Cache-Control "public, max-age=86400"
     </FilesMatch>
 </IfModule>
@@ -45,6 +45,7 @@ RewriteRule ^(?:app|layouts|pages|content)(?:/|$) - [F,L,NC]
     ExpiresByType image/png "access plus 1 day"
     ExpiresByType image/svg+xml "access plus 1 day"
     ExpiresByType image/webp "access plus 1 day"
+    ExpiresByType audio/mp4 "access plus 1 day"
     ExpiresByType application/pdf "access plus 1 day"
     ExpiresByType application/manifest+json "access plus 1 day"
 </IfModule>

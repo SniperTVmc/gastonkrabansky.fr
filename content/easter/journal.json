@@ -1,0 +1,75 @@
+{
+    "title": "Journal de survie",
+    "pages": [
+        {
+            "type": "center",
+            "title": "SI TU LIS ÇA",
+            "body": [
+  "Ce carnet est à moi. ~~Touche pas.~~ Bon... t'as trouvé la luciole, alors t'as gagné le droit de le lire.",
+  "",
+         "Pas de spoilers sur mes bugs.",
+  "Si tu te moques de mon écriture, ~~je te ban~~ je réponds plus à tes mails."
+     ]
+        },
+        {
+     "type": "entry",
+     "date": "Jour 1",
+     "title": "SERVEUR MINECRAFT",
+     "body": [
+         "Les potes voulaient un serveur. Moi j'ai voulu le rendre ~~un peu~~ beaucoup mieux. Résultat : 3 scripts, 0 tuto, trop de crashs.",
+  "Mais le jour où ça a marché ?? Franchement... meilleur sentiment du monde."
+     ],
+     "note": "(j'étais petit, pas de jugement)"
+        },
+        {
+     "type": "entry",
+     "date": "Plus tard",
+     "title": "JAVA",
+     "body": [
+         "Les scripts suffisaient plus. J'ai appris Java. Plugins, API Spigot, Gradle... dit comme ça ça a l'air chiant, mais c'est **un vrai délire**.",
+  "",
+         "EssentialsX GUI : +30 000 téléchargements. TRENTE MILLE. Des inconnus qui utilisent un truc que j'ai fait."
+     ]
+        },
+        {
+     "type": "empty"
+        },
+        {
+     "type": "tattoo",
+     "note": "(ne me demande pas pourquoi)"
+ },
+        {
+            "type": "entry",
+     "date": "Entre deux parties",
+     "title": "LES BONNES HISTOIRES",
+     "body": [
+         "Y'a des jeux et des films qui te collent des semaines après. Un perso qui parle comme dans la vraie vie, une fin qui fait mal, une musique qui tourne dans ta tête.",
+  "Mes préférés : The Last of Us, Life is Strange, Detroit, Breaking Bad... la liste est ~~courte~~ pas finie."
+     ],
+     "note": "(et oui, ma préférée c'est Ellie)"
+        },
+        {
+     "type": "list",
+     "title": "CHOSES À FAIRE",
+     "list": [
+         "[x] Apprendre Java",
+         "[x] Sortir un plugin pour de vrai",
+         "[x] Dépasser 30 000 téléchargements",
+         "[ ] Réussir mon BTS SIO",
+  "[ ] Trouver un stage qui déchire",
+  "[ ] Ne plus JAMAIS push en prod le vendredi",
+         "[ ] ~~Dormir~~ dormir plus de 6h"
+     ]
+        },
+ {
+     "type": "center",
+     "title": "À SUIVRE...",
+     "body": [
+  "Le carnet est pas fini, il reste des pages blanches.",
+         "",
+  "Merci d'avoir lu jusqu'ici."
+     ],
+            "note": "un jour..."
+        }
+    ]
+}

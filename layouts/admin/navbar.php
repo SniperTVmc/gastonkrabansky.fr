@@ -24,6 +24,9 @@
             $openGroups = array_filter(explode(',', (string) ($_COOKIE['admin_nav_groups'] ?? '')));
             $btsSioOpen = $btsSioActive || in_array('bts-sio', $openGroups, true);
             $portfolioOpen = $portfolioActive || in_array('portfolio', $openGroups, true);
+     $easterActive = str_starts_with($adminPath, 'admin/easter-egg');
+     $easterJournalActive = str_starts_with($adminPath, 'admin/easter-egg/journal');
+     $easterOpen = $easterActive || in_array('easter-egg', $openGroups, true);
         ?>
         <li class="admin-nav-group<?= $btsSioOpen ? ' is-open' : '' ?>" data-nav-group="bts-sio">
             <button type="button" class="admin-nav-toggle<?= $btsSioActive ? ' active' : '' ?>" aria-controls="admin-bts-sio-submenu" aria-expanded="<?= $btsSioOpen ? 'true' : 'false' ?>">
@@ -53,7 +56,21 @@
                 </a>
             </div>
         </li>
-        <?php $messagesActive = str_starts_with(trim(parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '', '/'), 'admin/messages'); ?>
+        <li class="admin-nav-group<?= $easterOpen ? ' is-open' : '' ?>" data-nav-group="easter-egg">
+     <button type="button" class="admin-nav-toggle<?= $easterActive ? ' active' : '' ?>" aria-controls="admin-easter-submenu" aria-expanded="<?= $easterOpen ? 'true' : 'false' ?>">
+         <i class="fas fa-egg" aria-hidden="true"></i> Easter egg
+         <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
+     </button>
+     <div class="admin-nav-submenu" id="admin-easter-submenu">
+  <a href="/admin/easter-egg" data-nav="admin-easter" class="<?= $easterActive && !$easterJournalActive ? 'active' : '' ?>">
+      <i class="fas fa-sliders" aria-hidden="true"></i> Réglages
+  </a>
+  <a href="/admin/easter-egg/journal" data-nav="admin-easter-journal" class="<?= $easterJournalActive ? 'active' : '' ?>">
+      <i class="fas fa-book-open" aria-hidden="true"></i> Journal
+  </a>
+     </div>
+        </li>
+ <?php $messagesActive = str_starts_with(trim(parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '', '/'), 'admin/messages'); ?>
         <li>
             <a href="/admin/messages" class="<?= $messagesActive ? 'active' : '' ?>">
                 <i class="fas fa-inbox"></i> Messages de contact

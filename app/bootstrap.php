@@ -14,6 +14,7 @@ require_once APP_ROOT . '/app/core/router.php';
 require_once APP_ROOT . '/app/services/realisations.php';
 require_once APP_ROOT . '/app/services/veilles.php';
 require_once APP_ROOT . '/app/services/sections.php';
+require_once APP_ROOT . '/app/services/easter.php';
 require_once APP_ROOT . '/app/services/portfolio.php';
 require_once APP_ROOT . '/app/services/contact.php';
 require_once APP_ROOT . '/app/loaders/experiences.php';

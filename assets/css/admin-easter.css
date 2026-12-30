@@ -1,0 +1,259 @@
+.admin-easter-status.is-off {
+    border-color: rgba(210, 75, 75, .28);
+    background: rgba(210, 75, 75, .09);
+    color: #e87979;
+}
+
+.admin-easter-status {
+    padding: 8px 14px;
+    font-size: .78rem;
+}
+
+.admin-easter-dependent {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transition: opacity .2s ease, filter .2s ease;
+}
+
+.admin-easter-dependent.is-off,
+.admin-range-row.is-off {
+    opacity: .4;
+    filter: grayscale(.5);
+    pointer-events: none;
+}
+
+.admin-switch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-switch-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 3px;
+    padding: 15px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--second-bg);
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.admin-switch-row:hover {
+    border-color: rgba(223, 155, 103, .42);
+}
+
+.admin-switch-row.is-master {
+    border-color: rgba(223, 155, 103, .3);
+    background: rgba(223, 155, 103, .06);
+}
+
+.admin-switch-row.is-modified {
+    border-color: rgba(223, 155, 103, .6);
+}
+
+.admin-switch-row input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.admin-switch-ui {
+    position: relative;
+    grid-row: 1 / span 2;
+    width: 44px;
+    height: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: #2a2421;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.admin-switch-ui::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.admin-switch-row input:checked ~ .admin-switch-ui {
+    border-color: var(--main-color);
+    background: rgba(223, 155, 103, .25);
+}
+
+.admin-switch-row input:checked ~ .admin-switch-ui::after {
+    transform: translateX(19px);
+    background: var(--main-color);
+}
+
+.admin-switch-row input:focus-visible ~ .admin-switch-ui {
+    outline: 2px solid var(--main-color);
+    outline-offset: 3px;
+}
+
+.admin-switch-row strong {
+    color: var(--text-color);
+    font-size: .92rem;
+}
+
+.admin-switch-desc {
+    color: var(--text-secondary);
+    font-size: .78rem;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.admin-range-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--second-bg);
+    transition: opacity .2s ease, filter .2s ease;
+}
+
+.admin-range-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-range-head strong {
+    color: var(--text-color);
+    font-size: .92rem;
+}
+
+.admin-range-value {
+    color: var(--main-color);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.admin-range-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--main-color);
+    cursor: pointer;
+}
+
+.admin-journal-form {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0 auto;
+}
+
+.admin-journal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.admin-journal-toolbar-bottom {
+    margin: 14px 0 0;
+}
+
+.admin-journal-summary {
+    color: var(--text-secondary);
+    font-size: .8rem;
+}
+
+.admin-journal-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.admin-journal-page .admin-section-editor-card-header h3 small {
+    margin-left: 10px;
+    color: var(--text-secondary);
+    font-size: .72rem;
+    font-weight: 500;
+}
+
+.admin-journal-page .admin-section-editor-card-header select {
+    max-width: 190px;
+}
+
+.admin-journal-page:not([data-type="list"]) [data-field="list"],
+.admin-journal-page[data-type="empty"] .admin-section-editor-fields {
+    display: none;
+}
+
+.admin-journal-info {
+    display: none;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: .82rem;
+}
+
+.admin-journal-info i {
+    color: var(--main-color);
+}
+
+.admin-journal-page[data-type="empty"] .admin-journal-info-empty,
+.admin-journal-page[data-type="tattoo"] .admin-journal-info-tattoo {
+    display: flex;
+}
+
+.admin-journal-info-tattoo {
+    margin-bottom: 14px;
+}
+
+.admin-journal-page-foot {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: .72rem;
+}
+
+.admin-journal-page-foot .is-long {
+    color: var(--warning-color);
+}
+
+.admin-journal-page.is-moved {
+    animation: journalMoved .9s ease;
+}
+
+@keyframes journalMoved {
+    from { box-shadow: 0 0 0 2px var(--main-color); }
+    to { box-shadow: 0 0 0 0 transparent; }
+}
+
+@media (max-width: 760px) {
+    .admin-journal-page .admin-section-editor-fields {
+ grid-template-columns: minmax(0, 1fr);
+    }
+
+    .admin-journal-page .admin-section-editor-card-header {
+ flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-journal-page.is-moved {
+        animation: none;
+    }
+}

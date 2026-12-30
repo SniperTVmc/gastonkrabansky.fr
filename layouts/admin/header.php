@@ -19,6 +19,9 @@ $asset_version = static function (string $path): string {
     <link rel="stylesheet" href="/assets/css/components.css<?= $asset_version('assets/css/components.css') ?>">
     <link rel="stylesheet" href="/assets/css/responsive.css<?= $asset_version('assets/css/responsive.css') ?>">
     <link rel="stylesheet" href="/assets/css/admin.css<?= $asset_version('assets/css/admin.css') ?>">
+    <?php foreach (($page_styles ?? []) as $page_style): ?>
+    <link rel="stylesheet" href="<?= htmlspecialchars($page_style, ENT_QUOTES, 'UTF-8') ?><?= $asset_version($page_style) ?>">
+    <?php endforeach; ?>
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
