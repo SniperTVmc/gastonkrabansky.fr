@@ -1,10 +1,3 @@
-/* ========================================================================
-   ADMIN-DIALOG.JS — Boîtes de dialogue de l'administration
-   Remplace window.confirm par une fenêtre aux couleurs du site.
-   Usage : const ok = await window.AdminDialog.confirm({ title, message, confirmLabel, cancelLabel, tone, details });
-   tone    : 'default' | 'warning' | 'danger'
-   details : [{ title, items: [...] }] affiché dans un bloc dépliable (facultatif)
-   ======================================================================== */
 (() => {
     const icons = {
         danger: 'fas fa-triangle-exclamation',

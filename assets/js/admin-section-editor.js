@@ -1,4 +1,3 @@
-/* Reusable editor for the site's JSON content-section formats. */
 (() => {
     const sectionTypes = {
         text: 'Texte',
@@ -121,8 +120,6 @@
             label.append(field);
             return label;
         }
-        /* La barre d'outils ne doit pas se trouver dans un <label> : un clic ou un survol dans une zone vide
-           serait transmis à son premier bouton (Gras). Ici, le label ne cible que le champ de texte. */
         fieldCounter += 1;
         field.id = `admin-section-field-${fieldCounter}`;
         const wrapper = createElement('div', className);

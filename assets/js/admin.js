@@ -1,14 +1,19 @@
-/* ========================================================================
-   ADMIN.JS — Admin-panel interactions
-   ======================================================================== */
-
 document.addEventListener('DOMContentLoaded', () => {
+
+    const navGroups = document.querySelectorAll('.admin-nav-group[data-nav-group]');
+    const saveNavState = () => {
+        const openGroups = Array.from(navGroups).filter(group => group.classList.contains('is-open')).map(group => group.dataset.navGroup);
+        const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = `admin_nav_groups=${openGroups.join(',')}; path=/admin; max-age=31536000; SameSite=Lax${secure}`;
+    };
+    saveNavState();
 
     document.querySelectorAll('.admin-nav-toggle').forEach(toggle => {
         toggle.addEventListener('click', () => {
             const group = toggle.closest('.admin-nav-group');
             const open = group.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            saveNavState();
         });
     });
     document.querySelectorAll('.admin-skill-item input[type="checkbox"]').forEach(checkbox => {
@@ -48,15 +53,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 0);
         });
 
-        /* Fermeture de l'onglet, actualisation, bouton précédent : seul le message du navigateur est possible.
-           Il n'apparaît que s'il y a de vraies modifications. */
         window.addEventListener('beforeunload', event => {
             if (submitting || leaving || !changes.hasChanges()) return;
             event.preventDefault();
             event.returnValue = '';
         });
 
-        /* Clic sur un lien interne : fenêtre de confirmation du site, avec le détail des modifications. */
         document.addEventListener('click', async event => {
             const link = event.target.closest?.('a[href]');
             if (!link || event.defaultPrevented || event.button !== 0) return;

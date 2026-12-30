@@ -1,11 +1,3 @@
-/* ========================================================================
-   ADMIN-FORM-CHANGES.JS — Détection et description des modifications non enregistrées
-   Usage : const changes = window.AdminFormChanges.create(form);
-   changes.hasChanges()  → true s'il existe une vraie différence avec l'état initial
-   changes.describe()    → [{ title, items: [...] }] regroupé par carte du formulaire
-   Les champs JSON sont comparés sur leurs clés et valeurs (l'ordre des clés n'a pas d'importance).
-   Les champs et cartes modifiés reçoivent aussi un repère visuel (.is-modified / .has-changes).
-   ======================================================================== */
 (() => {
     const sectionTypes = { text: 'Texte', list: 'Liste', document: 'Document', block: 'Bloc' };
 
@@ -53,7 +45,6 @@
         return canonicalString(copy);
     };
 
-    /* Décrit les différences entre deux listes de sections. marks = index (dans la nouvelle liste) à repérer. */
     const describeSections = (before, after) => {
         const items = [];
         const marks = [];

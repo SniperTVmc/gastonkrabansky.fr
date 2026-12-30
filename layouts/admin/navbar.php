@@ -21,9 +21,12 @@
             $projetsActive = str_starts_with($adminPath, 'admin/projets');
             $experiencesActive = str_starts_with($adminPath, 'admin/experiences');
             $portfolioActive = $projetsActive || $experiencesActive;
+            $openGroups = array_filter(explode(',', (string) ($_COOKIE['admin_nav_groups'] ?? '')));
+            $btsSioOpen = $btsSioActive || in_array('bts-sio', $openGroups, true);
+            $portfolioOpen = $portfolioActive || in_array('portfolio', $openGroups, true);
         ?>
-        <li class="admin-nav-group<?= $btsSioActive ? ' is-open' : '' ?>">
-            <button type="button" class="admin-nav-toggle<?= $btsSioActive ? ' active' : '' ?>" aria-controls="admin-bts-sio-submenu" aria-expanded="<?= $btsSioActive ? 'true' : 'false' ?>">
+        <li class="admin-nav-group<?= $btsSioOpen ? ' is-open' : '' ?>" data-nav-group="bts-sio">
+            <button type="button" class="admin-nav-toggle<?= $btsSioActive ? ' active' : '' ?>" aria-controls="admin-bts-sio-submenu" aria-expanded="<?= $btsSioOpen ? 'true' : 'false' ?>">
                 <i class="fas fa-graduation-cap" aria-hidden="true"></i> BTS SIO
                 <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
             </button>
@@ -36,8 +39,8 @@
                 </a>
             </div>
         </li>
-        <li class="admin-nav-group<?= $portfolioActive ? ' is-open' : '' ?>">
-            <button type="button" class="admin-nav-toggle<?= $portfolioActive ? ' active' : '' ?>" aria-controls="admin-portfolio-submenu" aria-expanded="<?= $portfolioActive ? 'true' : 'false' ?>">
+        <li class="admin-nav-group<?= $portfolioOpen ? ' is-open' : '' ?>" data-nav-group="portfolio">
+            <button type="button" class="admin-nav-toggle<?= $portfolioActive ? ' active' : '' ?>" aria-controls="admin-portfolio-submenu" aria-expanded="<?= $portfolioOpen ? 'true' : 'false' ?>">
                 <i class="fas fa-address-card" aria-hidden="true"></i> Portfolio
                 <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
             </button>

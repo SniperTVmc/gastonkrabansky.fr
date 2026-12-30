@@ -1,13 +1,4 @@
 <?php
-/*
- * Bloc réutilisable de l'éditeur de sections (assets/js/admin-section-editor.js).
- *
- * Variable attendue avant le require :
- *   $sectionEditorJson  string  JSON des sections (voir adminSectionsToJson, ou la valeur postée)
- * Variables facultatives :
- *   $sectionEditorTitle string  Titre de la carte (défaut : « Sections du contenu »)
- *   $sectionEditorName  string  Nom du champ envoyé par le formulaire (défaut : « sections »)
- */
 $sectionEditorTitle = (string) ($sectionEditorTitle ?? 'Sections du contenu');
 $sectionEditorName = (string) ($sectionEditorName ?? 'sections');
 $sectionEditorJson = (string) ($sectionEditorJson ?? '[]');

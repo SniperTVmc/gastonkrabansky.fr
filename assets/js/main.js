@@ -1,1 +1,32 @@
-/* ==========================================================================\n   MAIN.JS — Global behaviors present on all pages\n   Dynamic year, navbar scroll effect, mobile hamburger menu.\n   ========================================================================== */\n\n// Year in the footer\nconst currentYearEl = document.getElementById('current-year');\nif (currentYearEl) {\n    currentYearEl.textContent = new Date().getFullYear().toString();\n}\n\n// Scroll effect on the navbar (more opaque background + shadow)\nconst nav = document.querySelector('.navbar');\nif (nav) {\n    window.addEventListener('scroll', () => {\n        if (window.scrollY > 50) {\n            nav.style.background = '#000000';\n            nav.style.boxShadow = '0 5px 20px rgba(255, 49, 49, 0.1)';\n        } else {\n            nav.style.background = 'rgba(10, 10, 10, 0.95)';\n            nav.style.boxShadow = 'none';\n        }\n    });\n}\n\n// Mobile hamburger menu toggle\nconst burger = document.querySelector('.burger');\nconst navLinks = document.querySelector('.nav-links');\n\nif (burger && navLinks) {\n    burger.addEventListener('click', () => {\n        navLinks.classList.toggle('nav-active');\n    });\n\n    navLinks.querySelectorAll('a').forEach(link => {\n        link.addEventListener('click', () => {\n            navLinks.classList.remove('nav-active');\n        });\n    });\n}\n
+const currentYearEl = document.getElementById('current-year');
+if (currentYearEl) {
+    currentYearEl.textContent = new Date().getFullYear().toString();
+}
+
+const nav = document.querySelector('.navbar');
+if (nav) {
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            nav.style.background = '#000000';
+            nav.style.boxShadow = '0 5px 20px rgba(255, 49, 49, 0.1)';
+        } else {
+            nav.style.background = 'rgba(10, 10, 10, 0.95)';
+            nav.style.boxShadow = 'none';
+        }
+    });
+}
+
+const burger = document.querySelector('.burger');
+const navLinks = document.querySelector('.nav-links');
+
+if (burger && navLinks) {
+    burger.addEventListener('click', () => {
+        navLinks.classList.toggle('nav-active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('nav-active');
+        });
+    });
+}

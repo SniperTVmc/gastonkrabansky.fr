@@ -7,10 +7,10 @@
         <li><a href="/projets" data-nav="projets">Projets</a></li>
 
         <li class="dropdown">
-            <a href="/bts-sio" data-nav="bts-sio" class="dropdown-toggle">
-                BTS SIO <i class="fas fa-chevron-down dropdown-arrow"></i>
-            </a>
-            <ul class="dropdown-menu">
+            <button type="button" class="dropdown-toggle" data-nav="bts-sio" aria-haspopup="true" aria-expanded="false" aria-controls="nav-bts-sio-menu">
+                BTS SIO <i class="fas fa-chevron-down dropdown-arrow" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu" id="nav-bts-sio-menu">
                 <li><a href="/bts-sio">Présentation</a></li>
                 <li><a href="/bts-sio/realisations">Réalisations</a></li>
                 <li><a href="/bts-sio/veilles">Veilles</a></li>

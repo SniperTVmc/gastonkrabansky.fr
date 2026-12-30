@@ -1,7 +1,3 @@
-/* ==========================================================================
-   STYLE.CSS — Artistic & Warm Redesign (Inspired by the Resume)
-   ========================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 /* --- FONT AWESOME --- */
@@ -338,13 +334,13 @@ h1 span {
 }
 
 @media screen and (min-width: 1025px) {
-    .nav-links .dropdown:hover .dropdown-menu {
+    .nav-links .dropdown.is-open .dropdown-menu {
         opacity: 1;
         visibility: visible;
         transform: translateY(5px);
     }
 
-    .nav-links .dropdown:hover .dropdown-arrow {
+    .nav-links .dropdown.is-open .dropdown-arrow {
         transform: rotate(180deg);
     }
 }
@@ -456,3 +452,9 @@ footer .footer-links a {
 footer .footer-links a:hover {
     color: var(--main-color);
 }
+
+.nav-links .dropdown-toggle { position: relative; padding: 0; border: 0; background: none; color: var(--text-secondary); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.nav-links .dropdown-toggle::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--main-color); transition: width 0.3s ease; }
+.nav-links .dropdown-toggle:hover, .nav-links .dropdown-toggle.active, .nav-links .dropdown.is-open .dropdown-toggle { color: var(--main-color); }
+.nav-links .dropdown-toggle:hover::after, .nav-links .dropdown-toggle.active::after, .nav-links .dropdown.is-open .dropdown-toggle::after { width: 100%; }
+.nav-links .dropdown-toggle:focus-visible { outline: 2px solid var(--main-color); outline-offset: 6px; border-radius: 4px; }

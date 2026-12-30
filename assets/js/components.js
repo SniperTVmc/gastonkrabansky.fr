@@ -1,9 +1,3 @@
-/* ==========================================================================
-   COMPONENTS.JS — Interactive Component Behaviors
-   Tab system (page navigation) + submitting the contact form.
-   ========================================================================== */
-
-// --- Tab System ---
 const tabBtns = document.querySelectorAll('.tab-btn');
 const tabContents = document.querySelectorAll('.tab-content');
 
@@ -21,7 +15,6 @@ if (tabBtns.length && tabContents.length) {
     });
 }
 
-// --- Contact Form (Web3Forms) ---
 const contactForm = document.getElementById('contact-form');
 const formMessage = document.getElementById('form-message');
 
