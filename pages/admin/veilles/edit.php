@@ -14,7 +14,7 @@ if (!$isNew && !$item) {
     return;
 }
 
-$sectionsJson = json_encode($item['sections'] ?? [], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+$sectionsJson = adminSectionsToJson($item['sections'] ?? []);
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sectionsJson = (string) ($_POST['sections'] ?? '');
@@ -24,79 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $postedId = trim((string) ($_POST['id'] ?? ''));
         $title = trim((string) ($_POST['title'] ?? ''));
         $period = trim((string) ($_POST['period'] ?? ''));
-        $sections = json_decode($sectionsJson);
-        $sectionsError = '';
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            $sectionsError = 'Le JSON des sections est invalide.';
-        } elseif (!is_array($sections)) {
-            $sectionsError = 'Les sections doivent être un tableau JSON (commençant par [ et se terminant par ]).';
-        } else {
-            foreach ($sections as $section) {
-                if (!($section instanceof stdClass)) {
-                    $sectionsError = 'Chaque section doit être un objet JSON.';
-                    break;
-                }
-                $type = $section->type ?? 'text';
-                if (!is_string($type)) {
-                    $sectionsError = 'Le type de chaque section doit être un texte.';
-                    break;
-                }
-                if (property_exists($section, 'title') && !is_string($section->title)) {
-                    $sectionsError = 'Le titre de chaque section doit être un texte.';
-                    break;
-                }
-                if ($type === 'text' && property_exists($section, 'description') && !is_string($section->description)) {
-                    $sectionsError = 'La description des sections de type « text » doit être un texte.';
-                    break;
-                }
-                if ($type === 'list') {
-                    if (property_exists($section, 'description') && !is_string($section->description)) {
-                        $sectionsError = 'L’introduction des sections de type « list » doit être un texte.';
-                        break;
-                    }
-                    if (property_exists($section, 'elements') && !is_array($section->elements)) {
-                        $sectionsError = 'Les éléments des sections de type « list » doivent être un tableau.';
-                        break;
-                    }
-                    foreach ($section->elements ?? [] as $element) {
-                        if (!is_string($element)) {
-                            $sectionsError = 'Chaque élément de liste doit être un texte.';
-                            break 2;
-                        }
-                    }
-                } elseif ($type === 'document') {
-                    foreach (['description', 'path'] as $field) {
-                        if (property_exists($section, $field) && !is_string($section->{$field})) {
-                            $sectionsError = 'Les champs des sections de type « document » doivent être des textes.';
-                            break 2;
-                        }
-                    }
-                } elseif ($type === 'block' && property_exists($section, 'block')) {
-                    if (!($section->block instanceof stdClass)) {
-                        $sectionsError = 'Le contenu d’une section de type « block » doit être un objet JSON.';
-                        break;
-                    }
-                    foreach (['title', 'description'] as $field) {
-                        if (property_exists($section->block, $field) && !is_string($section->block->{$field})) {
-                            $sectionsError = 'Les champs du bloc doivent être des textes.';
-                            break 2;
-                        }
-                    }
-                    if (property_exists($section->block, 'link')) {
-                        if (!($section->block->link instanceof stdClass)) {
-                            $sectionsError = 'Le lien du bloc doit être un objet JSON.';
-                            break;
-                        }
-                        foreach (['url', 'label'] as $field) {
-                            if (property_exists($section->block->link, $field) && !is_string($section->block->link->{$field})) {
-                                $sectionsError = 'Les champs du lien doivent être des textes.';
-                                break 2;
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        [$sections, $sectionsError] = adminParseSections($sectionsJson);
+
         if (!adminVeilleIsValidId($postedId) || (!$isNew && $postedId !== $id)) {
             $error = 'Identifiant de veille invalide.';
         } elseif ($isNew && is_file(adminVeilleDirectory() . $postedId . '.json')) {
@@ -157,22 +86,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </section>
 
-            <section class="admin-card admin-editor-card">
-                <div class="admin-editor-section-heading">
-                    <span class="admin-editor-section-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
-                    <div>
-                        <h2>Sections de la veille</h2>
-                        <p>Composez le contenu section par section. Le gras et les liens sont disponibles dans les champs de texte.</p>
-                    </div>
-                </div>
-                <p class="admin-editor-hint"><i class="fas fa-lightbulb" aria-hidden="true"></i> Choisissez un type, remplissez les champs puis réorganisez les sections avec les flèches. Les boutons de mise en forme appliquent ou retirent le gras, l’italique, le soulignement, le barré et les liens. L’aperçu reflète les textes et listes publiés ; la vue JSON reste disponible pour les modifications avancées.</p>
-                <div class="admin-section-editor" data-admin-section-editor>
-                    <div data-section-editor-ui hidden></div>
-                    <div data-section-editor-fallback>
-                        <label class="admin-json-field">Code JSON des sections <span>Mode avancé · le contenu doit être un tableau JSON valide</span><textarea class="admin-json-editor" name="sections" data-section-editor-source rows="22" spellcheck="false" required><?= htmlspecialchars($sectionsJson !== false ? $sectionsJson : '[]', ENT_QUOTES, 'UTF-8') ?></textarea></label>
-                    </div>
-                </div>
-            </section>
+            <?php
+                $sectionEditorTitle = 'Sections de la veille';
+                $sectionEditorJson = $sectionsJson;
+                require APP_ROOT . '/layouts/admin/section-editor.php';
+            ?>
 
             <div class="admin-form-actions admin-realisation-actions">
                 <span><i class="fas fa-circle-info" aria-hidden="true"></i> Les changements remplacent la fiche affichée sur le site.</span>

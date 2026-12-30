@@ -72,6 +72,9 @@ function renderVeilleGridHtml(string $detailLinkBase = '/bts-sio/veilles/'): str
             $summary = '';
             if (isset($veille['sections']) && is_array($veille['sections'])) {
                 foreach ($veille['sections'] as $sec) {
+                    if (isSectionDisabled($sec)) {
+                        continue;
+                    }
                     if (($sec['type'] ?? '') === 'text' && !empty($sec['description'])) {
                         $summary = htmlspecialchars($sec['description'], ENT_QUOTES, 'UTF-8');
                         break;
@@ -131,36 +134,14 @@ function renderVeilleDetailHtml($item): string
     }
     $html .= '        </div>' . "\n\n";
 
-    $formatInlineMarkdown = null;
-    $formatInlineMarkdown = static function(string $text) use (&$formatInlineMarkdown): string {
-        $parts = preg_split('/(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*\*[^*\n]+\*\*\*|\*\*[^*\n]+\*\*|~~[^~\n]+~~|<u>[^<\n]+<\/u>|\*[^*\n]+\*)/i', $text, -1, PREG_SPLIT_DELIM_CAPTURE);
-        if ($parts === false) {
-            return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
-        }
-
-        $formatted = '';
-        foreach ($parts as $part) {
-            if (preg_match('/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/i', $part, $matches)) {
-                $formatted .= '<a href="' . htmlspecialchars($matches[2], ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener noreferrer">' . $formatInlineMarkdown($matches[1]) . '</a>';
-            } elseif (preg_match('/^\*\*\*([^*\n]+)\*\*\*$/', $part, $matches)) {
-                $formatted .= '<strong><em>' . $formatInlineMarkdown($matches[1]) . '</em></strong>';
-            } elseif (preg_match('/^\*\*([^*\n]+)\*\*$/', $part, $matches)) {
-                $formatted .= '<strong>' . $formatInlineMarkdown($matches[1]) . '</strong>';
-            } elseif (preg_match('/^~~([^~\n]+)~~$/', $part, $matches)) {
-                $formatted .= '<del>' . $formatInlineMarkdown($matches[1]) . '</del>';
-            } elseif (preg_match('/^<u>([^<\n]+)<\/u>$/i', $part, $matches)) {
-                $formatted .= '<u>' . $formatInlineMarkdown($matches[1]) . '</u>';
-            } elseif (preg_match('/^\*([^*\n]+)\*$/', $part, $matches)) {
-                $formatted .= '<em>' . $formatInlineMarkdown($matches[1]) . '</em>';
-            } else {
-                $formatted .= htmlspecialchars($part, ENT_QUOTES, 'UTF-8');
-            }
-        }
-        return $formatted;
-    };
+    $formatInlineMarkdown = static fn(string $text): string => renderInlineMarkdown($text);
 
     if (isset($item['sections']) && is_array($item['sections'])) {
         foreach ($item['sections'] as $section) {
+            if (isSectionDisabled($section)) {
+                continue;
+            }
+
             $type = $section['type'] ?? 'text';
             $sectionTitle = $section['title'] ?? '';
 

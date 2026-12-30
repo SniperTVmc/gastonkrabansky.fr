@@ -48,6 +48,12 @@ return [
         '/admin/veilles' => ['page' => 'admin/veilles/list.php', 'seo' => 'admin', 'body_page' => 'admin-veilles'],
         '/admin/veilles/new' => ['page' => 'admin/veilles/edit.php', 'seo' => 'admin', 'body_page' => 'admin-veille-new'],
         '/admin/veilles/{id}' => ['page' => 'admin/veilles/edit.php', 'seo' => 'admin', 'body_page' => 'admin-veilles'],
+        '/admin/projets' => ['page' => 'admin/projets/list.php', 'seo' => 'admin', 'body_page' => 'admin-projets'],
+        '/admin/projets/new' => ['page' => 'admin/projets/edit.php', 'seo' => 'admin', 'body_page' => 'admin-projet-new'],
+        '/admin/projets/{id}' => ['page' => 'admin/projets/edit.php', 'seo' => 'admin', 'body_page' => 'admin-projets'],
+        '/admin/experiences' => ['page' => 'admin/experiences/list.php', 'seo' => 'admin', 'body_page' => 'admin-experiences'],
+        '/admin/experiences/new' => ['page' => 'admin/experiences/edit.php', 'seo' => 'admin', 'body_page' => 'admin-experience-new'],
+        '/admin/experiences/{id}' => ['page' => 'admin/experiences/edit.php', 'seo' => 'admin', 'body_page' => 'admin-experiences'],
         '/admin/messages' => ['page' => 'admin/messages/list.php', 'seo' => 'admin', 'body_page' => 'admin-messages'],
         '/admin/messages/{id}' => [
             'page' => 'admin/messages/detail.php',

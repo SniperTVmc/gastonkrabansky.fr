@@ -2,15 +2,17 @@
   "id": "stage-decathlon",
   "category": "work",
   "rank": 2,
+  "updated_at": "2026-12-30T18:55:00+01:00",
   "title": "Stage 6 semaines - Décathlon (En cours de rédaction...)",
   "meta": {
     "period": "Juin 2026 - Juillet 2026",
     "location": "Décathlon, Lille"
   },
   "summary": "Stage de six semaines dans le service informatique chez Décathlon.",
-  "sections---DISABLED": [
+  "sections": [
     {
       "type": "text",
+      "disabled": true,
       "title": "Ce que j'ai découvert",
       "description": "Rédaction en cours."
     }

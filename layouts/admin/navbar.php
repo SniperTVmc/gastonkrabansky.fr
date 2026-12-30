@@ -18,6 +18,9 @@
             $realisationsActive = str_starts_with($adminPath, 'admin/realisations');
             $veillesActive = str_starts_with($adminPath, 'admin/veilles');
             $btsSioActive = $realisationsActive || $veillesActive;
+            $projetsActive = str_starts_with($adminPath, 'admin/projets');
+            $experiencesActive = str_starts_with($adminPath, 'admin/experiences');
+            $portfolioActive = $projetsActive || $experiencesActive;
         ?>
         <li class="admin-nav-group<?= $btsSioActive ? ' is-open' : '' ?>">
             <button type="button" class="admin-nav-toggle<?= $btsSioActive ? ' active' : '' ?>" aria-controls="admin-bts-sio-submenu" aria-expanded="<?= $btsSioActive ? 'true' : 'false' ?>">
@@ -30,6 +33,20 @@
                 </a>
                 <a href="/admin/veilles" data-nav="admin-veilles" class="<?= $veillesActive ? 'active' : '' ?>">
                     <i class="fas fa-lightbulb" aria-hidden="true"></i> Veilles technologiques
+                </a>
+            </div>
+        </li>
+        <li class="admin-nav-group<?= $portfolioActive ? ' is-open' : '' ?>">
+            <button type="button" class="admin-nav-toggle<?= $portfolioActive ? ' active' : '' ?>" aria-controls="admin-portfolio-submenu" aria-expanded="<?= $portfolioActive ? 'true' : 'false' ?>">
+                <i class="fas fa-address-card" aria-hidden="true"></i> Portfolio
+                <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
+            </button>
+            <div class="admin-nav-submenu" id="admin-portfolio-submenu">
+                <a href="/admin/projets" data-nav="admin-projets" class="<?= $projetsActive ? 'active' : '' ?>">
+                    <i class="fas fa-diagram-project" aria-hidden="true"></i> Projets
+                </a>
+                <a href="/admin/experiences" data-nav="admin-experiences" class="<?= $experiencesActive ? 'active' : '' ?>">
+                    <i class="fas fa-route" aria-hidden="true"></i> Expériences
                 </a>
             </div>
         </li>

@@ -106,59 +106,7 @@ function renderParcoursDetailHtml($item): string
     }
 
     if (isset($item['sections']) && is_array($item['sections'])) {
-        foreach ($item['sections'] as $section) {
-            $type = $section['type'] ?? 'text';
-            $sectionTitle = $section['title'] ?? '';
-
-            if ($type === 'text') {
-                if (!empty($sectionTitle)) {
-                    $html .= '        <h2>' . $sectionTitle . '</h2>' . "\n";
-                }
-                $html .= '        <p>' . ($section['description'] ?? '') . '</p>' . "\n\n";
-            }
-            elseif ($type === 'list') {
-                if (!empty($sectionTitle)) {
-                    $html .= '        <h2>' . $sectionTitle . '</h2>' . "\n";
-                }
-                if (!empty($section['description'])) {
-                    $html .= '        <p>' . $section['description'] . '</p>' . "\n";
-                }
-                if (!empty($section['elements'])) {
-                    $html .= '        <ul>' . "\n";
-                    foreach ($section['elements'] as $element) {
-                        $html .= '            <li>' . htmlspecialchars($element, ENT_QUOTES, 'UTF-8') . '</li>' . "\n";
-                    }
-                    $html .= '        </ul>' . "\n\n";
-                }
-            }
-            elseif ($type === 'block') {
-                $block = $section['block'] ?? [];
-                $html .= '        <div class="info-block">' . "\n";
-                if (!empty($block['title'])) {
-                    $html .= '            <h3>' . $block['title'] . '</h3>' . "\n";
-                }
-                if (!empty($block['description'])) {
-                    $html .= '            <p style="margin-bottom:15px;">' . $block['description'] . '</p>' . "\n";
-                }
-                if (!empty($block['link'])) {
-                    $html .= '            <a href="' . htmlspecialchars($block['link']['url'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-fill">' . $block['link']['label'] . '</a>' . "\n";
-                }
-                $html .= '        </div>' . "\n\n";
-            }
-            elseif ($type === 'document') {
-                $html .= '        <div class="info-block">' . "\n";
-                if (!empty($section['title'])) {
-                    $html .= '            <h3>' . $section['title'] . '</h3>' . "\n";
-                }
-                if (!empty($section['description'])) {
-                    $html .= '            <p style="margin-bottom:15px;">' . $section['description'] . '</p>' . "\n";
-                }
-                if (!empty($section['path'])) {
-                    $html .= '            <a href="' . htmlspecialchars($section['path'], ENT_QUOTES, 'UTF-8') . '" class="btn btn-fill" target="_blank"><i class="fas fa-download"></i> Télécharger le document</a>' . "\n";
-                }
-                $html .= '        </div>' . "\n\n";
-            }
-        }
+        $html .= renderSectionsHtml($item['sections']);
     }
 
     $html .= '    </div>' . "\n";
@@ -233,6 +181,9 @@ function renderTimelineItem($item, $basePath): string
 
     if (isset($item['sections']) && is_array($item['sections'])) {
         foreach ($item['sections'] as $section) {
+            if (isSectionDisabled($section)) {
+                continue;
+            }
             if (($section['type'] ?? '') === 'block' && isset($section['block']['link'])) {
                 $linkData = $section['block']['link'];
                 $url = htmlspecialchars($linkData['url'] ?? '#', ENT_QUOTES, 'UTF-8');

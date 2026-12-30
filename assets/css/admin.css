@@ -599,3 +599,76 @@ body[data-page="admin-login"] {
     .admin-inline-form { align-self: flex-start; }
     .admin-sidebar-footer { justify-content: space-between; }
 }
+
+/* --- SECTIONS MASQUÉES (champ disabled) --- */
+.admin-section-disabled-toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: .78rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.admin-section-disabled-toggle input { accent-color: var(--main-color); cursor: pointer; }
+.admin-section-editor-card.is-disabled { border-style: dashed; opacity: .65; }
+
+/* --- LISTES EN PLUSIEURS GROUPES --- */
+.admin-project-library + .admin-project-library { margin-top: 22px; }
+
+/* --- TABLEAU DE BORD COMPACT --- */
+.admin-dashboard-heading { margin-bottom: 18px; }
+.admin-dashboard .admin-overview-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.admin-dashboard .admin-overview-stat { grid-template-columns: 36px 1fr; gap: 1px 12px; padding: 14px 16px; }
+.admin-dashboard .admin-overview-stat:hover { transform: translateY(-2px); }
+.admin-dashboard .admin-overview-stat.is-highlight { border-color: rgba(223, 155, 103, .45); }
+.admin-dashboard .admin-overview-icon { width: 36px; height: 36px; border-radius: 11px; font-size: .9rem; }
+.admin-dashboard .admin-overview-label { font-size: .74rem; }
+.admin-dashboard .admin-overview-stat > strong { font-size: 1.45rem; }
+.admin-dashboard .admin-overview-detail { font-size: .68rem; }
+.admin-dashboard .admin-dashboard-columns { gap: 16px; }
+.admin-dashboard-side { display: grid; gap: 16px; min-width: 0; }
+.admin-dashboard .admin-recent-card { padding: 18px 20px; }
+.admin-dashboard .admin-section-heading { margin-bottom: 8px; }
+.admin-dashboard .admin-recent-message { gap: 12px; padding: 10px 12px; }
+.admin-dashboard .admin-recent-message-icon { width: 32px; height: 32px; flex-basis: 32px; border-radius: 10px; }
+.admin-dashboard .admin-recent-message-content { gap: 3px; }
+.admin-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media screen and (max-width: 1280px) {
+    .admin-dashboard .admin-overview-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 768px) {
+    .admin-dashboard .admin-overview-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 420px) {
+    .admin-dashboard .admin-overview-stats { grid-template-columns: 1fr; }
+}
+
+/* --- BOÎTES DE DIALOGUE --- */
+.admin-dialog { position: fixed; inset: 0; margin: auto; width: min(450px, calc(100vw - 32px)); max-width: none; height: fit-content; max-height: calc(100vh - 32px); padding: 0; overflow: hidden; border: 1px solid var(--border-color); border-radius: 18px; background: var(--card-bg); color: var(--text-color); box-shadow: 0 26px 70px rgba(0, 0, 0, .55); }
+.admin-dialog::backdrop { background: rgba(6, 5, 4, .68); backdrop-filter: blur(3px); }
+.admin-dialog[open] { animation: admin-dialog-in .18s ease; }
+@keyframes admin-dialog-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.admin-dialog-body { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; padding: 24px 24px 18px; }
+.admin-dialog-icon { grid-row: span 2; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 13px; background: rgba(223, 155, 103, .12); color: var(--main-color); font-size: 1.05rem; }
+.admin-dialog-warning .admin-dialog-icon { background: rgba(229, 169, 84, .12); color: var(--warning-color); }
+.admin-dialog-danger .admin-dialog-icon { background: rgba(210, 75, 75, .12); color: #e87979; }
+.admin-dialog h2 { margin: 2px 0 0; font-size: 1.05rem; line-height: 1.3; }
+.admin-dialog p { margin: 0; color: var(--text-secondary); font-size: .86rem; line-height: 1.6; }
+.admin-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 14px 24px 22px; }
+@media screen and (max-width: 480px) {
+    .admin-dialog-actions { flex-direction: column-reverse; }
+    .admin-dialog-actions .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .admin-dialog[open] { animation: none; }
+}
+
+/* --- DÉTAIL DES MODIFICATIONS NON ENREGISTRÉES --- */
+.admin-dialog-details { grid-column: 1 / -1; margin-top: 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--second-bg); }
+.admin-dialog-details summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: var(--main-color); font-size: .8rem; font-weight: 700; cursor: pointer; list-style: none; }
+.admin-dialog-details summary::-webkit-details-marker { display: none; }
+.admin-dialog-details summary::before { content: '\f054'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: .62rem; transition: transform .2s ease; }
+.admin-dialog-details[open] summary::before { transform: rotate(90deg); }
+.admin-dialog-change-group { padding: 0 14px 12px; }
+.admin-dialog-change-group strong { display: block; margin-bottom: 4px; font-size: .78rem; }
+.admin-dialog-change-group ul { max-height: 170px; margin: 0; padding-left: 18px; overflow: auto; color: var(--text-secondary); font-size: .78rem; line-height: 1.65; }
+
+/* --- REPÈRES DE MODIFICATION (champs, cartes, sections) --- */
+.admin-form-grid label.is-modified { position: relative; }
+.admin-form-grid label.is-modified::after { content: ''; position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--main-color); box-shadow: 0 0 0 3px rgba(223, 155, 103, .2); }
+.admin-form-grid label.is-modified input, .admin-form-grid label.is-modified select, .admin-form-grid label.is-modified textarea { border-color: rgba(223, 155, 103, .6); }
+.admin-editor-card.has-changes .admin-editor-section-heading h2::after { content: 'Modifié'; margin-left: 10px; padding: 3px 9px; border: 1px solid rgba(223, 155, 103, .3); border-radius: 999px; background: rgba(223, 155, 103, .1); color: var(--main-color); font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: middle; }
+.admin-section-editor-card.is-modified { border-color: rgba(223, 155, 103, .55); box-shadow: inset 3px 0 0 var(--main-color); }

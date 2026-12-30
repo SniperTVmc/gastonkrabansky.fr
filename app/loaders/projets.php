@@ -110,31 +110,7 @@ function renderProjetDetailHtml($item): string
     }
 
     if (isset($item['sections']) && is_array($item['sections'])) {
-        foreach ($item['sections'] as $section) {
-            $type = $section['type'] ?? 'text';
-            $sectionTitle = $section['title'] ?? '';
-
-            if ($type === 'text') {
-                if (!empty($sectionTitle)) {
-                    $html .= '        <h2>' . htmlspecialchars($sectionTitle, ENT_QUOTES, 'UTF-8') . '</h2>' . "\n";
-                }
-                if (!empty($section['description'])) {
-                    $html .= '        <p>' . $section['description'] . '</p>' . "\n\n";
-                }
-            }
-            elseif ($type === 'list') {
-                if (!empty($sectionTitle)) {
-                    $html .= '        <h2>' . htmlspecialchars($sectionTitle, ENT_QUOTES, 'UTF-8') . '</h2>' . "\n";
-                }
-                if (!empty($section['elements']) && is_array($section['elements'])) {
-                    $html .= '        <ul>' . "\n";
-                    foreach ($section['elements'] as $element) {
-                        $html .= '            <li>' . htmlspecialchars($element, ENT_QUOTES, 'UTF-8') . '</li>' . "\n";
-                    }
-                    $html .= '        </ul>' . "\n\n";
-                }
-            }
-        }
+        $html .= renderSectionsHtml($item['sections']);
     }
 
     if (!empty($item['links']) && is_array($item['links'])) {

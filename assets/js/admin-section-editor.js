@@ -360,6 +360,7 @@
                 content.append(createElement('p', 'admin-section-editor-empty', 'Aucune section à prévisualiser.'));
             }
             sections.forEach(section => {
+                if (section.disabled === true) return;
                 const previewSection = createElement('article', 'admin-section-preview-section');
                 if (section.type === 'text') {
                     if (typeof section.title === 'string' && section.title.trim()) {
@@ -495,22 +496,41 @@
                     typeSelect.append(option);
                 }
                 typeSelect.value = section.type || 'text';
-                typeSelect.addEventListener('change', () => {
+                typeSelect.addEventListener('change', async () => {
                     const invalidJson = ui.querySelector('[data-section-editor-invalid]');
                     if (invalidJson) {
                         invalidJson.focus();
                         typeSelect.value = section.type || 'text';
                         return;
                     }
-                    if (hasContent(section) && !window.confirm('Changer le type remplacera les champs de cette section. Continuer ?')) {
+                    if (hasContent(section) && !(await window.AdminDialog.confirm({ title: 'Changer le type de section ?', message: 'Changer le type remplacera les champs de cette section. Continuer ?', confirmLabel: 'Changer le type', tone: 'warning' }))) {
                         typeSelect.value = section.type || 'text';
                         return;
                     }
-                    sections[sectionIndex] = createDefaultSection(typeSelect.value);
+                    const replacement = createDefaultSection(typeSelect.value);
+                    if (section.disabled === true) replacement.disabled = true;
+                    sections[sectionIndex] = replacement;
                     sync();
                     render();
                 });
                 actions.append(typeSelect);
+                const disabledToggle = createElement('label', 'admin-section-disabled-toggle');
+                const disabledInput = createElement('input');
+                disabledInput.type = 'checkbox';
+                disabledInput.checked = section.disabled === true;
+                disabledInput.addEventListener('change', () => {
+                    if (ui.querySelector('[data-section-editor-invalid]')) {
+                        disabledInput.checked = section.disabled === true;
+                        return;
+                    }
+                    if (disabledInput.checked) section.disabled = true;
+                    else delete section.disabled;
+                    card.classList.toggle('is-disabled', disabledInput.checked);
+                    sync();
+                });
+                disabledToggle.title = 'Masquer cette section sur le site et dans l’aperçu';
+                disabledToggle.append(disabledInput, createElement('span', '', 'Masquer'));
+                actions.append(disabledToggle);
                 actions.append(
                     createButton('Monter cette section', 'fas fa-arrow-up', () => {
                         if (sectionIndex === 0) return;
@@ -559,6 +579,7 @@
                     collapseButton.querySelector('span').textContent = 'Déplier';
                 }
                 card.append(header, fields);
+                card.classList.toggle('is-disabled', section.disabled === true);
                 list.append(card);
             });
             renderPreview();
