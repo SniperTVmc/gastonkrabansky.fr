@@ -108,15 +108,28 @@
         return tools;
     };
 
+    let fieldCounter = 0;
+
     const createField = (labelText, value, onChange, multiline = false, wide = false, markdown = false) => {
-        const label = createElement('label', `admin-section-field${wide ? ' admin-section-field-wide' : ''}`, labelText);
+        const className = `admin-section-field${wide ? ' admin-section-field-wide' : ''}`;
         const field = createElement(multiline ? 'textarea' : 'input');
         if (!multiline) field.type = 'text';
         field.value = typeof value === 'string' ? value : '';
         field.addEventListener('input', () => onChange(field.value));
-        if (multiline && markdown) label.append(createMarkdownTools(field));
-        label.append(field);
-        return label;
+        if (!(multiline && markdown)) {
+            const label = createElement('label', className, labelText);
+            label.append(field);
+            return label;
+        }
+        /* La barre d'outils ne doit pas se trouver dans un <label> : un clic ou un survol dans une zone vide
+           serait transmis à son premier bouton (Gras). Ici, le label ne cible que le champ de texte. */
+        fieldCounter += 1;
+        field.id = `admin-section-field-${fieldCounter}`;
+        const wrapper = createElement('div', className);
+        const label = createElement('label', '', labelText);
+        label.htmlFor = field.id;
+        wrapper.append(label, createMarkdownTools(field), field);
+        return wrapper;
     };
 
     const createDefaultSection = type => {
