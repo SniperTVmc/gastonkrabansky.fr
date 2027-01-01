@@ -281,6 +281,29 @@ function adminSetContactMessageRead(int $id, bool $isRead): bool
     return $stmt->rowCount() > 0;
 }
 
+function adminDeleteContactMessage(int $id): bool
+{
+    $pdo = databaseConnection();
+    $pdo->beginTransaction();
+    try {
+        $stmt = $pdo->prepare('DELETE FROM contact_messages WHERE id = :id');
+ $stmt->execute(['id' => $id]);
+        $deleted = $stmt->rowCount() > 0;
+
+        $pdo->prepare("DELETE FROM notifications WHERE type = 'contact_message' AND link = :link")
+            ->execute(['link' => '/admin/messages/' . $id]);
+
+        $pdo->commit();
+ return $deleted;
+    } catch (Throwable $exception) {
+ if ($pdo->inTransaction()) {
+     $pdo->rollBack();
+ }
+        error_log('Unable to delete contact message: ' . $exception->getMessage());
+        return false;
+    }
+}
+
 function contactFormatDate(string $value): string
 {
     $date = DateTime::createFromFormat('Y-m-d H:i:s', $value);

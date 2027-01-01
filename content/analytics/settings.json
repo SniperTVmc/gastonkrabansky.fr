@@ -1,0 +1,13 @@
+{
+    "enabled": true,
+    "exclude_admin": true,
+    "honor_dnt": true,
+    "consent_banner": true,
+    "pending_mode": "collect",
+    "anon_on_refusal": false,
+    "geo_precision": "city",
+    "retention_days": 395,
+    "auto_purge": true,
+    "cloudflare": false,
+    "rate_limit": 180
+}

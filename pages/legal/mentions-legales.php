@@ -51,9 +51,15 @@
 
     <section class="info-block">
         <h3>Crédits</h3>
- <p>Icônes : <a href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">Font Awesome</a>. Police : Plus Jakarta Sans, via Google Fonts.</p>
+        <p>Icônes : <a href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">Font Awesome</a>. Polices : Plus Jakarta Sans, Caveat, Permanent Marker et Reenie Beanie, hébergées sur ce site.</p>
+        <p>Conception et développement : Gaston Krabansky, avec l’assistance d’outils d’intelligence artificielle (Gemini, Claude).</p>
         <p>Localisation approximative des visiteurs, lorsque la base locale est utilisée : <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP to City Lite de DB-IP.com</a>, sous licence CC BY 4.0.</p>
     </section>
 
-    <p><small>Dernière mise à jour : 31 décembre 2026.</small></p>
+    <section class="info-block">
+        <h3>Données personnelles</h3>
+ <p>Le traitement des données personnelles et l’usage des cookies sont détaillés dans la <a href="/politique-de-confidentialite">politique de confidentialité</a> et la <a href="/politique-cookies">politique des cookies</a>.</p>
+    </section>
+
+    <p><small>Dernière mise à jour : 1er janvier 2027.</small></p>
 </main>

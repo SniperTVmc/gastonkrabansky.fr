@@ -181,7 +181,7 @@ $pendingInfo = '<strong>Avant que le visiteur choisisse</strong>'
        </select>
           </label>
    <label>Conservation des données brutes (jours)
-       <input type="number" name="retention_days" min="30" max="800" value="<?= (int) $settings['retention_days'] ?>">
+       <input type="number" name="retention_days" min="30" max="760" value="<?= (int) $settings['retention_days'] ?>">
    </label>
       </div>
       <div class="admin-switch-list" style="margin-top:18px">

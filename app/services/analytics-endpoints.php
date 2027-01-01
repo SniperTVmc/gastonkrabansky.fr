@@ -68,6 +68,9 @@ function analyticsEndpointCollect(array $params = []): void
      return;
         }
         analyticsDispatchCollect($pdo, $body, $client);
+        if (analyticsSettings()['auto_purge'] && analyticsMeta('last_purge', '') !== date('Y-m-d')) {
+            analyticsPurge();
+        }
     } catch (Throwable $exception) {
         error_log('Analytics collect failed: ' . $exception->getMessage());
     }

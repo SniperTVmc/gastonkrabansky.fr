@@ -119,7 +119,7 @@ function renderProjetDetailHtml($item): string
             $url = htmlspecialchars($link['url'] ?? '#', ENT_QUOTES, 'UTF-8');
             $label = $link['label'] ?? '';
             $class = htmlspecialchars($link['class'] ?? 'btn btn-fill', ENT_QUOTES, 'UTF-8');
-            $target = !empty($link['external']) ? ' target="_blank"' : '';
+            $target = !empty($link['external']) ? ' target="_blank" rel="noopener noreferrer"' : '';
 
             if (isset($link['disabled']) && $link['disabled'] === true) {
                 $disabledClass = str_contains(' ' . $class . ' ', ' disabled ')
@@ -164,7 +164,7 @@ function renderProjetsGridHtml(string $detailLinkBase = '/projets/'): string
             $url = $detailLinkBase . $id;
 
             $html .= '        <div class="item-card">' . "\n";
-            $html .= '            <img src="' . $image . '" alt="' . $imageAlt . '" class="item-img">' . "\n";
+            $html .= '            <img src="' . $image . '" alt="' . $imageAlt . '" class="item-img" loading="lazy" decoding="async">' . "\n";
             $html .= '            <div class="item-body">' . "\n";
             $html .= '                <h3><span>' . $title . '</span>';
             if ($date) {

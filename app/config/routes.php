@@ -27,6 +27,7 @@ return [
         '/bts-sio/veilles/{id}' => ['page' => 'bts-sio/veilles/detail.php', 'seo' => 'veilles'],
     ],
     'endpoints' => [
+        '/sitemap.xml' => ['handler' => 'seoEndpointSitemap', 'methods' => ['GET', 'HEAD']],
         '/api/analytics/collect' => ['handler' => 'analyticsEndpointCollect', 'methods' => ['POST']],
         '/go/{slug}' => [
      'handler' => 'analyticsEndpointShortLink',

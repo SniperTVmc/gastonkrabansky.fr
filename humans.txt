@@ -4,11 +4,21 @@
   Spécialités : Développement backend / logiciel et administration système
   Localisation : Lille, Hauts-de-France, France
   Site web : https://gastonkrabansky.fr
+  Contact : contact@gastonkrabansky.fr
   GitHub : https://github.com/SniperTVmc/
   LinkedIn : https://www.linkedin.com/in/gaston-krabansky/
 
+/* THANKS */
+  Assistance IA : Gemini (base du projet), Claude Sonnet 5.5 (dernières grosses mises à jour)
+  Icônes : Font Awesome
+  Polices : Plus Jakarta Sans, Caveat, Permanent Marker, Reenie Beanie (auto-hébergées)
+  Géolocalisation : IP to City Lite de DB-IP.com (CC BY 4.0)
+
 /* SITE */
-  Standards : HTML5, CSS3, JavaScript, PHP Natif
-  Technologies : Java, Python, PHP, SQL, Linux, Docker
-  Hébergement : France
-  Données : Fichiers JSON, aucune base de données
+  Dernière mise à jour : 2027/01/01
+  Langue : Français
+  Standards : HTML5, CSS3, JavaScript (vanilla), PHP 8 natif sans framework
+  Données : contenus en fichiers JSON, base MySQL (messages, notifications, statistiques)
+  Fonctionnalités : espace d'administration, formulaire de contact hCaptcha, mesure d'audience interne (sans outil tiers)
+  Hébergement : OVHcloud, France
+  Licence : GNU GPL v3

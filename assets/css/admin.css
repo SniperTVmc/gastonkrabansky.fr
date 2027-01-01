@@ -154,6 +154,25 @@ body[data-page^="admin"] {
 .admin-account-copy strong { overflow: hidden; color: var(--text-color); font-size: .82rem; text-overflow: ellipsis; white-space: nowrap; }
 .admin-account-logout { display: flex; align-items: center; gap: 8px; margin-top: 11px; padding: 8px 2px 0; border-top: 1px solid var(--border-color); color: var(--text-secondary); font-size: .75rem; font-weight: 700; text-decoration: none; }
 .admin-account-logout:hover { color: var(--warning-color); }
+.admin-logout-form { margin: 0; }
+.admin-message-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+.admin-message-actions .admin-message-status { margin: 0; padding: 0; border: 0; }
+button.admin-account-logout { width: 100%; border-right: 0; border-bottom: 0; border-left: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+button.admin-account-logout:focus-visible { outline: 2px solid var(--main-color); outline-offset: 2px; border-radius: 4px; }
+
+.admin-sidebar { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+
+@media screen and (min-width: 769px) {
+    .admin-sidebar .notification-widget--account .notification-menu {
+        position: fixed;
+        top: auto;
+        right: auto;
+        bottom: 16px;
+        left: 286px;
+        z-index: 1100;
+        max-height: calc(100vh - 32px);
+    }
+}
 
 .admin-site-btn {
     display: flex;
@@ -554,6 +573,10 @@ body[data-page="admin-login"] {
     .admin-account-card { flex: 1 1 240px; }
     .admin-main-content { margin-left: 0; min-height: auto; }
     .admin-footer { left: 0; }
+    .admin-sidebar { overflow-y: visible; }
+    .admin-nav-group.is-open { flex-basis: 100%; }
+    .admin-nav-submenu { flex-direction: row; flex-wrap: wrap; }
+    .admin-content-wrapper { padding: 28px 22px; }
 }
 
 @media screen and (max-width: 620px) {
@@ -653,7 +676,6 @@ body[data-page="admin-login"] {
     .admin-dialog[open] { animation: none; }
 }
 
-/* --- DETAILS OF UNRECORDED CHANGES --- */
 .admin-dialog-details { grid-column: 1 / -1; margin-top: 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--second-bg); }
 .admin-dialog-details summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; color: var(--main-color); font-size: .8rem; font-weight: 700; cursor: pointer; list-style: none; }
 .admin-dialog-details summary::-webkit-details-marker { display: none; }
@@ -663,12 +685,10 @@ body[data-page="admin-login"] {
 .admin-dialog-change-group strong { display: block; margin-bottom: 4px; font-size: .78rem; }
 .admin-dialog-change-group ul { max-height: 170px; margin: 0; padding-left: 18px; overflow: auto; color: var(--text-secondary); font-size: .78rem; line-height: 1.65; }
 
-/* --- CHANGE MARKERS (fields, maps, sections) --- */
 .admin-form-grid label.is-modified { position: relative; }
 .admin-form-grid label.is-modified::after { content: ''; position: absolute; top: 1px; right: 1px; width: 8px; height: 8px; border-radius: 50%; background: var(--main-color); box-shadow: 0 0 0 3px rgba(223, 155, 103, .2); }
 .admin-form-grid label.is-modified input, .admin-form-grid label.is-modified select, .admin-form-grid label.is-modified textarea { border-color: rgba(223, 155, 103, .6); }
 .admin-editor-card.has-changes .admin-editor-section-heading h2::after { content: 'Modifié'; margin-left: 10px; padding: 3px 9px; border: 1px solid rgba(223, 155, 103, .3); border-radius: 999px; background: rgba(223, 155, 103, .1); color: var(--main-color); font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: middle; }
 .admin-section-editor-card.is-modified { border-color: rgba(223, 155, 103, .55); box-shadow: inset 3px 0 0 var(--main-color); }
 
-/* --- FORMATTING TOOLBAR: The label applies only to the text field --- */
 .admin-section-field > label { align-self: flex-start; cursor: pointer; }

@@ -23,13 +23,8 @@ $asset_version = static function (string $path): string {
     <meta name="robots" content="<?= $escape($seo['robots']) ?>">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#df9b67">
-    <link rel="canonical" href="<?= $escape($seo['canonical']) ?>">
-    <link rel="alternate" hreflang="fr" href="<?= $escape($seo['canonical']) ?>">
-
-    <!-- External resources -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <?php if ($current_page_key !== '404'): ?><link rel="canonical" href="<?= $escape($seo['canonical']) ?>"><?php endif; ?>
+    <link rel="alternate" hreflang="fr-FR" href="<?= $escape($seo['canonical']) ?>">
 
     <!-- Open Graph -->
     <meta property="og:locale" content="fr_FR">
@@ -42,7 +37,7 @@ $asset_version = static function (string $path): string {
     <meta property="og:site_name" content="Gaston Krabansky — Portfolio">
 
     <!-- X/Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="<?= str_contains((string) $seo['og_image'], '/profile/') ? 'summary' : 'summary_large_image' ?>">
     <meta name="twitter:title" content="<?= $escape($seo['title']) ?>">
     <meta name="twitter:description" content="<?= $escape($seo['description']) ?>">
     <meta name="twitter:url" content="<?= $escape($seo['canonical']) ?>">
@@ -51,21 +46,20 @@ $asset_version = static function (string $path): string {
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/assets/images/favicon/favicon-96x96.png" sizes="96x96">
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+    <!-- favicon.svg (~3 Mo) volontairement non référencé : trop lourd, les PNG/ICO suffisent. -->
     <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
     <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
 
     <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/fonts.css<?= $asset_version('/assets/css/fonts.css') ?>">
     <link rel="stylesheet" href="/assets/css/style.css<?= $asset_version('/assets/css/style.css') ?>">
+    <link rel="stylesheet" href="/assets/css/fontawesome.min.css<?= $asset_version('/assets/css/fontawesome.min.css') ?>">
     <link rel="stylesheet" href="/assets/css/components.css<?= $asset_version('/assets/css/components.css') ?>">
     <link rel="stylesheet" href="/assets/css/responsive.css<?= $asset_version('/assets/css/responsive.css') ?>">
     <?php foreach (($page_styles ?? []) as $page_style): ?>
     <link rel="stylesheet" href="<?= $escape($page_style) ?><?= $asset_version($page_style) ?>">
     <?php endforeach; ?>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Site resources -->
     <link type="text/plain" rel="author" href="/humans.txt">

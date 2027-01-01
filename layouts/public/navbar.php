@@ -1,6 +1,6 @@
-<nav class="navbar">
+<nav class="navbar" aria-label="Navigation principale">
     <a href="/" class="logo">Gaston <span class="highlight">Krabansky</span></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="main-menu">
         <li><a href="/" data-nav="accueil">Accueil</a></li>
         <li><a href="/competences" data-nav="competences">Compétences</a></li>
         <li><a href="/experiences" data-nav="experiences">Expériences</a></li>
@@ -38,5 +38,5 @@
         <?php endif; ?>
 
     </ul>
-    <button class="burger" aria-label="Ouvrir le menu"><i class="fas fa-bars"></i></button>
+    <button type="button" class="burger" aria-label="Ouvrir le menu" aria-controls="main-menu" aria-expanded="false"><i class="fas fa-bars" aria-hidden="true"></i></button>
 </nav>

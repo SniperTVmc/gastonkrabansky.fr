@@ -1,21 +1,21 @@
 <footer>
-    <p>&copy; <span id="current-year"></span> Gaston Krabansky. Tous droits réservés.</p>
-    <div class="social-icons" style="margin-top:15px;">
-        <a href="https://www.linkedin.com/in/gaston-krabansky/" target="_blank" aria-label="Profil LinkedIn de Gaston Krabansky"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/SniperTVmc/" target="_blank" aria-label="Profil GitHub de Gaston Krabansky"><i class="fab fa-github"></i></a>
-        <a href="mailto:contact@gastonkrabansky.fr" target="_blank" aria-label="E-Mail de Gaston Krabansky"><i class="fas fa-envelope"></i></a>
-        <a href="tel:+33648545504" target="_blank" aria-label="Téléphone de Gaston Krabansky"><i class="fas fa-phone"></i></a>
+    <p>&copy; <span id="current-year"><?= date('Y') ?></span> Gaston Krabansky. Tous droits réservés.</p>
+    <div class="social-icons footer-social">
+ <a href="https://www.linkedin.com/in/gaston-krabansky/" target="_blank" rel="noopener noreferrer me" aria-label="Profil LinkedIn de Gaston Krabansky"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="https://github.com/SniperTVmc/" target="_blank" rel="noopener noreferrer me" aria-label="Profil GitHub de Gaston Krabansky"><i class="fab fa-github" aria-hidden="true"></i></a>
+        <a href="mailto:contact@gastonkrabansky.fr" aria-label="E-mail de Gaston Krabansky"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+        <a href="tel:+33648545504" aria-label="Téléphone de Gaston Krabansky"><i class="fas fa-phone" aria-hidden="true"></i></a>
     </div>
-    <div class="footer-links">
-        <a href="/">Accueil</a>·
-        <a href="/cv">CV</a>·
-        <a href="/contact">Contact</a>·
+    <nav class="footer-links" aria-label="Liens de pied de page">
+        <a href="/">Accueil</a><span aria-hidden="true">·</span>
+        <a href="/cv">CV</a><span aria-hidden="true">·</span>
+        <a href="/contact">Contact</a><span aria-hidden="true">·</span>
         <a href="/bts-sio">BTS SIO</a>
-    </div>
+    </nav>
     <div class="footer-links legal-links">
-        <a href="/mentions-legales">Mentions légales</a>·
-        <a href="/politique-de-confidentialite">Confidentialité</a>·
-        <a href="/politique-cookies">Cookies</a><?php if (analyticsTrackerEnabled() && analyticsSettings()['consent_banner']): ?>·
+ <a href="/mentions-legales">Mentions légales</a><span aria-hidden="true">·</span>
+        <a href="/politique-de-confidentialite">Confidentialité</a><span aria-hidden="true">·</span>
+        <a href="/politique-cookies">Cookies</a><?php if (analyticsTrackerEnabled() && analyticsSettings()['consent_banner']): ?><span aria-hidden="true">·</span>
         <button type="button" class="footer-link-btn" data-consent-open>Gérer mes cookies</button><?php endif; ?>
     </div>
 </footer>

@@ -1,12 +1,13 @@
+# robots.txt — gastonkrabansky.fr
 User-agent: *
 Allow: /
-Disallow: /app/
-Disallow: /layouts/
-Disallow: /content/
-Disallow: /data/
-Disallow: /pages/
-Disallow: /admin/
-Disallow: /go/
+Disallow: /admin
 Disallow: /api/
+Disallow: /go/
+Disallow: /app/
+Disallow: /content/
+Disallow: /layouts/
+Disallow: /pages/
+Disallow: /*?sent=
 
 Sitemap: https://gastonkrabansky.fr/sitemap.xml

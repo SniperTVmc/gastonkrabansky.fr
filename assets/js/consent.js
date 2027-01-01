@@ -59,13 +59,13 @@
          <strong>Votre vie privée</strong>
      </div>
      <p class="gk-consent-text">
-  Ce site mesure son audience (pages vues, provenance, appareil, localisation approximative) pour s’améliorer. Aucune revente, aucune publicité : c’est uniquement pour l’éditeur, et tout est anonyme.
+  Ce site utilise une mesure d’audience interne, exemptée de consentement (statistiques anonymes, uniquement pour l’éditeur, aucune publicité ni revente). Elle est active par défaut : vous pouvez vous y opposer à tout moment.
   <a href="/politique-cookies">En savoir plus</a>
      </p>
      <div class="gk-consent-actions" data-main>
-  <button type="button" class="btn btn-fill sm" data-accept><i class="fas fa-check" aria-hidden="true"></i> Tout accepter</button>
+  <button type="button" class="btn btn-fill sm" data-accept><i class="fas fa-check" aria-hidden="true"></i> J’ai compris</button>
   <button type="button" class="gk-consent-link" data-customize>Personnaliser</button>
-  <button type="button" class="gk-consent-link is-muted" data-refuse>Continuer sans accepter</button>
+  <button type="button" class="gk-consent-link" data-refuse>Désactiver la mesure d’audience</button>
      </div>
      <div class="gk-consent-panel" data-panel hidden>
   <div class="gk-consent-row">
@@ -73,13 +73,13 @@
       <span class="gk-switch is-locked" aria-hidden="true"><i></i></span>
   </div>
   <label class="gk-consent-row">
-      <div><strong>Mesure d’audience</strong><small>Statistiques de visite et identifiant visiteur anonyme (13 mois) pour compter les visiteurs récurrents.</small></div>
+      <div><strong>Mesure d’audience (exemptée)</strong><small>Statistiques de visite anonymes et identifiant aléatoire gk_vid (13 mois) pour compter les visiteurs récurrents. Décochez pour vous y opposer : vos données de mesure sont alors effacées.</small></div>
       <input type="checkbox" class="gk-switch-input" data-analytics>
       <span class="gk-switch" aria-hidden="true"><i></i></span>
   </label>
   <div class="gk-consent-actions">
       <button type="button" class="btn btn-fill sm" data-save><i class="fas fa-floppy-disk" aria-hidden="true"></i> Enregistrer mes choix</button>
-      <button type="button" class="gk-consent-link" data-accept>Tout accepter</button>
+      <button type="button" class="gk-consent-link" data-accept>Garder la mesure activée</button>
   </div>
      </div>`;
 

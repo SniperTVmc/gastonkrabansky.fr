@@ -92,6 +92,8 @@ $clearFiltersUrl = $statusFilter === 'unread' ? '/admin/messages?filter=unread' 
             <?php endif; ?>
         </form>
 
+        <?php if (isset($_GET['deleted'])): ?><div class="admin-notice admin-notice-success" role="status">Le message a été supprimé définitivement.</div><?php endif; ?>
+
         <p class="admin-result-count">
             <?= count($messages) ?> résultat<?= count($messages) > 1 ? 's' : '' ?>
             <?php if ($search !== ''): ?>pour « <?= $escapeAdmin($search) ?> »<?php endif; ?>

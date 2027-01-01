@@ -78,7 +78,7 @@
     let mode = modeFor(consentState());
 
     const visitorId = () => {
-        if (consentState() !== 'granted') return '';
+ if (mode !== 'full') return '';
         let vid = getCookie(VISITOR_COOKIE);
  if (!/^[a-f0-9]{16,40}$/.test(vid)) {
      vid = randomHex(24);
@@ -91,7 +91,7 @@
         if (!document.referrer) return '';
  try {
      const url = new URL(document.referrer);
-     return url.origin + url.pathname;
+     return url.origin === location.origin ? url.origin + url.pathname : url.origin + '/';
         } catch (_) {
      return '';
         }
@@ -321,7 +321,8 @@
         }
 
         const sid = read('gk_sid');
-        if (before === 'full' && sid) transmit({ m: 'forget', sid });
+        const vid = getCookie(VISITOR_COOKIE);
+ if (sid || vid) transmit({ m: 'forget', sid: sid || '', vid: vid || '' });
  queue = [];
  erase('gk_sid');
         deleteCookie(VISITOR_COOKIE);

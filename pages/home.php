@@ -48,13 +48,13 @@
         <div class="about-text">
             <p>
                 Je m'appelle Gaston Krabansky, j'ai 19 ans et je suis passionné par la programmation informatique.
-                Actuellement étudiant en <a href="/bts-sio" target="_blank">BTS SIO, option SLAM</a> au lycée Gaston Berger à Lille,
+                Actuellement étudiant en <a href="/bts-sio">BTS SIO, option SLAM</a> au lycée Gaston Berger à Lille,
                 je me spécialise dans le développement backend / logiciel et l'administration système.<br><br>
 
                 Ma passion a commencé très jeune, portée notamment par mon intérêt pour le
                 jeu vidéo Minecraft. J'ai d'abord commencé à créer de petits scripts pour mon propre serveur, avant de
                 développer des plugins en Java que je partage aujourd'hui publiquement, à l'image de mon projet
-                <a href="/projets/essentialsx-gui" target="_blank">EssentialsX GUI</a>, qui cumule plus de 30.000 téléchargements en octobre 2026.<br><br>
+                <a href="/projets/essentialsx-gui">EssentialsX GUI</a>, qui cumule plus de 30.000 téléchargements en octobre 2026.<br><br>
 
                 En dehors du code, les jeux vidéo et le cinéma constituent mes principaux centres d'intérêt.
                 J'ai un faible pour les œuvres dotées d'un scénario profond et immersif.
@@ -74,10 +74,10 @@
             </div>
 
             <div class="social-icons">
-                <a href="https://www.linkedin.com/in/gaston-krabansky/" target="_blank" aria-label="Profil LinkedIn de Gaston Krabansky"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/SniperTVmc/" target="_blank" aria-label="Profil GitHub de Gaston Krabansky"><i class="fab fa-github"></i></a>
-                <a href="mailto:contact@gastonkrabansky.fr" target="_blank" aria-label="E-Mail de Gaston Krabansky"><i class="fas fa-envelope"></i></a>
-                <a href="tel:+33648545504" target="_blank" aria-label="Téléphone de Gaston Krabansky"><i class="fas fa-phone"></i></a>
+                <a href="https://www.linkedin.com/in/gaston-krabansky/" target="_blank" rel="noopener noreferrer me" aria-label="Profil LinkedIn de Gaston Krabansky"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/SniperTVmc/" target="_blank" rel="noopener noreferrer me" aria-label="Profil GitHub de Gaston Krabansky"><i class="fab fa-github"></i></a>
+                <a href="mailto:contact@gastonkrabansky.fr" aria-label="E-Mail de Gaston Krabansky"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+33648545504" aria-label="Téléphone de Gaston Krabansky"><i class="fas fa-phone"></i></a>
             </div>
         </div>
     </div>
@@ -150,7 +150,7 @@
         <div class="featured-image-landscape">
             <img src="/assets/images/projects/essentialsx-gui.webp"
             alt="Aperçu du plugin EssentialsX-GUI"
-            width="1024" height="576" loading="lazy">
+            width="1024" height="576" loading="lazy" decoding="async">
         </div>
 
         <div class="featured-grid-bottom">
@@ -190,8 +190,8 @@
 
         <div class="featured-actions-row">
             <a href="/projets/essentialsx-gui" class="btn btn-fill">Découvrir les détails <i class="fas fa-arrow-right"></i></a>
-            <a href="https://github.com/SniperTVmc/" target="_blank" class="btn btn-outline" aria-label="Voir sur GitHub"><i class="fab fa-github"></i> Code source</a>
-            <a href="https://modrinth.com/project/essentialsx-gui" target="_blank" class="btn btn-outline" aria-label="Télécharger sur Modrinth">
+            <a href="https://github.com/SniperTVmc/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Voir sur GitHub"><i class="fab fa-github"></i> Code source</a>
+            <a href="https://modrinth.com/project/essentialsx-gui" target="_blank" rel="noopener noreferrer" class="btn btn-outline" aria-label="Télécharger sur Modrinth">
                 <i class="favorite-icon icon-modrinth" aria-hidden="true"></i> Télécharger sur Modrinth
             </a>
         </div>

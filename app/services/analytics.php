@@ -27,7 +27,7 @@ function analyticsNormalizeSettings($input): array
     $settings['geo_precision'] = in_array($geo, ['none', 'country', 'region', 'city'], true) ? $geo : $defaults['geo_precision'];
     $pending = (string) ($input['pending_mode'] ?? $defaults['pending_mode']);
     $settings['pending_mode'] = in_array($pending, ['collect', 'anonymous', 'none'], true) ? $pending : $defaults['pending_mode'];
-    $settings['retention_days'] = max(30, min(800, (int) ($input['retention_days'] ?? $defaults['retention_days'])));
+    $settings['retention_days'] = max(30, min(760, (int) ($input['retention_days'] ?? $defaults['retention_days'])));
     $settings['rate_limit'] = max(30, min(1000, (int) ($input['rate_limit'] ?? $defaults['rate_limit'])));
     return $settings;
 }
@@ -136,7 +136,32 @@ function analyticsHash(string $value, int $length, string $scope): string
 
 function analyticsVisitorHash(string $ip, string $userAgent): string
 {
-    return analyticsHash($ip . '|' . $userAgent . '|' . date('Y-m-d'), 16, 'visitor');
+    return substr(hash_hmac('sha256', 'visitor|' . $ip . '|' . $userAgent, analyticsDailySalt()), 0, 16);
+}
+
+function analyticsDailySalt(): string
+{
+    static $cache = [];
+    $day = date('Y-m-d');
+    if (isset($cache[$day])) {
+        return $cache[$day];
+    }
+    $file = analyticsDirectory() . 'daily-salt.json';
+    $data = is_file($file) ? json_decode((string) @file_get_contents($file), true) : null;
+    if (is_array($data) && ($data['day'] ?? '') === $day && is_string($data['salt'] ?? null) && strlen($data['salt']) === 64) {
+        return $cache[$day] = $data['salt'];
+    }
+    $salt = bin2hex(random_bytes(32));
+    if (is_dir(analyticsDirectory()) || @mkdir(analyticsDirectory(), 0755, true)) {
+        @file_put_contents($file, json_encode(['day' => $day, 'salt' => $salt]), LOCK_EX);
+    }
+    return $cache[$day] = $salt;
+}
+
+function analyticsVisitorIdAllowed(): bool
+{
+    $state = analyticsConsentState();
+    return $state === 'granted' || ($state === 'pending' && analyticsSettings()['pending_mode'] === 'collect');
 }
 
 function analyticsTrustsProxyHeaders(): bool
@@ -664,7 +689,7 @@ function analyticsDispatchCollect(PDO $pdo, array $body, array $client): void
     }
     if ($mode === 'forget') {
         if ($state === 'denied') {
-     analyticsForgetSession($pdo, (string) ($body['sid'] ?? ''));
+     analyticsForgetSession($pdo, (string) ($body['sid'] ?? ''), (string) ($body['vid'] ?? ''));
         }
  return;
     }
@@ -709,15 +734,24 @@ function analyticsRecordConsent(PDO $pdo, string $decision, array $client): void
     )->execute(['d' => date('Y-m-d'), 'h' => md5($decision . '|' . $device), 'dec' => $decision, 'dev' => $device]);
 }
 
-function analyticsForgetSession(PDO $pdo, string $sid): void
+function analyticsForgetSession(PDO $pdo, string $sid, string $vid = ''): void
 {
     $sid = strtolower($sid);
+    if (!preg_match('/^[a-f0-9]{16,40}$/', $sid) && preg_match('/^[a-f0-9]{16,40}$/', strtolower($vid))) {
+ $sid = str_repeat('0', 16);
+    }
     if (!preg_match('/^[a-f0-9]{16,40}$/', $sid)) {
         return;
     }
     $stmt = $pdo->prepare('SELECT id FROM analytics_sessions WHERE client_hash = :h');
     $stmt->execute(['h' => analyticsHash($sid, 32, 'session')]);
     $ids = array_map('intval', $stmt->fetchAll(PDO::FETCH_COLUMN));
+    $vid = strtolower($vid);
+    if (preg_match('/^[a-f0-9]{16,40}$/', $vid)) {
+        $linked = $pdo->prepare('SELECT id FROM analytics_sessions WHERE visitor_key = :k');
+ $linked->execute(['k' => analyticsHash($vid, 16, 'vid')]);
+        $ids = array_values(array_unique(array_merge($ids, array_map('intval', $linked->fetchAll(PDO::FETCH_COLUMN)))));
+    }
     if (!$ids) {
         return;
     }
@@ -807,7 +841,7 @@ function analyticsIngest(PDO $pdo, array $body, array $client): int
     }
 
     $vid = strtolower((string) ($body['vid'] ?? ''));
-    $client['vid_key'] = (analyticsConsentState() === 'granted' && preg_match('/^[a-f0-9]{16,40}$/', $vid))
+    $client['vid_key'] = (analyticsVisitorIdAllowed() && preg_match('/^[a-f0-9]{16,40}$/', $vid))
  ? analyticsHash($vid, 16, 'vid')
  : null;
 

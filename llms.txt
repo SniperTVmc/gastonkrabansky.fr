@@ -1,39 +1,48 @@
 # Gaston Krabansky — Portfolio
 
-> Développeur Java junior et étudiant en BTS SIO SLAM à Lille. Spécialisé en développement backend et administration système Linux.
+> Développeur Java junior et étudiant en BTS SIO option SLAM à Lille. Spécialisé en développement backend / logiciel et administration système Linux. Créateur du plugin Minecraft open source EssentialsX-GUI.
 
-## Pages Principales
+Site personnel en français. Le contenu présente le parcours, les compétences, les projets et le dossier BTS SIO (épreuve E5) de Gaston Krabansky. Pour le contacter, utiliser le formulaire de contact ou l'adresse contact@gastonkrabansky.fr.
 
-- [Accueil](https://gastonkrabansky.fr/): Portfolio officiel de Gaston Krabansky.
-- [Compétences & Stack Technique](https://gastonkrabansky.fr/competences): Technologies maîtrisées (Java, Python, Linux, SQL, Docker).
-- [CV](https://gastonkrabansky.fr/cv): Parcours, formations et compétences téléchargeables.
-- [Contact](https://gastonkrabansky.fr/contact): Formulaire de contact pour opportunités professionnelles.
+## Pages principales
+
+- [Accueil](https://gastonkrabansky.fr/): Présentation, projet phare et accès rapide aux sections du site.
+- [Compétences & stack technique](https://gastonkrabansky.fr/competences): Technologies maîtrisées (Java, Python, PHP, Linux, SQL, Docker).
+- [CV](https://gastonkrabansky.fr/cv): Aperçu et téléchargement du CV.
+- [CV au format PDF](https://gastonkrabansky.fr/assets/documents/cv/cv.pdf): Version téléchargeable.
+- [Contact](https://gastonkrabansky.fr/contact): Formulaire de contact pour opportunités professionnelles, projets ou questions.
 
 ## BTS SIO SLAM
 
-- [Présentation BTS SIO](https://gastonkrabansky.fr/bts-sio): Présentation du parcours Solutions Logicielles et Applications Métiers.
-- [Réalisations BTS SIO](https://gastonkrabansky.fr/bts-sio/realisations): Synthèse des projets académiques et professionnels.
-- [Veilles Technologiques](https://gastonkrabansky.fr/bts-sio/veilles): Dossier de veilles technologiques (Java, Linux, SDD avec l'IA).
-- [Veille SDD & IA](https://gastonkrabansky.fr/bts-sio/veilles/veille-sdd-ia): Analyse du Spec-Driven Development assisté par IA.
-- [Projet L'Étoile du Jeu](https://gastonkrabansky.fr/bts-sio/realisations/etoile-du-jeu): Réalisation web pour association dans le cadre du BTS.
+- [Présentation du BTS SIO](https://gastonkrabansky.fr/bts-sio): Parcours Solutions Logicielles et Applications Métiers, blocs de compétences.
+- [Réalisations BTS SIO](https://gastonkrabansky.fr/bts-sio/realisations): Synthèse des réalisations professionnelles et académiques.
+- [Réalisation — L'Étoile du Jeu](https://gastonkrabansky.fr/bts-sio/realisations/etoile-du-jeu): Réalisation web pour une association.
+- [Veilles technologiques](https://gastonkrabansky.fr/bts-sio/veilles): Dossier de veilles technologiques.
+- [Veille — SDD & IA](https://gastonkrabansky.fr/bts-sio/veilles/veille-sdd-ia): Analyse du Spec-Driven Development assisté par l'IA.
 
-## Projets & Open Source
+## Projets & open source
 
-- [Tous les Projets](https://gastonkrabansky.fr/projets): Vue d'ensemble des réalisations logicielles.
-- [EssentialsX-GUI](https://gastonkrabansky.fr/projets/essentialsx-gui): Plugin Minecraft open source développé en Java.
+- [Tous les projets](https://gastonkrabansky.fr/projets): Vue d'ensemble des projets logiciels.
+- [EssentialsX-GUI](https://gastonkrabansky.fr/projets/essentialsx-gui): Plugin Minecraft open source en Java (Spigot/Paper), plus de 30 000 téléchargements.
 - [L'Étoile du Jeu](https://gastonkrabansky.fr/projets/etoile-du-jeu): Développement web et gestion de projet associatif.
-- [Portfolio Personnel](https://gastonkrabansky.fr/projets/portfolio): Site développé en PHP natif et architecture JSON sans framework.
+- [Portfolio personnel](https://gastonkrabansky.fr/projets/portfolio): Ce site, en PHP natif sans framework (contenus JSON, base MySQL, espace d'administration, mesure d'audience interne).
 
 ## Expériences
 
-- [Parcours Professionnel](https://gastonkrabansky.fr/experiences): Vue globale des stages et expériences en entreprise et formation.
-- [Stage Décathlon](https://gastonkrabansky.fr/experiences/professionnel/stage-decathlon): Stage pratique de 6 semaines.
+- [Parcours](https://gastonkrabansky.fr/experiences): Vue globale des stages et formations.
 - [Stage France 3](https://gastonkrabansky.fr/experiences/professionnel/stage-france-3): Stage d'observation en administration informatique.
+- [Stage Décathlon](https://gastonkrabansky.fr/experiences/professionnel/stage-decathlon): Stage pratique de 6 semaines.
 - [BTS SIO SLAM](https://gastonkrabansky.fr/experiences/scolaire/bts-sio): Formation supérieure en développement logiciel.
-- [Baccalauréat Général](https://gastonkrabansky.fr/experiences/scolaire/bac): Spécialités NSI (Numérique et Sciences Informatiques) & Mathématiques.
+- [Baccalauréat général](https://gastonkrabansky.fr/experiences/scolaire/bac): Spécialités NSI et Mathématiques.
+- [Brevet des collèges](https://gastonkrabansky.fr/experiences/scolaire/brevet): Diplôme national du brevet.
 
-## Informations Légales
+## Informations légales
 
 - [Mentions légales](https://gastonkrabansky.fr/mentions-legales): Éditeur, hébergement et responsabilités.
 - [Politique de confidentialité](https://gastonkrabansky.fr/politique-de-confidentialite): Traitement des données personnelles.
-- [Politique cookies](https://gastonkrabansky.fr/politique-cookies): Gestion des traceurs.
+- [Politique cookies](https://gastonkrabansky.fr/politique-cookies): Cookies, traceurs et gestion du consentement.
+
+## Optional
+
+- [humans.txt](https://gastonkrabansky.fr/humans.txt): Équipe, technologies et crédits du site.
+- [Sitemap](https://gastonkrabansky.fr/sitemap.xml): Liste complète et à jour des pages.
