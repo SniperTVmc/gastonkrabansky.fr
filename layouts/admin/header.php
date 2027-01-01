@@ -14,6 +14,12 @@ $asset_version = static function (string $path): string {
     <meta name="robots" content="noindex, nofollow">
     <title>Administration — Gaston Krabansky</title>
 
+    <link rel="icon" type="image/png" href="/assets/images/favicon/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon/favicon.svg">
+    <link rel="shortcut icon" href="/assets/images/favicon/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/assets/images/favicon/site.webmanifest">
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="/assets/css/style.css<?= $asset_version('assets/css/style.css') ?>">
     <link rel="stylesheet" href="/assets/css/components.css<?= $asset_version('assets/css/components.css') ?>">

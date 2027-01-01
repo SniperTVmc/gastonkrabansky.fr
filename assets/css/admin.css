@@ -181,7 +181,8 @@ body[data-page^="admin"] {
     flex-direction: column;
     min-height: 100vh;
     position: relative;
-    padding-bottom: 70px;
+    padding-bottom: 96px;
+    min-width: 0;
 }
 
 .admin-content-wrapper {

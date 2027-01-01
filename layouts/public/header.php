@@ -83,6 +83,16 @@ $asset_version = static function (string $path): string {
     <script src="/assets/js/notifications.js<?= $asset_version('/assets/js/notifications.js') ?>" defer></script>
     <script src="/assets/js/navigation.js<?= $asset_version('/assets/js/navigation.js') ?>" defer></script>
     <script src="/assets/js/components.js<?= $asset_version('/assets/js/components.js') ?>" defer></script>
+    <?php if (analyticsTrackerEnabled()): ?>
+    <?php if (analyticsSettings()['consent_banner']): ?>
+    <link rel="stylesheet" href="/assets/css/consent.css<?= $asset_version('/assets/css/consent.css') ?>">
+    <script src="/assets/js/consent.js<?= $asset_version('/assets/js/consent.js') ?>" defer></script>
+    <?php endif; ?>
+    <script src="/assets/js/analytics.js<?= $asset_version('/assets/js/analytics.js') ?>" defer
+     data-gk-analytics data-endpoint="<?= $escape((string) analyticsConfig('endpoint')) ?>"
+     data-pending="<?= $escape(analyticsSettings()['pending_mode']) ?>"
+     data-anon="<?= analyticsSettings()['anon_on_refusal'] ? '1' : '0' ?>"></script>
+    <?php endif; ?>
     <?php if (easterEnabled('console_message')): ?>
     <script src="/assets/js/secrets.js<?= $asset_version('/assets/js/secrets.js') ?>" defer></script>
     <?php endif; ?>

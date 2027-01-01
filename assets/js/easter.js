@@ -189,8 +189,12 @@
  book.dataset.state = single ? 'mid' : (t === 0 ? 'start' : (t === leaves.length ? 'end' : 'mid'));
 
         const pages = Math.max(0, sources.length - 2);
+        if (t > 0 && window.GKTrack) window.GKTrack.once('easter', 'journal_open');
         if (t === 0) label.textContent = 'Couverture';
-        else if (t === maxTurn()) label.textContent = 'Fin';
+        else if (t === maxTurn()) {
+     label.textContent = 'Fin';
+     if (window.GKTrack) window.GKTrack.once('easter', 'journal_end', true);
+        }
         else label.textContent = single ? 'Page ' + t + ' / ' + pages : 'Pages ' + (2 * t - 1) + '–' + (2 * t);
 
  prevBtn.disabled = t === 0;

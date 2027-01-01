@@ -28,7 +28,12 @@ function dispatchRequest(array $routes): void
                 requireAdmin();
             }
 
-            renderPage($route['page'], $scope, [
+     if (isset($route['handler'])) {
+  runRouteHandler($route, $params);
+         return;
+     }
+
+     renderPage($route['page'], $scope, [
                 'params' => $params,
                 'seo' => $route['seo'] ?? 'accueil',
                 'body_page' => $route['body_page'] ?? (
@@ -71,6 +76,24 @@ function matchRoute(string $routePath, string $requestPath, array $constraints, 
     }
 
     return true;
+}
+
+function runRouteHandler(array $route, array $params): void
+{
+    $methods = $route['methods'] ?? ['GET', 'HEAD'];
+    $method = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
+    if (!in_array($method, $methods, true)) {
+        http_response_code(405);
+        header('Allow: ' . implode(', ', $methods));
+ return;
+    }
+
+    $handler = $route['handler'];
+    if (!is_string($handler) || !function_exists($handler)) {
+        renderNotFound();
+        return;
+    }
+    $handler($params);
 }
 
 function renderNotFound(): void

@@ -15,8 +15,12 @@
     <div class="footer-links legal-links">
         <a href="/mentions-legales">Mentions légales</a>·
         <a href="/politique-de-confidentialite">Confidentialité</a>·
-        <a href="/politique-cookies">Cookies</a>
+        <a href="/politique-cookies">Cookies</a><?php if (analyticsTrackerEnabled() && analyticsSettings()['consent_banner']): ?>·
+        <button type="button" class="footer-link-btn" data-consent-open>Gérer mes cookies</button><?php endif; ?>
     </div>
 </footer>
+<?php if (analyticsTrackerEnabled() && analyticsSettings()['consent_banner']): ?>
+<button type="button" class="gk-cookie-fab" data-consent-open aria-label="Gérer mes cookies" title="Gérer mes cookies"><i class="fas fa-cookie-bite" aria-hidden="true"></i></button>
+<?php endif; ?>
 </body>
 </html>

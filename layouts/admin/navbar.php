@@ -62,14 +62,41 @@
          <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
      </button>
      <div class="admin-nav-submenu" id="admin-easter-submenu">
-  <a href="/admin/easter-egg" data-nav="admin-easter" class="<?= $easterActive && !$easterJournalActive ? 'active' : '' ?>">
+  <a href="/admin/easter-egg" data-nav="admin-easter" class="<?= $easterActive && !$easterJournalActive && !str_starts_with($adminPath, 'admin/easter-egg/stats') ? 'active' : '' ?>">
       <i class="fas fa-sliders" aria-hidden="true"></i> Réglages
+  </a>
+  <a href="/admin/easter-egg/stats" data-nav="admin-easter-stats" class="<?= str_starts_with($adminPath, 'admin/easter-egg/stats') ? 'active' : '' ?>">
+      <i class="fas fa-chart-simple" aria-hidden="true"></i> Statistiques
   </a>
   <a href="/admin/easter-egg/journal" data-nav="admin-easter-journal" class="<?= $easterJournalActive ? 'active' : '' ?>">
       <i class="fas fa-book-open" aria-hidden="true"></i> Journal
   </a>
      </div>
         </li>
+        <?php
+     $analyticsActive = str_starts_with($adminPath, 'admin/analytics');
+     $analyticsCampaignsActive = str_starts_with($adminPath, 'admin/analytics/campaigns');
+     $analyticsSettingsActive = str_starts_with($adminPath, 'admin/analytics/settings');
+     $analyticsOverviewActive = $analyticsActive && !$analyticsCampaignsActive && !$analyticsSettingsActive;
+     $analyticsOpen = $analyticsActive || in_array('analytics', $openGroups, true);
+        ?>
+        <li class="admin-nav-group<?= $analyticsOpen ? ' is-open' : '' ?>" data-nav-group="analytics">
+     <button type="button" class="admin-nav-toggle<?= $analyticsActive ? ' active' : '' ?>" aria-controls="admin-analytics-submenu" aria-expanded="<?= $analyticsOpen ? 'true' : 'false' ?>">
+         <i class="fas fa-chart-pie" aria-hidden="true"></i> Statistiques
+         <i class="fas fa-chevron-down admin-nav-chevron" aria-hidden="true"></i>
+     </button>
+            <div class="admin-nav-submenu" id="admin-analytics-submenu">
+         <a href="/admin/analytics" data-nav="admin-analytics" class="<?= $analyticsOverviewActive ? 'active' : '' ?>">
+      <i class="fas fa-chart-area" aria-hidden="true"></i> Audience
+  </a>
+  <a href="/admin/analytics/campaigns" data-nav="admin-analytics-campaigns" class="<?= $analyticsCampaignsActive ? 'active' : '' ?>">
+      <i class="fas fa-bullhorn" aria-hidden="true"></i> Campagnes
+         </a>
+         <a href="/admin/analytics/settings" data-nav="admin-analytics-settings" class="<?= $analyticsSettingsActive ? 'active' : '' ?>">
+      <i class="fas fa-user-shield" aria-hidden="true"></i> Mesure &amp; vie privée
+  </a>
+            </div>
+ </li>
  <?php $messagesActive = str_starts_with(trim(parse_url((string) ($_SERVER['REQUEST_URI'] ?? ''), PHP_URL_PATH) ?: '', '/'), 'admin/messages'); ?>
         <li>
             <a href="/admin/messages" class="<?= $messagesActive ? 'active' : '' ?>">

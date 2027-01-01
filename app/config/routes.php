@@ -26,6 +26,14 @@ return [
         '/bts-sio/veilles' => ['page' => 'bts-sio/veilles/list.php', 'seo' => 'veilles'],
         '/bts-sio/veilles/{id}' => ['page' => 'bts-sio/veilles/detail.php', 'seo' => 'veilles'],
     ],
+    'endpoints' => [
+        '/api/analytics/collect' => ['handler' => 'analyticsEndpointCollect', 'methods' => ['POST']],
+        '/go/{slug}' => [
+     'handler' => 'analyticsEndpointShortLink',
+     'methods' => ['GET', 'HEAD'],
+            'constraints' => ['slug' => '[a-z0-9][a-z0-9-]{0,79}'],
+ ],
+    ],
     'admin' => [
         '/admin' => [
             'page' => 'admin/accounts/login.php',
@@ -64,6 +72,31 @@ return [
         ],
         '/admin/easter-egg' => ['page' => 'admin/easter/settings.php', 'seo' => 'admin', 'body_page' => 'admin-easter'],
         '/admin/easter-egg/journal' => ['page' => 'admin/easter/journal.php', 'seo' => 'admin', 'body_page' => 'admin-easter-journal'],
-        '/admin/notifications' => ['page' => 'admin/accounts/notifications.php', 'seo' => 'admin', 'body_page' => 'admin-notifications'],
+        '/admin/easter-egg/stats' => ['page' => 'admin/easter/stats.php', 'seo' => 'admin', 'body_page' => 'admin-easter-stats'],
+ '/admin/analytics' => ['page' => 'admin/analytics/dashboard.php', 'seo' => 'admin', 'body_page' => 'admin-analytics'],
+        '/admin/analytics/settings' => ['page' => 'admin/analytics/settings.php', 'seo' => 'admin', 'body_page' => 'admin-analytics-settings'],
+ '/admin/analytics/export' => ['handler' => 'analyticsEndpointExport', 'methods' => ['GET']],
+        '/admin/analytics/ignore-browser' => ['handler' => 'analyticsEndpointIgnoreBrowser', 'methods' => ['POST']],
+ '/admin/analytics/part/{name}' => ['handler' => 'analyticsEndpointPart', 'methods' => ['GET'], 'constraints' => ['name' => '[a-z0-9-]+']],
+        '/admin/analytics/campaigns' => ['page' => 'admin/analytics/campaigns/list.php', 'seo' => 'admin', 'body_page' => 'admin-analytics-campaigns'],
+        '/admin/analytics/campaigns/new' => ['page' => 'admin/analytics/campaigns/edit.php', 'seo' => 'admin', 'body_page' => 'admin-analytics-campaign-new'],
+ '/admin/analytics/campaigns/{id}' => [
+     'page' => 'admin/analytics/campaigns/detail.php',
+     'seo' => 'admin',
+     'body_page' => 'admin-analytics-campaigns',
+     'constraints' => ['id' => '[1-9][0-9]*'],
+        ],
+ '/admin/analytics/campaigns/{id}/edit' => [
+     'page' => 'admin/analytics/campaigns/edit.php',
+     'seo' => 'admin',
+     'body_page' => 'admin-analytics-campaigns',
+     'constraints' => ['id' => '[1-9][0-9]*'],
+        ],
+        '/admin/analytics/campaigns/{id}/qr.svg' => [
+     'handler' => 'analyticsEndpointQr',
+     'methods' => ['GET'],
+     'constraints' => ['id' => '[1-9][0-9]*'],
+        ],
+ '/admin/notifications' => ['page' => 'admin/accounts/notifications.php', 'seo' => 'admin', 'body_page' => 'admin-notifications'],
     ],
 ];

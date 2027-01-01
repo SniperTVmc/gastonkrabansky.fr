@@ -6,5 +6,7 @@ Disallow: /content/
 Disallow: /data/
 Disallow: /pages/
 Disallow: /admin/
+Disallow: /go/
+Disallow: /api/
 
 Sitemap: https://gastonkrabansky.fr/sitemap.xml

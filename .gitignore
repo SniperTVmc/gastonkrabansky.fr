@@ -38,6 +38,8 @@ build/
 # Other
 .gitattributes
 .env
+content/analytics/cache/
+content/analytics/geo/
 
 # Compiled class file
 *.class

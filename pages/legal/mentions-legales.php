@@ -49,5 +49,11 @@
         <p>L’éditeur s’efforce de maintenir des informations exactes et à jour, sans garantir l’exhaustivité ou l’absence d’erreur. Les liens vers des sites tiers sont fournis à titre informatif ; leur contenu relève de la responsabilité de leurs éditeurs.</p>
     </section>
 
-    <p><small>Dernière mise à jour : 13 octobre 2026.</small></p>
+    <section class="info-block">
+        <h3>Crédits</h3>
+ <p>Icônes : <a href="https://fontawesome.com" target="_blank" rel="noopener noreferrer">Font Awesome</a>. Police : Plus Jakarta Sans, via Google Fonts.</p>
+        <p>Localisation approximative des visiteurs, lorsque la base locale est utilisée : <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer">IP to City Lite de DB-IP.com</a>, sous licence CC BY 4.0.</p>
+    </section>
+
+    <p><small>Dernière mise à jour : 31 décembre 2026.</small></p>
 </main>

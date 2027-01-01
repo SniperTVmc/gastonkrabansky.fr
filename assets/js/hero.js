@@ -275,7 +275,8 @@
     function triggerSecret(x, y) {
  if (triggered) return;
         triggered = true;
-        window.location.href = SECRET_URL;
+        if (window.GKTrack) window.GKTrack.event('easter', 'hero_firefly_click', 0, '', true);
+ window.location.href = SECRET_URL;
     }
 
     function warmUp() {
@@ -298,6 +299,7 @@
         if (hit !== secretHover) {
      secretHover = hit;
             hero.classList.toggle('is-secret-hover', hit);
+     if (hit && window.GKTrack) window.GKTrack.once('easter', 'hero_firefly_hover');
         }
 
         if (!warmed && fly.vis > 0.5) {
