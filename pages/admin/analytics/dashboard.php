@@ -60,6 +60,7 @@ $periodInfo = 'Visiteurs = personnes distinctes (identifiant anonyme du cookie q
  <?php if (($_GET['error'] ?? '') === 'csrf'): ?>
      <div class="admin-notice admin-notice-warning" role="alert">La session du formulaire a expiré. Recommencez.</div>
  <?php endif; ?>
+        <?= analyticsUiRefreshNotice() ?>
         <?php if ($error): ?><div class="admin-notice admin-notice-warning" role="alert"><?= $e($error) ?></div><?php endif; ?>
 
  <?php if (!$ready): ?>
@@ -79,7 +80,7 @@ $periodInfo = 'Visiteurs = personnes distinctes (identifiant anonyme du cookie q
        <?= $ignored ? 'Re-mesurer ce navigateur' : 'Ignorer ce navigateur' ?>
    </button>
       </form>
-      <a class="btn btn-outline sm" href="/admin/analytics?<?= $e($partQuery) ?>&amp;refresh=1" title="Recalculer sans utiliser le cache"><i class="fas fa-rotate" aria-hidden="true"></i> Actualiser</a>
+      <?= analyticsUiRefreshButton() ?>
       <a class="btn btn-outline sm" href="/admin/analytics/export?dataset=overview&amp;<?= $e($exportQuery) ?>"><i class="fas fa-file-csv" aria-hidden="true"></i> CSV</a>
          </div>
      </div>

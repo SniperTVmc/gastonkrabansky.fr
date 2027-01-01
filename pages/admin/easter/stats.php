@@ -35,10 +35,12 @@ $howInfo = 'Les découvertes sont des événements anonymes rattachés à une se
   <a class="btn btn-outline sm" href="/admin/easter-egg"><i class="fas fa-sliders" aria-hidden="true"></i> Réglages</a>
          <?php if ($ready): ?>
       <a class="btn btn-outline sm" href="/admin/analytics/export?dataset=easter&amp;<?= $e(analyticsFilterQuery($f)) ?>"><i class="fas fa-file-csv" aria-hidden="true"></i> CSV</a>
+      <?= analyticsUiRefreshButton() ?>
   <?php endif; ?>
      </div>
         </div>
 
+ <?= analyticsUiRefreshNotice() ?>
  <?php if ($error): ?><div class="admin-notice admin-notice-warning" role="alert"><?= $e($error) ?></div><?php endif; ?>
 
         <?php if (!$ready): ?>

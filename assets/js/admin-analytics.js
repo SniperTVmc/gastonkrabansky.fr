@@ -201,6 +201,20 @@
  const slugify = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
         const touched = { slug: field('slug').value !== '', utm_campaign: field('utm_campaign').value !== '' };
 
+        form.querySelectorAll('[data-channel-group]').forEach(tab => {
+     tab.addEventListener('click', () => {
+  const key = tab.dataset.channelGroup;
+  form.querySelectorAll('[data-channel-group]').forEach(t => {
+      const active = t === tab;
+      t.classList.toggle('is-active', active);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  form.querySelectorAll('[data-channel-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.channelPanel !== key;
+  });
+     });
+        });
+
         const preview = form.querySelector('[data-utm-preview]');
         const shortPreview = form.querySelector('[data-short-preview]');
  const render = () => {
@@ -234,7 +248,16 @@
 
  form.querySelectorAll('[data-utm-preset]').forEach(button => {
      button.addEventListener('click', () => {
-  field('utm_source').value = button.dataset.source;
+  const presetSource = button.dataset.source || '';
+         field('utm_source').value = presetSource;
+  if (!field('name').value.trim() && button.dataset.name) {
+      field('name').value = button.dataset.name;
+      field('name').dispatchEvent(new Event('input', { bubbles: true }));
+         }
+         if (!presetSource) {
+      field('utm_source').placeholder = 'Nom du site ou du support (ex. mastodon)';
+      setTimeout(() => field('utm_source').focus(), 0);
+  }
          field('utm_medium').value = button.dataset.medium;
          if (!field('utm_campaign').value) field('utm_campaign').value = slugify(field('slug').value || field('name').value);
          form.querySelectorAll('[data-utm-preset]').forEach(b => b.classList.toggle('is-active', b === button));
@@ -427,6 +450,7 @@
  const cleanUrl = href => {
      const url = new URL(href, location.href);
      url.searchParams.delete('refresh');
+     url.searchParams.delete('refreshed');
      return url.pathname + url.search;
         };
 

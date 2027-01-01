@@ -203,6 +203,40 @@ function analyticsEndpointPart(array $params = []): void
     }
 }
 
+function analyticsEndpointRefreshCache(array $params = []): void
+{
+    $return = analyticsSafeAdminReturn((string) ($_POST['return'] ?? '/admin/dashboard'));
+    $separator = str_contains($return, '?') ? '&' : '?';
+    if (!adminCheckCsrf((string) ($_POST['csrf_token'] ?? ''))) {
+ header('Location: ' . $return . $separator . 'error=csrf');
+ return;
+    }
+    $ok = true;
+    try {
+ analyticsCacheClear();
+ if (analyticsSchemaReady(true)) {
+     analyticsRefreshRollups(true);
+ }
+ analyticsCacheClear();
+    } catch (Throwable $exception) {
+ error_log('Analytics refresh failed: ' . $exception->getMessage());
+ $ok = false;
+    }
+    header('Location: ' . $return . $separator . 'refreshed=' . ($ok ? '1' : '0'));
+}
+
+function analyticsSafeAdminReturn(string $return): string
+{
+    $path = (string) parse_url($return, PHP_URL_PATH);
+    if (!preg_match('#^/admin/[a-z0-9/_-]*$#', $path)) {
+        return '/admin/dashboard';
+    }
+    parse_str((string) parse_url($return, PHP_URL_QUERY), $query);
+    unset($query['refresh'], $query['refreshed'], $query['saved'], $query['deleted'], $query['error']);
+    $query = array_filter($query, static fn($v): bool => is_string($v) && strlen($v) <= 200);
+    return $path . ($query ? '?' . http_build_query($query) : '');
+}
+
 function analyticsEndpointIgnoreBrowser(array $params = []): void
 {
     $return = (string) ($_POST['return'] ?? '/admin/analytics');

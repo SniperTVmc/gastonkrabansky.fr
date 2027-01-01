@@ -14,15 +14,122 @@ function campaignSlugify(string $value): string
     return trim(mb_substr(trim($value, '-'), 0, 80), '-');
 }
 
-function campaignChannelPresets(): array
+function campaignChannelGroups(): array
 {
     return [
-        'linkedin' => ['LinkedIn', 'linkedin', 'social'],
- 'github' => ['GitHub', 'github', 'referral'],
- 'cv-pdf' => ['CV (PDF)', 'cv', 'document'],
-        'email' => ['E-mail', 'email', 'email'],
-        'qr' => ['QR code (carte, affiche)', 'qr', 'print'],
-        'candidature' => ['Candidature / stage', 'candidature', 'referral'],
+        'social' => [
+     'label' => 'Réseaux sociaux',
+     'icon' => 'fa-share-nodes',
+     'hint' => 'Publications, stories, bio de profil… Le média sera « social » : tous ces canaux sont comparables entre eux dans les statistiques.',
+     'channels' => [
+         'linkedin' => ['LinkedIn', 'linkedin', 'social', 'Publication LinkedIn'],
+  'instagram' => ['Instagram', 'instagram', 'social', 'Publication Instagram'],
+  'facebook' => ['Facebook', 'facebook', 'social', 'Publication Facebook'],
+  'x' => ['X (Twitter)', 'x', 'social', 'Publication X'],
+  'tiktok' => ['TikTok', 'tiktok', 'social', 'Vidéo TikTok'],
+  'youtube' => ['YouTube', 'youtube', 'social', 'Vidéo YouTube'],
+  'discord' => ['Discord', 'discord', 'social', 'Message Discord'],
+  'reddit' => ['Reddit', 'reddit', 'social', 'Publication Reddit'],
+  'social-other' => ['Autre réseau', '', 'social', ''],
+     ],
+        ],
+ 'pro' => [
+     'label' => 'Plateformes pro & dev',
+     'icon' => 'fa-briefcase',
+     'hint' => 'Liens placés sur un profil ou une page externe (portfolio, dépôt de code, plateforme d’emploi). Le média sera « referral » (site référent).',
+     'channels' => [
+         'github' => ['GitHub', 'github', 'referral', 'Profil GitHub'],
+  'gitlab' => ['GitLab', 'gitlab', 'referral', 'Profil GitLab'],
+  'wttj' => ['Welcome to the Jungle', 'welcometothejungle', 'referral', 'Profil Welcome to the Jungle'],
+  'indeed' => ['Indeed', 'indeed', 'referral', 'Profil Indeed'],
+  'malt' => ['Malt', 'malt', 'referral', 'Profil Malt'],
+  'ecole' => ['Site de l’école', 'ecole', 'referral', 'Lien site de l’école'],
+  'pro-other' => ['Autre site', '', 'referral', ''],
+     ],
+        ],
+ 'direct' => [
+     'label' => 'Candidatures & messages',
+     'icon' => 'fa-envelope-open-text',
+     'hint' => 'Liens envoyés directement à une personne : e-mail, CV, lettre, messagerie. Utile pour savoir si un recruteur a vraiment ouvert votre lien.',
+     'channels' => [
+  'email' => ['E-mail', 'email', 'email', 'Envoi par e-mail'],
+  'signature' => ['Signature e-mail', 'signature', 'email', 'Signature e-mail'],
+  'cv-pdf' => ['CV (PDF)', 'cv', 'document', 'Lien dans le CV'],
+  'lettre' => ['Lettre de motivation', 'lettre', 'document', 'Lettre de motivation'],
+  'candidature' => ['Candidature / stage', 'candidature', 'referral', 'Candidature'],
+  'messagerie' => ['WhatsApp / SMS', 'messagerie', 'message', 'Message privé'],
+     ],
+ ],
+        'offline' => [
+     'label' => 'Imprimés & hors ligne',
+     'icon' => 'fa-qrcode',
+     'hint' => 'Supports physiques, en général avec le QR code : les scans sont comptés à part des clics sur le lien.',
+     'channels' => [
+         'carte-visite' => ['Carte de visite', 'carte-visite', 'print', 'Carte de visite'],
+  'affiche' => ['Affiche / flyer', 'affiche', 'print', 'Affiche'],
+  'evenement' => ['Salon / événement', 'evenement', 'offline', 'Salon'],
+  'soutenance' => ['Soutenance / oral', 'soutenance', 'offline', 'Soutenance'],
+  'qr' => ['QR code (autre)', 'qr', 'print', 'QR code'],
+     ],
+        ],
+    ];
+}
+
+function campaignFindChannel(string $source, string $medium): ?array
+{
+    if ($source === '' && $medium === '') {
+        return null;
+    }
+    $fallback = null;
+    foreach (campaignChannelGroups() as $groupKey => $group) {
+ foreach ($group['channels'] as $channelKey => [, $channelSource, $channelMedium]) {
+     if ($channelSource !== '' && $channelSource === $source && $channelMedium === $medium) {
+  return [$groupKey, $channelKey];
+     }
+     if ($channelSource === '' && $channelMedium === $medium && $fallback === null) {
+         $fallback = [$groupKey, $channelKey];
+     }
+        }
+    }
+    return $fallback;
+}
+
+function campaignUniqueSlug(string $base): string
+{
+    $base = campaignSlugify($base) ?: 'campagne';
+    $base = mb_substr($base, 0, 72);
+    $stmt = analyticsDb()->prepare('SELECT COUNT(*) FROM analytics_campaigns WHERE slug = :v OR utm_campaign = :v2');
+    for ($i = 1; $i < 200; $i++) {
+ $candidate = $i === 1 ? $base : $base . '-' . $i;
+        if (in_array($candidate, ['api', 'admin', 'go'], true)) {
+     continue;
+        }
+        $stmt->execute(['v' => $candidate, 'v2' => $candidate]);
+        if ((int) $stmt->fetchColumn() === 0) {
+     return $candidate;
+        }
+    }
+    return $base . '-' . bin2hex(random_bytes(2));
+}
+
+function campaignDuplicateForm(array $campaign): array
+{
+    $slug = campaignUniqueSlug(preg_replace('/-copie(-\d+)?$/', '', (string) $campaign['slug']) . '-copie');
+    return [
+        'name' => mb_substr(trim((string) $campaign['name']) . ' (copie)', 0, 120),
+ 'slug' => $slug,
+        'target_url' => (string) $campaign['target_url'],
+        'utm_source' => (string) $campaign['utm_source'],
+        'utm_medium' => (string) $campaign['utm_medium'],
+ 'utm_campaign' => $slug,
+        'utm_term' => (string) ($campaign['utm_term'] ?? ''),
+ 'utm_content' => (string) ($campaign['utm_content'] ?? ''),
+        'status' => 'draft',
+ 'starts_on' => '',
+        'ends_on' => '',
+ 'goal_metric' => (string) ($campaign['goal_metric'] ?? ''),
+        'goal_target' => (string) ($campaign['goal_target'] ?? ''),
+ 'notes' => (string) ($campaign['notes'] ?? ''),
     ];
 }
 

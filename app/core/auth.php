@@ -15,10 +15,6 @@ function requireAdmin(): void
     header('Cache-Control: no-store, private');
 }
 
-/**
- * Brute-force protection for the admin login: at most $limit failed attempts
- * per client (hashed IP, never stored in clear) over a 15-minute window.
- */
 function adminLoginThrottleFile(): string
 {
     $ip = function_exists('analyticsClientIp') ? analyticsClientIp() : (string) ($_SERVER['REMOTE_ADDR'] ?? '');

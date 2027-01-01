@@ -35,12 +35,15 @@ $live = campaignIsLive($campaign);
       <?php endif; ?></p>
      </div>
      <div class="an-toolbar-actions">
+         <?= analyticsUiRefreshButton() ?>
          <a class="btn btn-outline sm" href="/admin/analytics/export?dataset=campaigns&amp;<?= $e(analyticsFilterQuery($f)) ?>"><i class="fas fa-file-csv" aria-hidden="true"></i> CSV</a>
-         <a class="btn btn-fill sm" href="/admin/analytics/campaigns/<?= $id ?>/edit"><i class="fas fa-pen" aria-hidden="true"></i> Modifier</a>
+         <a class="btn btn-outline sm" href="/admin/analytics/campaigns/new?duplicate=<?= $id ?>" title="Créer une nouvelle campagne à partir de celle-ci"><i class="fas fa-clone" aria-hidden="true"></i> Dupliquer</a>
+  <a class="btn btn-fill sm" href="/admin/analytics/campaigns/<?= $id ?>/edit"><i class="fas fa-pen" aria-hidden="true"></i> Modifier</a>
      </div>
         </div>
 
  <?php if (isset($_GET['saved'])): ?><div class="admin-notice admin-notice-success" role="status">La campagne a été enregistrée.</div><?php endif; ?>
+ <?= analyticsUiRefreshNotice() ?>
         <?php if (!$live): ?>
      <div class="admin-notice admin-notice-warning" role="status">
   Cette campagne n’est pas diffusée (statut ou dates) : son lien court renvoie les visiteurs vers l’accueil et ne compte plus de clic.

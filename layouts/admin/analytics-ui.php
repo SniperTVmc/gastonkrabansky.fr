@@ -149,6 +149,26 @@ if (!function_exists('analyticsE')) {
         return '<span class="admin-status-pill ' . $class . '">' . analyticsE($label) . '</span>';
     }
 
+    function analyticsUiRefreshButton(string $label = 'Actualiser', string $class = 'btn btn-outline sm'): string
+    {
+ $path = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/admin/dashboard'), PHP_URL_PATH);
+        return '<form method="post" action="/admin/analytics/refresh-cache" class="an-inline-form" data-confirm-refresh>'
+     . '<input type="hidden" name="csrf_token" value="' . analyticsE(adminCsrfToken()) . '">'
+     . '<input type="hidden" name="return" value="' . analyticsE($path) . '">'
+     . '<button type="submit" class="' . analyticsE($class) . '" title="Vider le cache et recalculer les statistiques">'
+     . '<i class="fas fa-arrows-rotate" aria-hidden="true"></i>' . ($label !== '' ? ' ' . analyticsE($label) : '') . '</button></form>';
+    }
+
+    function analyticsUiRefreshNotice(): string
+    {
+ if (!isset($_GET['refreshed'])) {
+     return '';
+        }
+        return $_GET['refreshed'] === '1'
+     ? '<div class="admin-notice admin-notice-success" role="status"><i class="fas fa-arrows-rotate" aria-hidden="true"></i> Cache vidé : les statistiques ont été recalculées à l’instant.</div>'
+     : '<div class="admin-notice admin-notice-warning" role="alert">L’actualisation a échoué. Consultez le journal d’erreurs du serveur.</div>';
+    }
+
     function analyticsUiNotInstalled(): string
     {
         $missing = analyticsMissingTables();

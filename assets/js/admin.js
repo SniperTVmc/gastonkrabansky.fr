@@ -40,6 +40,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    document.addEventListener('submit', async event => {
+        const form = event.target;
+        if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-confirm-refresh')) return;
+        event.preventDefault();
+ const confirmed = await window.AdminDialog.confirm({
+     title: 'Forcer l’actualisation ?',
+     message: 'Les statistiques sont mises en cache quelques minutes pour que les pages restent rapides. Cette action vide ce cache et recalcule les chiffres d’aujourd’hui et d’hier. Aucune donnée n’est supprimée, et cela peut prendre quelques secondes.',
+     confirmLabel: 'Actualiser maintenant',
+     tone: 'warning'
+ });
+ if (!confirmed) return;
+        const returnField = form.querySelector('input[name="return"]');
+        if (returnField) returnField.value = window.location.pathname + window.location.search;
+        const button = form.querySelector('button[type="submit"]');
+        if (button) {
+     button.disabled = true;
+     button.querySelector('i')?.classList.add('fa-spin');
+        }
+ form.submit();
+    });
+
     const editorForm = document.querySelector('.admin-realisation-form');
     if (editorForm) {
         const changes = window.AdminFormChanges.create(editorForm);

@@ -78,6 +78,7 @@ return [
         '/admin/analytics/settings' => ['page' => 'admin/analytics/settings.php', 'seo' => 'admin', 'body_page' => 'admin-analytics-settings'],
  '/admin/analytics/export' => ['handler' => 'analyticsEndpointExport', 'methods' => ['GET']],
         '/admin/analytics/ignore-browser' => ['handler' => 'analyticsEndpointIgnoreBrowser', 'methods' => ['POST']],
+ '/admin/analytics/refresh-cache' => ['handler' => 'analyticsEndpointRefreshCache', 'methods' => ['POST']],
  '/admin/analytics/part/{name}' => ['handler' => 'analyticsEndpointPart', 'methods' => ['GET'], 'constraints' => ['name' => '[a-z0-9-]+']],
         '/admin/analytics/campaigns' => ['page' => 'admin/analytics/campaigns/list.php', 'seo' => 'admin', 'body_page' => 'admin-analytics-campaigns'],
         '/admin/analytics/campaigns/new' => ['page' => 'admin/analytics/campaigns/edit.php', 'seo' => 'admin', 'body_page' => 'admin-analytics-campaign-new'],

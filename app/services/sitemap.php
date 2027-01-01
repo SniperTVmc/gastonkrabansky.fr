@@ -1,9 +1,5 @@
 <?php
 
-/**
- * Dynamic sitemap: built from the routes and the JSON content, so new projects,
- * experiences, réalisations and veilles are listed automatically.
- */
 function sitemapLastmod(array $files): string
 {
     $latest = 0;

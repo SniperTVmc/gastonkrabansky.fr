@@ -1,5 +1,7 @@
 <?php
 
+require_once APP_ROOT . '/layouts/admin/analytics-ui.php';
+
 $e = static fn($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 
 $contactStats = adminContactMessageStats();
@@ -112,7 +114,7 @@ $sourceLabel = static function (string $source): string {
 };
 
 if ($contactStats['unread'] > 0) {
-    $summary = $contactStats['unread'] . ' message' . ($contactStats['unread'] > 1 ? 's' : '') . ' non lu' . ($contactStats['unread'] > 1 ? 's' : '') . ' t’attend' . ($contactStats['unread'] > 1 ? 'ent' : '');
+    $summary = $contactStats['unread'] . ' message' . ($contactStats['unread'] > 1 ? 's' : '') . ' non lu' . ($contactStats['unread'] > 1 ? 's' : '') . ' vous attend' . ($contactStats['unread'] > 1 ? 'ent' : '');
 } else {
     $summary = 'Tout est à jour, aucun message en attente';
 }
@@ -125,7 +127,7 @@ if ($contactStats['unread'] > 0) {
         <header class="dash-hero admin-card">
      <div class="dash-hero-copy">
          <span class="admin-eyebrow"><?= $e($todayLabel) ?></span>
-         <h1><?= $greeting ?>, <?= $e($_SESSION['admin_user'] ?? 'administrateur') ?> <span aria-hidden="true">👋</span></h1>
+         <h1><?= $greeting ?>, <?= $e($_SESSION['admin_user'] ?? 'administrateur') ?> <span class="dash-wave" aria-hidden="true">👋</span></h1>
   <p class="dash-hero-summary<?= $contactStats['unread'] > 0 ? ' is-alert' : '' ?>">
       <i class="fas <?= $contactStats['unread'] > 0 ? 'fa-bell' : 'fa-circle-check' ?>" aria-hidden="true"></i>
       <?= $e($summary) ?>
@@ -144,8 +146,12 @@ if ($contactStats['unread'] > 0) {
       <span class="admin-eyebrow">Audience · 7 derniers jours</span>
       <h2 id="dash-audience-title">Fréquentation du site</h2>
          </div>
-         <a href="/admin/analytics?range=7d">Statistiques détaillées <i class="fas fa-arrow-right"></i></a>
+         <div class="dash-heading-tools">
+      <?php if ($audience !== null): ?><?= analyticsUiRefreshButton('', 'btn btn-outline sm dash-icon-btn') ?><?php endif; ?>
+      <a href="/admin/analytics?range=7d">Statistiques détaillées <i class="fas fa-arrow-right"></i></a>
+  </div>
      </div>
+     <?= analyticsUiRefreshNotice() ?>
 
      <?php if ($audience === null): ?>
          <div class="admin-empty-state dash-audience-empty">
@@ -272,7 +278,7 @@ if ($contactStats['unread'] > 0) {
   <?php if (!$recentMessages): ?>
       <div class="admin-empty-state">
    <i class="far fa-envelope-open" aria-hidden="true"></i>
-   <h2>Ta boîte est vide</h2>
+   <h2>Votre boîte est vide</h2>
           <p>Les nouveaux messages du formulaire apparaîtront ici.</p>
       </div>
          <?php else: ?>
@@ -311,7 +317,7 @@ if ($contactStats['unread'] > 0) {
       <div class="admin-section-heading">
    <div>
        <span class="admin-eyebrow">Contenus</span>
-<h2>Ton site en chiffres</h2>
+<h2>Votre site en chiffres</h2>
           </div>
       </div>
       <div class="dash-content-grid">

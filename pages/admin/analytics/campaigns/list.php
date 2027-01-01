@@ -47,12 +47,16 @@ if ($ready) {
          <p>Créez des liens suivis (UTM), des liens courts <code>/go/…</code> et des QR codes, puis mesurez leur effet.</p>
      </div>
      <?php if ($ready): ?>
-  <a class="btn btn-fill" href="/admin/analytics/campaigns/new"><i class="fas fa-plus" aria-hidden="true"></i> Nouvelle campagne</a>
+  <div class="an-toolbar-actions">
+      <?= analyticsUiRefreshButton() ?>
+      <a class="btn btn-fill" href="/admin/analytics/campaigns/new"><i class="fas fa-plus" aria-hidden="true"></i> Nouvelle campagne</a>
+  </div>
      <?php endif; ?>
         </div>
 
  <?php if (isset($_GET['saved'])): ?><div class="admin-notice admin-notice-success" role="status">La campagne a été enregistrée.</div><?php endif; ?>
  <?php if (isset($_GET['deleted'])): ?><div class="admin-notice admin-notice-success" role="status">La campagne a été supprimée.</div><?php endif; ?>
+ <?= analyticsUiRefreshNotice() ?>
         <?php if ($error): ?><div class="admin-notice admin-notice-warning" role="alert"><?= $e($error) ?></div><?php endif; ?>
 
         <?php if (!$ready): ?>
@@ -110,6 +114,7 @@ $t = $totals[(int) $campaign['id']] ?? [];
     <button type="button" class="btn btn-outline sm" data-copy="<?= $e($short) ?>"><i class="fas fa-link" aria-hidden="true"></i> Copier</button>
     <a class="btn btn-outline sm" href="/admin/analytics/campaigns/<?= (int) $campaign['id'] ?>"><i class="fas fa-chart-line" aria-hidden="true"></i> Résultats</a>
     <a class="btn btn-outline sm" href="/admin/analytics/campaigns/<?= (int) $campaign['id'] ?>/edit"><i class="fas fa-pen" aria-hidden="true"></i> Modifier</a>
+    <a class="btn btn-outline sm" href="/admin/analytics/campaigns/new?duplicate=<?= (int) $campaign['id'] ?>" title="Créer une nouvelle campagne à partir de celle-ci"><i class="fas fa-clone" aria-hidden="true"></i> Dupliquer</a>
     <form method="post" class="admin-delete-form" data-confirm="Supprimer définitivement cette campagne et ses clics enregistrés ? Les sessions déjà mesurées restent comptées, sans campagne.">
         <input type="hidden" name="csrf_token" value="<?= $e(adminCsrfToken()) ?>">
         <input type="hidden" name="id" value="<?= (int) $campaign['id'] ?>">
